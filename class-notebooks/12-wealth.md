@@ -16,6 +16,28 @@ Compare the original pool weights with equal shares on the same graph and starti
 
 Floor negative balances at zero. Deduct 1.2% of the result and pool that deduction with 1.5% of the old total. For post-drain balance b, the weights are 0.6, 1.5 + 0.01b and 3 + 0.04b by ascending role. Divide each weight by their sum, allocate the pool and recompute roles. Clipping a negative balance creates resources. Record it separately. Equal weights are an added control.
 
+## Read the original display
+
+The source calls this an intentionally simplified simulation. Seed 42 fixes one graph and one lognormal population. The spring layout is held fixed for 100 updates. Disk size depends on the square root of balance plus 10, scaled using the largest value across the run. Red represents workers, blue with a light center represents middle agents and green with a gold center represents owners. The inner marks provide a second cue. Read the total and both moving cutoffs before comparing frames.
+
+## Classify before exchanging
+
+A balance equal to 115 at t = 0 enters the middle group. A balance equal to 230 enters the owner group. At t = 1 the bars are 116.725 and 233.45. If a balance stayed at 115, its role would change even though no money was lost. Assign old roles first. Compute each transfer from the same old balances and use opposite signs at the two endpoints.
+
+## Trace one worker and one middle agent
+
+For old balances 80 and 150 the transfer is 2. The intermediate balances are 78 and 152. Draining 1.2% leaves 77.064 and 150.176. The pool contains 2.76 returned units plus 3.45 in growth. Allocate 6.21 with weights 0.6 and 3.00176. The final pair totals 233.45. Compare this with splitting the same pool equally.
+
+## Reconcile all 230 links
+
+After summing transfers, clip any negative balances to zero. Let F be the sum of the deficits erased. If T was the total, the clipped total is T + F. Removing and then returning the drain cancels exactly. The remaining addition is gT. Check the residual T′ − (1 + g)T − F at every step. A small floating-point residual is expected. A positive floor correction is a separate modeling effect.
+
+## Compare distributions
+
+At t = 0, 10, 50 and 100 record group counts, total resources, the median and the share held by the ten largest balances. Reuse the initial graph and balances for a second allocation. Scaling the cutoff by the growth factor makes a class change a different question from a dollar gain. Histograms and top shares extend the original moving network view.
+
+[Original record · dist.nb](records/dist.nb)
+
 ## Audit a single exchange
 
 ~~~wolfram
@@ -48,6 +70,18 @@ BlockRandom[SeedRandom[42];
 ~~~
 
 Change equal to True and keep seed 42. Compare the two histories. The last output sums the floor corrections without compounding.
+
+## Follow a payment through the pool
+
+~~~wolfram
+Module[{w = {80,150},b,pool,weights},b = w+{-2,2};
+  pool = 0.012*Total[b]+0.015*Total[w];
+  b = 0.988*b;
+  weights = {0.6,1.5+0.01*Last[b]};
+  {b,pool,weights,b+pool*weights/Total[weights],b+pool/2}]
+~~~
+
+Compare individual balances before rounding. Both allocations have the same total.
 
 ## Check
 

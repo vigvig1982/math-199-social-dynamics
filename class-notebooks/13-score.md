@@ -16,6 +16,18 @@ Move x from −1 to 1. Record where the top item changes. At x = 0.2 switch the 
 
 The syllabus gives the formula. The five positions, their labels A through E and tie comparison were constructed for this edition. A ranked list becomes a feedback system only when later behavior changes a future input.
 
+## Translate a distance
+
+The score takes two positions in [−1,1]. At reader position −0.5, the distances to −1, 0 and 1 are 0.5, 0.5 and 1.5. Dividing by 2 and subtracting from 1 gives 0.75, 0.75 and 0.25. Equal positions earn 1 and opposite endpoints earn 0. A larger absolute difference always lowers this score.
+
+## Find every tie
+
+The five-item demonstration uses positions −1, −0.4, 0, 0.4 and 1. An adjacent pair ties at its midpoint, so the top choice can change at −0.7, −0.2, 0.2 or 0.7. Test just below and just above one midpoint. At the midpoint reverse the priority. Record the order of all items and which one is actually shown.
+
+## Challenge the interpretation
+
+Give two hypothetical items the same position and different evidence quality. Explain why the formula cannot tell them apart. Propose another observable quantity. State what data would be necessary to include it responsibly. The formula comes from the syllabus. The five-item example is an editorial implementation of that lab.
+
 ## Rank five items
 
 ~~~wolfram

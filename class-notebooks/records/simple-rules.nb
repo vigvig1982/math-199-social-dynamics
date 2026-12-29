@@ -1,0 +1,378 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["How can a simple rule generate change?", "Title"],
+Cell["Classroom record  /  MATH 199  /  Vignon S. Oussa", "Subtitle"],
+Cell["Display copy. Read inputs in order. Some steps were exploratory. Use the accompanying class notebook for the edited calculations.", "Text"],
+Cell["How can a simple rule generate change: Define precisely what a rule is in your own words in one or two paragraphs. Moreover, write at least 3 sentences explaining how this translates into a mathematically sound definition\n\nA mathematical rule is a precise prescription that determines how an admissible input is transformed into an output. Formally, if X is the set of all admissible inputs and Y is a set of possible outputs, a rule f is a function f: X -> Y such that every element x in X is assigned exactly one value in Y called f(x).", "Text"],
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"f", "[", "x_", "]"}], ":=", 
+  RowBox[{
+   RowBox[{"2", "x"}], "+", "1"}]}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"f", "[", "0", "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"f", "[", "2", "]"}]], "DisplayFormula", Evaluatable->False],
+Cell["What would happen if you keep iterating f from a starting value?", "Text"],
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"x", "=", "1"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"{", 
+  RowBox[{"x", ",", 
+   RowBox[{"f", "[", "x", "]"}], ",", 
+   RowBox[{"f", "[", 
+    RowBox[{"f", "[", "x", "]"}], "]"}], ",", 
+   RowBox[{"f", "[", 
+    RowBox[{"f", "[", 
+     RowBox[{"f", "[", "x", "]"}], "]"}], "]"}]}], "}"}]}], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"Nest", "[", 
+    RowBox[{"f", ",", "x", ",", "k"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"k", ",", "1", ",", "20"}], "}"}]}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"PrimeQ", "[", 
+  RowBox[{"Table", "[", 
+   RowBox[{
+    RowBox[{"Nest", "[", 
+     RowBox[{"f", ",", "x", ",", "k"}], "]"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"k", ",", "1", ",", "20"}], "}"}]}], "]"}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"h", "[", "x_", "]"}], ":=", 
+  RowBox[{"4", "x", 
+   RowBox[{"(", 
+    RowBox[{"1", "-", "x"}], ")"}]}]}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"h", "[", "x", "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"x", ",", "0", ",", "1"}], "}"}]}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"Nest", "[", 
+    RowBox[{"h", ",", "0.2", ",", "k"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"k", ",", "1", ",", "20"}], "}"}]}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"ListLinePlot", "[", 
+  RowBox[{"Table", "[", 
+   RowBox[{
+    RowBox[{"Nest", "[", 
+     RowBox[{"h", ",", "0.2", ",", "k"}], "]"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"k", ",", "1", ",", "20"}], "}"}]}], "]"}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"g", "[", "t_", "]"}], ":=", 
+  RowBox[{"4", " ", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"Sin", "[", 
+      RowBox[{"Pi", " ", "t"}], "]"}], ")"}], "^", "2"}], 
+   RowBox[{"(", 
+    RowBox[{"1", "-", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"Sin", "[", 
+        RowBox[{"Pi", " ", "t"}], "]"}], ")"}], "^", "2"}]}], 
+    ")"}]}]}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"g", "[", "t", "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"4", " ", 
+    SuperscriptBox[
+     RowBox[{"Sin", "[", 
+      RowBox[{"\[Pi]", " ", "t"}], "]"}], "2"], " ", 
+    RowBox[{"(", 
+     RowBox[{"1", "-", 
+      SuperscriptBox[
+       RowBox[{"Sin", "[", 
+        RowBox[{"\[Pi]", " ", "t"}], "]"}], "2"]}], ")"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"t", ",", "0", ",", 
+     RowBox[{"2", "Pi"}]}], "}"}]}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"Nest", "[", 
+    RowBox[{"g", ",", "7.2", ",", "k"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"k", ",", "1", ",", "20"}], "}"}]}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell["Dynamical systems: a simple function is applied repeated and the orbit can display stability, cycles, bifurcations, chaos, tipping points, fractals, synchronization and even computation. \nLet X be a state space and F: X ->X be an update rule, starting from x_0 in X, we may define x_(n+1) = F(x_n) and the resulting sequence is x_0, F(x_0), F(F(x_0)), ... is called the orbit of x_0.", "Text"],
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"f", "[", "x_", "]"}], ":=", 
+  RowBox[{"x", "/", "2"}]}], "\[IndentingNewLine]", 
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"Nest", "[", 
+    RowBox[{"f", ",", "0.3", ",", "k"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"k", ",", "1", ",", "50"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"ListLinePlot", "[", 
+  RowBox[{
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"Nest", "[", 
+      RowBox[{"f", ",", "0.3", ",", "k"}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"k", ",", "1", ",", "50"}], "}"}]}], "]"}], ",", 
+   RowBox[{"PlotRange", "->", "0.14"}]}], "]"}]}], "DisplayFormula", Evaluatable->False],
+Cell["A fractal is a geometric shape that is self-similar at every level of resolution. \nFor instance the Mandelbrot set is the set of all complex numbers c for which the sequence z_n=z_(n-1)^2+c does not diverge to infinity when the initial value is set to be equal to 0.", "Text"],
+Cell[BoxData[
+ RowBox[{"MandelbrotSetPlot", "[", "]"}]], "DisplayFormula", Evaluatable->False],
+Cell["Our next task is to attempt to construct a fractal-like set made out of triangles.", "Text"],
+Cell[BoxData[
+ RowBox[{"Triangle", "[", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"-", "1"}], "/", "2"}], ",", "1"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"0", ",", 
+      RowBox[{"3", "/", "2"}]}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"1", "/", "2"}], ",", "1"}], "}"}]}], "}"}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"Graphics", "[", 
+  RowBox[{
+   RowBox[{"Triangle", "[", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"-", "1"}], ",", "1"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"0", ",", "2"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"1", ",", "1"}], "}"}]}], "}"}], "]"}], ",", 
+   RowBox[{"PlotRange", "->", "3"}], ",", 
+   RowBox[{"Axes", "->", "True"}], ",", 
+   RowBox[{"GridLines", "->", "Automatic"}]}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"Manipulate", "[", 
+  RowBox[{
+   RowBox[{"Graphics", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"Triangle", "[", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"-", "1"}], ",", "1"}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"0", ",", "2"}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"1", ",", "1"}], "}"}]}], "}"}], "]"}], ",", 
+       RowBox[{"Triangle", "[", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"(", "\[NoBreak]", GridBox[{
+              {
+               RowBox[{"Cos", "[", "t", "]"}], 
+               RowBox[{"-", 
+                RowBox[{"Sin", "[", "t", "]"}]}]},
+              {
+               RowBox[{"Sin", "[", "t", "]"}], 
+               RowBox[{"Cos", "[", "t", "]"}]}
+             }], "\[NoBreak]", ")"}], ".", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"-", "1"}], ",", "1"}], "}"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", "\[NoBreak]", GridBox[{
+              {
+               RowBox[{"Cos", "[", "t", "]"}], 
+               RowBox[{"-", 
+                RowBox[{"Sin", "[", "t", "]"}]}]},
+              {
+               RowBox[{"Sin", "[", "t", "]"}], 
+               RowBox[{"Cos", "[", "t", "]"}]}
+             }], "\[NoBreak]", ")"}], ".", 
+           RowBox[{"{", 
+            RowBox[{"0", ",", "2"}], "}"}]}], ",", 
+          RowBox[{
+           RowBox[{"(", "\[NoBreak]", GridBox[{
+              {
+               RowBox[{"Cos", "[", "t", "]"}], 
+               RowBox[{"-", 
+                RowBox[{"Sin", "[", "t", "]"}]}]},
+              {
+               RowBox[{"Sin", "[", "t", "]"}], 
+               RowBox[{"Cos", "[", "t", "]"}]}
+             }], "\[NoBreak]", ")"}], ".", 
+           RowBox[{"{", 
+            RowBox[{"1", ",", "1"}], "}"}]}]}], "}"}], "]"}]}], "}"}], ",", 
+     RowBox[{"PlotRange", "->", "3"}], ",", 
+     RowBox[{"Axes", "->", "True"}], ",", 
+     RowBox[{"GridLines", "->", "Automatic"}]}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"t", ",", "0", ",", 
+     RowBox[{"2", "Pi"}]}], "}"}]}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"Graphics", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"Triangle", "[", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"-", "1"}], ",", "1"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"0", ",", "2"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"1", ",", "1"}], "}"}]}], "}"}], "]"}], ",", 
+     RowBox[{"Triangle", "[", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"(", "\[NoBreak]", GridBox[{
+            {
+             RowBox[{"Cos", "[", 
+              RowBox[{"Pi", "/", "2"}], "]"}], 
+             RowBox[{"-", 
+              RowBox[{"Sin", "[", 
+               RowBox[{"Pi", "/", "2"}], "]"}]}]},
+            {
+             RowBox[{"Sin", "[", 
+              RowBox[{"Pi", "/", "2"}], "]"}], 
+             RowBox[{"Cos", "[", 
+              RowBox[{"Pi", "/", "2"}], "]"}]}
+           }], "\[NoBreak]", ")"}], ".", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"-", "1"}], ",", "1"}], "}"}]}], ",", 
+        RowBox[{
+         RowBox[{"(", "\[NoBreak]", GridBox[{
+            {
+             RowBox[{"Cos", "[", 
+              RowBox[{"Pi", "/", "2"}], "]"}], 
+             RowBox[{"-", 
+              RowBox[{"Sin", "[", 
+               RowBox[{"Pi", "/", "2"}], "]"}]}]},
+            {
+             RowBox[{"Sin", "[", 
+              RowBox[{"Pi", "/", "2"}], "]"}], 
+             RowBox[{"Cos", "[", 
+              RowBox[{"Pi", "/", "2"}], "]"}]}
+           }], "\[NoBreak]", ")"}], ".", 
+         RowBox[{"{", 
+          RowBox[{"0", ",", "2"}], "}"}]}], ",", 
+        RowBox[{
+         RowBox[{"(", "\[NoBreak]", GridBox[{
+            {
+             RowBox[{"Cos", "[", 
+              RowBox[{"Pi", "/", "2"}], "]"}], 
+             RowBox[{"-", 
+              RowBox[{"Sin", "[", 
+               RowBox[{"Pi", "/", "2"}], "]"}]}]},
+            {
+             RowBox[{"Sin", "[", 
+              RowBox[{"Pi", "/", "2"}], "]"}], 
+             RowBox[{"Cos", "[", 
+              RowBox[{"Pi", "/", "2"}], "]"}]}
+           }], "\[NoBreak]", ")"}], ".", 
+         RowBox[{"{", 
+          RowBox[{"1", ",", "1"}], "}"}]}]}], "}"}], "]"}]}], "}"}], ",", 
+   RowBox[{"PlotRange", "->", "3"}], ",", 
+   RowBox[{"Axes", "->", "True"}], ",", 
+   RowBox[{"GridLines", "->", "Automatic"}]}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"Graphics", "[", 
+  RowBox[{"Table", "[", 
+   RowBox[{
+    RowBox[{"Triangle", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        SuperscriptBox["1.15", 
+         RowBox[{"-", "k"}]], 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"(", "\[NoBreak]", GridBox[{
+             {
+              RowBox[{"Cos", "[", 
+               RowBox[{"k", " ", 
+                RowBox[{"Pi", "/", "2"}]}], "]"}], 
+              RowBox[{"-", 
+               RowBox[{"Sin", "[", 
+                RowBox[{"k", " ", 
+                 RowBox[{"Pi", "/", "2"}]}], "]"}]}]},
+             {
+              RowBox[{"Sin", "[", 
+               RowBox[{"k", " ", 
+                RowBox[{"Pi", "/", "2"}]}], "]"}], 
+              RowBox[{"Cos", "[", 
+               RowBox[{"k", " ", 
+                RowBox[{"Pi", "/", "2"}]}], "]"}]}
+            }], "\[NoBreak]", ")"}], ".", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"-", "1"}], ",", "1"}], "}"}]}], ")"}]}], ",", 
+       RowBox[{
+        SuperscriptBox["1.15", 
+         RowBox[{"-", "k"}]], 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"(", "\[NoBreak]", GridBox[{
+             {
+              RowBox[{"Cos", "[", 
+               RowBox[{"k", " ", 
+                RowBox[{"Pi", "/", "2"}]}], "]"}], 
+              RowBox[{"-", 
+               RowBox[{"Sin", "[", 
+                RowBox[{"k", " ", 
+                 RowBox[{"Pi", "/", "2"}]}], "]"}]}]},
+             {
+              RowBox[{"Sin", "[", 
+               RowBox[{"k", " ", 
+                RowBox[{"Pi", "/", "2"}]}], "]"}], 
+              RowBox[{"Cos", "[", 
+               RowBox[{"k", " ", 
+                RowBox[{"Pi", "/", "2"}]}], "]"}]}
+            }], "\[NoBreak]", ")"}], ".", 
+          RowBox[{"{", 
+           RowBox[{"0", ",", "2"}], "}"}]}], ")"}]}], ",", 
+       RowBox[{
+        SuperscriptBox["1.15", 
+         RowBox[{"-", "k"}]], 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"(", "\[NoBreak]", GridBox[{
+             {
+              RowBox[{"Cos", "[", 
+               RowBox[{"k", " ", 
+                RowBox[{"Pi", "/", "2"}]}], "]"}], 
+              RowBox[{"-", 
+               RowBox[{"Sin", "[", 
+                RowBox[{"k", " ", 
+                 RowBox[{"Pi", "/", "2"}]}], "]"}]}]},
+             {
+              RowBox[{"Sin", "[", 
+               RowBox[{"k", " ", 
+                RowBox[{"Pi", "/", "2"}]}], "]"}], 
+              RowBox[{"Cos", "[", 
+               RowBox[{"k", " ", 
+                RowBox[{"Pi", "/", "2"}]}], "]"}]}
+            }], "\[NoBreak]", ")"}], ".", 
+          RowBox[{"{", 
+           RowBox[{"1", ",", "1"}], "}"}]}], ")"}]}]}], "}"}], "]"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"k", ",", "0", ",", "5"}], "}"}]}], "]"}], "]"}]], "DisplayFormula", Evaluatable->False]
+},StyleDefinitions->"Default.nb"]

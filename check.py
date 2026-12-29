@@ -33,7 +33,7 @@ student=D/'MATH_199_Students.zip'
 with zipfile.ZipFile(student) as z:
  assert z.testzip() is None
  assert not any('INSTRUCTOR' in x for x in z.namelist())
- for ext,count in [('.nb',30),('.wl',15)]:assert len([n for n in z.namelist() if n.endswith(ext)])==count
+ for ext,count in [('.nb',39),('.wl',17)]:assert len([n for n in z.namelist() if n.endswith(ext)])==count
  html=z.read('Math_for_Social_Dynamics.html').decode()
  b=scan(html)
  assert len(b.chapters)==15
@@ -46,12 +46,33 @@ with zipfile.ZipFile(student) as z:
   if '/main/class-notebooks/' in href:
    assert 'class-notebooks/'+href.split('/main/class-notebooks/')[1] in z.namelist()
  for n in z.namelist():
+  if '/records/' in n:continue
   if n.endswith(('.wl','.nb')):
    src=z.read(n).decode()
    balanced(src)
-   if n.endswith('.nb'):
+   if n.endswith('.nb') and '/records/' not in n:
     assert 'Notebook[{' in src and 'Cell[BoxData[' in src and 'Default.nb' in src
    assert not re.search(r'(InitializationCell|NotebookEventActions|FrontEndExecute|RunProcess|URLRead|CloudPut|ExternalEvaluate|ToExpression|SystemOpen)',src)
+ for a in json.loads(Path('src/records.json').read_text('utf8')):
+  raw=z.read('class-notebooks/records/'+a['key']+'.nb').decode().replace(chr(13),'')
+  expected=[v[2] for v in a['entries'] if v[0]=='code']
+  assert raw.count('Evaluatable->False')==len(expected) and all(box in raw for box in expected)
+  assert 'InitializationCell' not in raw
+ assert 'VignonFractal' in html and '0.49' in html and '0.51' in html
+ assert html.count('class="seminar"')==15
+ from html import escape
+ records=json.loads(Path('src/records.json').read_text('utf8'))
+ assert sum(t[0]=='code' for rec in records for t in rec['entries'])==83
+ assert sum(t[0]=='text' for rec in records for t in rec['entries'])==22
+ for rec in records:
+  page=html.split('<article class="lesson"')[rec['ch']].split('</article>')[0]
+  part=page.split('/records/'+rec['key']+'.nb"',1)[1].split('</details>')[0]
+  for t in rec['entries']:
+   part=part.split(escape(t[1]),1)[1]
+ for key,items in json.loads(Path('src/handouts.json').read_text('utf8')).items():
+  script=z.read('class-notebooks/records/'+key+'.wl').decode().replace(chr(13),'')
+  for code in items:assert escape(code) in html and code in script
+ print('All 83 inputs, 22 text cells and 16 workshop blocks accounted for.')
 for path in [D/'MATH_199_Teaching_Kit.zip']:
  if path.exists():
   with zipfile.ZipFile(path) as z:assert z.testzip() is None and z.read(student.name)==student.read_bytes()
@@ -59,6 +80,6 @@ print('Reader, notebook structures, ZIP integrity and local links passed.')
 if shutil.which('node'):
  with tempfile.TemporaryDirectory() as d:
   p=Path(d)/'run.cjs'
-  p.write_text('\n'.join(Path(a).read_text('utf8') for a in ['src/models.js','checks.js']),'utf8')
+  p.write_text('\n'.join(Path(a).read_text('utf8') for a in ['src/models.js','src/figures.js','src/studio.js','checks.js']).replace('WEEK_TWO_TABLE',Path('src/classdata.json').read_text('utf8')),'utf8')
   subprocess.run(['node',str(p)],check=True)
 else:print('Node not found. Numerical checks skipped.')

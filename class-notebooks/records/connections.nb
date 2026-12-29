@@ -1,0 +1,108 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["Who is connected to whom?", "Title"],
+Cell["Classroom record  /  MATH 199  /  Vignon S. Oussa", "Subtitle"],
+Cell["Display copy. Read inputs in order. Some steps were exploratory. Use the accompanying class notebook for the edited calculations.", "Text"],
+Cell[BoxData[
+ RowBox[{"G", "=", 
+  RowBox[{"Graph", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+     "a", ",", "b", ",", "c", ",", "d", ",", "e", ",", "f", ",", "g"}], "}"}],
+     ",", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"a", "\[UndirectedEdge]", "b"}], ",", 
+      RowBox[{"a", "\[UndirectedEdge]", "c"}], ",", 
+      RowBox[{"b", "\[UndirectedEdge]", "c"}], ",", 
+      RowBox[{"c", "\[UndirectedEdge]", "d"}], ",", 
+      RowBox[{"d", "\[UndirectedEdge]", "e"}], ",", 
+      RowBox[{"d", "\[UndirectedEdge]", "f"}], ",", 
+      RowBox[{"e", "\[UndirectedEdge]", "f"}]}], "}"}], ",", 
+    RowBox[{"VertexLabels", "->", "\"\<Name\>\""}], ",", 
+    RowBox[{"VertexShapeFunction", "->", "\"\<ConcaveDiamond\>\""}], ",", 
+    RowBox[{"VertexSize", "->", "Medium"}], ",", 
+    RowBox[{"VertexStyle", "->", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"a", "->", "Blue"}], ",", 
+       RowBox[{"b", "->", "Red"}], ",", 
+       RowBox[{"c", "->", "Green"}], ",", 
+       RowBox[{"d", "->", "Yellow"}], ",", 
+       RowBox[{"e", "->", "Black"}], ",", 
+       RowBox[{"f", "->", "Pink"}]}], "}"}]}]}], "]"}]}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"VertexDegree", "[", 
+  RowBox[{"G", ",", "g"}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"VertexDegree", "[", 
+  RowBox[{"G", ",", "e"}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"VertexDegree", "[", "G", "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"EdgeCount", "[", "G", "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"VertexCount", "[", "G", "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"EdgeList", "[", "G", "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"MatrixForm", "[", 
+  RowBox[{"AdjacencyMatrix", "[", "G", "]"}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"n", "=", "700"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"V", "=", 
+   RowBox[{"Table", "[", 
+    RowBox[{"k", ",", 
+     RowBox[{"{", 
+      RowBox[{"k", ",", "1", ",", "n"}], "}"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"R", "=", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"k", "\[UndirectedEdge]", 
+      RowBox[{"RandomChoice", "[", 
+       RowBox[{"Complement", "[", 
+        RowBox[{"V", ",", 
+         RowBox[{"{", "k", "}"}]}], "]"}], "]"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"k", ",", "1", ",", "n"}], "}"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"Print", "[", 
+    RowBox[{"Graph", "[", 
+     RowBox[{"V", ",", 
+      RowBox[{"Table", "[", 
+       RowBox[{
+        RowBox[{"k", "\[UndirectedEdge]", 
+         RowBox[{"RandomChoice", "[", 
+          RowBox[{"Complement", "[", 
+           RowBox[{"V", ",", 
+            RowBox[{"{", "k", "}"}]}], "]"}], "]"}]}], ",", 
+        RowBox[{"{", 
+         RowBox[{"k", ",", "1", ",", "n"}], "}"}]}], "]"}]}], "]"}], "]"}], 
+   ",", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", "1", ",", "20"}], "}"}]}], "]"}]}], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"MatrixForm", "[", 
+  RowBox[{"AdjacencyMatrix", "[", "G", "]"}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData["G"], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"G", "=", 
+  RowBox[{"Graph", "[", 
+   RowBox[{"V", ",", 
+    RowBox[{"Table", "[", 
+     RowBox[{
+      RowBox[{"k", "\[UndirectedEdge]", 
+       RowBox[{"RandomChoice", "[", 
+        RowBox[{"Complement", "[", 
+         RowBox[{"V", ",", 
+          RowBox[{"{", "k", "}"}]}], "]"}], "]"}]}], ",", 
+      RowBox[{"{", 
+       RowBox[{"k", ",", "1", ",", "n"}], "}"}]}], "]"}]}], "]"}]}]], "DisplayFormula", Evaluatable->False]
+},StyleDefinitions->"Default.nb"]

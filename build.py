@@ -54,14 +54,22 @@ def format_wl(s):
  # Break statements where the previous expression has already ended.
  parts=s.split(';')
  return ';\n  '.join(x.strip() for x in parts)
+from src.edition import enrich,record_files,menu,lesson
+enrich(L)
 def notebook(x,starter):
  mode='Student investigation' if starter else 'Class notebook'
  cells=[text(x['title'],'Title'),text(f"MATH 199  /  {x['lab']}  /  {mode}",'Subtitle'),text(f"{author}  |  Bridgewater State University  |  {x['source']}"),text('Save a working copy. Use Shift+Enter in an input cell. Run each complete example in a fresh kernel. Change one setting and record what you expect first.'),text(x['ask'],'Section'),text(x['lead']),text(x['formula'],'Subsection'),text(x['try'])]
+ cells.append(text('Learning goals','Section'))
+ cells.extend(text(g) for g in x['aim'])
  if starter:
+  cells.append(text('Plan your investigation','Section'))
+  for t,body in x['pages']:cells.extend([text(t,'Subsection'),text(body)])
   title,code,follow=prompts[x['i']-1]
   cells.extend([text('My prediction and reason','Section'),text('Write here.'),text(title,'Subsection'),wl_cell(code),text(follow),text('My extension','Section'),text('Use a new input cell below. Keep the original example for comparison.'),wl_cell('{}'),text('Evidence','Section'),text('Describe your settings, a small calculation by hand, and a labeled result. Explain one change in words.')])
  else:
   cells.extend([text(x['worked']),text(x['note'])])
+  cells.append(text('From the seminar','Section'))
+  for title,paragraph in x['pages']:cells.extend([text(title,'Subsection'),text(paragraph)])
   for title,code,desc in x['cells']:
    cells.extend([text(title,'Section'),wl_cell(code),text(desc)])
   cells.extend([text('Check your reasoning','Section'),text(x['check']),text(x['hint']),text(x['answer'])])
@@ -70,9 +78,12 @@ def notebook(x,starter):
 def reference(x):
  s=f"# {x['title']}\n\nMATH 199 · {x['lab']} · {x['source']} · {author}\n\n[Read and experiment]({site}#{x['id']}) · [Starter](starters/{x['stem']}.nb) · [Class notebook]({x['stem']}.nb) · [Wolfram source]({x['stem']}.wl)\n\n"
  s+=f"## {x['ask']}\n\n{x['lead']}\n\n**{x['formula']}**\n\n{x['worked']}\n\n{x['try']}\n\n{x['note']}\n\n"
+ for title,para in x['pages']:s+=f"## {title}\n\n{para}\n\n"
+ for a in x['record']:s+=f"[Original record · {a['file']}](records/{a['key']}.nb)\n\n"
+ if x['k'] in ('life','opinion'):s+=f"[Full workshop code](records/{x['k']}.wl)\n\n"
  for title,code,desc in x['cells']:s+=f'## {title}\n\n~~~wolfram\n{format_wl(code)}\n~~~\n\n{desc}\n\n'
  return s+f"## Check\n\n{x['check']}\n\n<details><summary>Hint and explanation</summary>\n\n{x['hint']}\n\n{x['answer']}\n\n</details>\n\n## Modeling journal\n\n{x['task']}\n"
-files=[]
+files=record_files(L,N,out)
 for x in L:
  stem=x['stem']
  for dest,content in [('starters/'+stem+'.nb',notebook(x,True)),(stem+'.nb',notebook(x,False)),(stem+'.wl','\n\n'.join('(* '+title+' *)\n'+format_wl(code) for title,code,desc in x['cells'])+'\n'),(stem+'.md',reference(x))]:
@@ -87,43 +98,15 @@ Fifteen edited investigations from **{name}** by {author}. [Open the interactive
 | --- | --- | --- | --- |
 {indexrows}
 
-[Where the material came from](../COURSE-MAP.md) · [Rebuild and reuse](../README.md)
+[The nine notebook records and workshop scripts](records/README.md) · [Where the material came from](../COURSE-MAP.md) · [Rebuild and reuse](../README.md)
 ''')
 files.append(N/'README.md')
-def menu(i,side=False):
- links=''.join(f'''<a href="#{a['id']}"><span class="count">{a['i']:02}</span>{esc(a['title'])}</a>''' for a in L[i*5:i*5+5])
- head=f'<span class="tag">Part {i+1}</span>'+(f'<h3>{groups[i]}</h3>' if not side else '')
- return '<section>'+head+links+'</section>'
-def lesson(x):
- i=x['i']
- back=('#'+L[i-2]['id'],L[i-2]['title']) if i>1 else ('#sd-index','Contents')
- nxt=('#'+L[i]['id'],L[i]['title']) if i<len(L) else ('#sd-resources','Course files')
- cells=''.join(f'<div class="example"><button class="copy ghost">Copy code</button><h3>{esc(title)}</h3><pre><code>{esc(format_wl(code))}</code></pre><p>{esc(desc)}</p></div>' for title,code,desc in x['cells'])
- st=x['stem'];source=esc(x['source'])
- return f'''<article class="lesson" id="{x['id']}" data-key="{x['k']}" hidden>
-<div class="tags"><span class="tag">Chapter {i:02} / {x['lab']}</span><span class="small">{source}</span></div>
-<h1 tabindex="-1">{esc(x['title'])}</h1>
-<p class="ask">{esc(x['ask'])}</p><p>{esc(x['lead'])}</p>
-<div class="equation">{esc(x['formula'])}</div><p>{esc(x['worked'])}</p>
-<section class="lab" aria-label="Interactive experiment"><div class="row"><span class="tag">Experiment {i:02}</span><button class="ghost reset">Reset</button></div>
-<p>{esc(x['try'])}</p><div class="controls"></div><div class="reading" role="status"></div><div class="chart"></div>
-<details class="records"><summary>Inspect the numbers</summary><div class="raw"></div></details><div class="actions"><button class="capture">Add this run to my journal</button></div></section>
-<p>{esc(x['note'])}</p>
-<section class="challenge"><span class="tag">Check your reasoning</span><h2>{esc(x['check'])}</h2>
-<details><summary>Give me a hint</summary><p>{esc(x['hint'])}</p></details>
-<details><summary>Read the explanation</summary><p>{esc(x['answer'])}</p></details></section>
-<h2>Back to the notebook</h2><p class="small">Open a copy in Mathematica or Wolfram Cloud. Press Shift+Enter to run one cell. Random draws can differ between the book and Wolfram.</p>
-<div class="actions"><a href="{raw}class-notebooks/starters/{st}.nb">Starter .nb ↓</a><a href="{raw}class-notebooks/{st}.nb">Class notebook .nb ↓</a><a href="{repo}/blob/main/class-notebooks/{st}.wl">Source .wl</a></div>
-<details style="margin-top:18px"><summary>Read the Wolfram Language examples</summary>{cells}</details>
-<section class="notes"><h2>Modeling journal</h2><p class="assignment">{esc(x['task'])}</p><label class="small">My prediction, evidence and revision<textarea autocomplete="off" placeholder="I expected …  I checked …  I would change …"></textarea></label>
-<p class="small">Notes stay in this open tab. Download them before closing or reloading. The reader does not submit work.</p>
-<div class="actions"><button class="save ghost">Download all notes</button><span class="notice" role="status"></span></div></section>
-<nav class="ends" aria-label="Chapter navigation"><a href="{back[0]}">← {esc(back[1])}</a><a href="#sd-index">Contents</a><a href="{nxt[0]}">{esc(nxt[1])} →</a></nav></article>'''
 css=read(S/'book.css')
 for code,stem in [('SANS','source-sans'),('SERIF','newsreader')]:
  css=css.replace('DATA_'+code,'data:font/woff2;base64,'+b64(Path('assets/'+stem+'.woff2').read_bytes()))
-js="(()=>{'use strict';\n"+'\n'.join(read(S/(f+'.js')) for f in ['models','figures','reader'])+'\n})();'
-frame=read(S/'frame.html').replace('PARTS_MENU',''.join(menu(i) for i in range(3))).replace('SIDE_MENU',''.join(menu(i,True) for i in range(3))).replace('CHAPTERS_HERE',''.join(map(lesson,L))).replace('REPO_URL',repo)
+js="(()=>{'use strict';\n"+'\n'.join(read(S/(f+'.js')) for f in ['models','figures','studio','plates','reader'])+'\n})();'
+js=js.replace('WEEK_TWO_TABLE',read(S/'classdata.json').strip())
+frame=read(S/'frame.html').replace('PARTS_MENU',''.join(menu(L,i) for i in range(3))).replace('SIDE_MENU',''.join(menu(L,i,True) for i in range(3))).replace('CHAPTERS_HERE',''.join(lesson(x,L,raw,repo,format_wl) for x in L)).replace('REPO_URL',repo)
 def document(head,body):
  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(head)+'</title><style>'+css+'</style></head><body>'+body+'</body></html>'
 out(B/book,document(name+' · MATH 199',frame+'<script>'+js+'</script>'))

@@ -1,4 +1,4 @@
-// Combine src/models.js and this file in check.py. Only Node's standard library is used.
+// Combine models, figures, studio, the recorded table and this file in check.py. Only Node's standard library is used.
 const assert=require('node:assert/strict');
 function close(a,b){assert(Math.abs(a-b)<1e-8,[a,b].join(' vs '))}
 assert.equal(logEntries.flat().length,9);
@@ -45,4 +45,28 @@ assert.deepEqual(exposure(0,true,15)[15],exposure(0,true,15)[0]);
 for(const a of [0,.1,.5,1])assert(exposure(a,true,30).flat().every(x=>x>=-1&&x<=1));
 assert.deepEqual(society(true,199).counts,society(false,199).counts);
 assert.equal(sum(society(false,199).counts),100);assert.equal(society(true,199).remaining,0);
-console.log('15 model checks passed');
+assert.deepEqual(R.history.filter((_,i)=>[0,4,20,40,80].includes(i)),[5,8,32,33,67]);
+assert.deepEqual(R.areas.filter((_,i)=>[0,4,20,40,80].includes(i)),[9,16,96,176,817]);
+assert.equal(life(4,4,false).area,0);assert.equal(life(5,80,false).area,0);
+for(let q of [0,4])assert.deepEqual(life(q,80,false,121).history,life(q,80,false,81).history);
+assert.deepEqual(classRows.flatMap((r,i)=>r[0]>.6?[i+1]:[]),[1,2,8,14]);
+for(const sample of [0,1,2])for(const test of [0,1,2,3]){
+ const a=traitSample({sample,n:15,test,seed:199});close(a.k,a.p.filter(a.check).length);close(a.history[14],a.k/15);
+}
+assert.equal(tip(.5),.5);assert(tip(.49)<.49&&tip(.51)>.51);
+assert.deepEqual(orbit(0,4).map(prime199),[false,true,true,false,true]);
+conf([0,0,.3,.6,1],.4).forEach((x,i)=>close(x,[.1,.1,9/40,19/30,.8][i]));
+close(sum(conf([.1,.2,.4],.25))/3,41/180);
+assert.equal(bandInfo(0)[3],6);assert.equal(bandInfo(.15)[3],2);assert.equal(bandInfo(1)[3],1);
+assert.equal(graphRun(20,199,0).parts.length,20);assert.equal(graphRun(20,199,1).edges.length,190);
+for(let n of [20,700])assert(graphRun(n,199,null).adj.every(z=>z.size>=1));
+assert.deepEqual(cooperate(false,2,1).score,[-4,16,0,-6,8,16,0]);
+let finals=Array(8).fill(0);
+for(let k=0;k<128;k++){
+ let p=series(7,i=>(k>>i)&1),bounds=129;
+ while(bounds-->0){let q=cooperate(false,2,1,p).next;if(p.join()===q.join())break;p=q}
+ assert(bounds>=0);finals[sum(p)]++
+}
+assert.deepEqual(finals,[118,0,0,0,3,2,0,5]);
+assert.equal(cooperate(true,3,1,null,true).next[7],0);
+console.log('15 model checks passed, including all 128 seven-player starting states.');

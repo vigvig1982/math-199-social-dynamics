@@ -16,6 +16,18 @@ Contrast the two histories using the range of reader positions. Move α to zero 
 
 The mechanism here is a new implementation of the syllabus comparison. A smaller range is a mathematical observation. Whether that change is desirable depends on the goal and on what the positions represent.
 
+## Follow a single reader
+
+A reader at 0.6 sees 0.4 and moves to 0.55 at α = 1/4. The next nearest item is still 0.4, giving 0.5125. On the third round the baseline shows 0.4 again and produces 0.484375. The intervention shows 0 and produces 0.384375. The first difference is 0.10, exactly α times the item difference.
+
+## Track all six readers
+
+Choose a horizon before looking at the result. For each rule compare the maximum and minimum positions and their difference. Also inspect the six individual positions. Two distributions with equal ranges can place their four interior readers very differently. Try α = 0, 1/4 and 1 and record the two histories.
+
+## Explain the intervention
+
+Identify the step where a changed position feeds back into the ranking. Report both a table and a trace for Mini Project 5. Explain what self-selection, interpretation or influence is missing. This comparison implements the syllabus brief. The class materials do not prescribe this particular third-round intervention.
+
 ## Two policies
 
 ~~~wolfram

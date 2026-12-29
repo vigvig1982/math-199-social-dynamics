@@ -16,6 +16,20 @@ Compare the class rule with a fixed input and a half-strength return. The slider
 
 The controls add a comparison to the original return function. The functions are chosen to investigate feedback. Interpreting this signal as a social measurement would require a separate argument.
 
+## Name the moving parts
+
+Write xₙ₊₁ = F(xₙ, uₙ) for an update and yₙ = H(xₙ) for what can be measured. When uₙ = K(yₙ), substitution gives xₙ₊₁ = F(xₙ, K(H(xₙ))). In the classroom experiment the input at time zero is drawn separately, so this substitution describes the steps after the first measurement is returned.
+
+## Work two rows
+
+Use the original notation StateUpdater, Outputer and Feedback. If x₀ = 0.3 and u₀ = 0.6, x₁ = cos(0.09 + 0.36) ≈ 0.900447. Then y₁ = sin(x₁²) and u₁ = cosh(y₁/(1+y₁)). Record all three before computing x₂ = cos(x₁² + u₁²). Verify y₂ and u₂ independently. In the original Manipulate, the first calculated row precedes the table, which begins at k = 2.
+
+## Read the trajectory
+
+Use a common random pair for all horizon choices from 2 to 50. Changing only the horizon should reveal a longer prefix. A reroll is a new initial condition. For the optional return-weight comparison, use u′ = (1 − w)u₀ + wK(y′). The class rule is w = 1. Explain which row can differ first and why.
+
+[Original record · Feedback.nb](records/feedback.nb)
+
 ## State, measurement and return
 
 ~~~wolfram
@@ -39,6 +53,18 @@ BlockRandom[SeedRandom[199];
 ~~~
 
 The initial state and input are reused for all three runs. The first state is independent of the return weight.
+
+## Class table with a movable horizon
+
+~~~wolfram
+BlockRandom[SeedRandom[199];
+  With[{a = RandomReal[],b = RandomReal[]},Manipulate[Module[{x = a,u = b,y},MatrixForm[Table[x = Cos[x^2+u^2];
+  y = Sin[x^2];
+  u = Cosh[y/(1+y)];
+  {k,x,y,u},{k,1,n}]]],{n,2,50,1}]]]
+~~~
+
+The random pair is fixed outside the control. Row 1 is included here for comparison with the hand calculation.
 
 ## Check
 

@@ -16,6 +16,24 @@ Read row c and follow the path a → c → d → f. Remove the bridge, then conn
 
 The small Wolfram Cloud version uses 20 vertices. The local notebook scales to 700 and redraws 20 times. Each vertex picks another. We merge reciprocal choices into one undirected edge. A later comparison allows each possible pair to connect independently.
 
+## Restore all seven names
+
+Keep vertices in the order a, b, c, d, e, f, g. The class picture used colored diamonds, with g separate. List the pairs ab, ac, bc, cd, de, df, ef. The row for c is (1, 1, 0, 1, 0, 0, 0). The row for e contains ones only in the d and f columns. Check the individual calls VertexDegree[G,g] = 0 and VertexDegree[G,e] = 2 before computing the full list.
+
+## Walk the graph
+
+There is no direct link from a to f. A shortest path is a → c → d → f, of length three. No shorter one can cross the only connection between triangles and still reach f. Compare the components after deleting c–d. A vertex can remain in the graph even when it appears in no edge. This is why the original Graph call explicitly lists the vertices.
+
+## Twenty random pictures
+
+Let V = {1,…,n}. For each k, choose uniformly from V with k removed. Draw an undirected link. The local file stores one choice list R, then makes 20 new drawings at n = 700. The cloud example starts smaller at 20. Reciprocal picks describe one relationship in a simple graph. The printed count of choices and the number of distinct edges can differ. Keep the seven-person graph separate when assigning a large graph to G.
+
+## What can chance connect?
+
+The independent-edge activity gives each of n(n − 1)/2 pairs probability q. A particular vertex is isolated with probability (1 − q)ⁿ⁻¹. By contrast the one-choice construction guarantees it a neighbor. Test q = 0 and q = 1, compare connected components, then discuss whether a message could ever cross between them.
+
+[Original record · Who is connected to whom.nb](records/connections.nb)
+
 ## Read the classroom graph
 
 ~~~wolfram
@@ -34,6 +52,18 @@ BlockRandom[SeedRandom[199];
 ~~~
 
 Repeat with n = 700. No one is isolated because everyone chooses another person. That fact alone cannot guarantee connectedness.
+
+## Count choices and check the isolate
+
+~~~wolfram
+BlockRandom[SeedRandom[199];
+  Module[{n = 700,v,picks,g},v = Range[n];
+  picks = Table[UndirectedEdge[k,RandomChoice[Complement[v,{k}]]],{k,v}];
+  g = SimpleGraph[Graph[v,picks]];
+  {Length[picks],EdgeCount[g],VertexCount[g],Min[VertexDegree[g]],Graph[g,VertexSize->Tiny]}]]
+~~~
+
+Search for reciprocal picks if the number of distinct edges falls below 700.
 
 ## Check
 

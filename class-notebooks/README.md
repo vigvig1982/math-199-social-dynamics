@@ -20,4 +20,4 @@ Fifteen edited investigations from **Math for Social Dynamics** by Vignon S. Ous
 | 14 | Lab 12 | [When the feed talks back](14-exposure.md) | [Starter](starters/14-exposure.nb) · [Class](14-exposure.nb) · [Code](14-exposure.wl) |
 | 15 | Final investigation | [An artificial society](15-society.md) | [Starter](starters/15-society.nb) · [Class](15-society.nb) · [Code](15-society.wl) |
 
-[Where the material came from](../COURSE-MAP.md) · [Rebuild and reuse](../README.md)
+[The nine notebook records and workshop scripts](records/README.md) · [Where the material came from](../COURSE-MAP.md) · [Rebuild and reuse](../README.md)

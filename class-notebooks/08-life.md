@@ -12,9 +12,35 @@ On an 81 × 81 board each cell is alive or dead. Count its eight horizontal, ver
 
 Start with three live cells in a horizontal line. Each tip sees only the center, so both tips die. The center has two neighbors and survives. The cells just above and below it each see three, so they become alive. The new line is vertical.
 
-First verify a block, a blinker and a glider. Then follow the R-pentomino to generation 80. Compare population with bounding area, the number of cells in the smallest enclosing rectangle. The view follows the occupied cells. Check the board edge indicator.
+Check the block, blinker and glider. Make a prediction for the R seed and the same seed without its center. Use the paired view to compare population and enclosing area at the five classroom times.
 
-This is a mathematical example of emergence. A mobile pattern does not require a rule for movement. The alternative birth rule is a new comparison for the syllabus threshold investigation.
+This workshop uses a finite board with a dead exterior. The population and extent use the entire board. The plots below the boards show the history so far. The alternative birth condition and the larger board are extensions.
+
+## Count before updating
+
+Study the center of a 3 × 3 block. With two live neighbors a live center survives but a dead center stays dead. With three neighbors either becomes live. On a 5 × 5 board predict the next state of a horizontal blinker before checking it. Count diagonals, exclude the cell itself and update the outermost row and column like all the others. Only the exterior is permanently dead.
+
+## Test the program five ways
+
+Check that an empty board stays empty, the block stays fixed, the blinker changes after one step, the blinker returns after two, and the glider shifts down and right by one after four. Compare coordinates, not just populations. Check the ordering of the 3 × 3 glider rows, 010, 001, 111.
+
+## The original paired experiment
+
+Read 011, 110, 010 as the rows of the R-pentomino. Remove only its center to get 011, 100, 010. Predict whether this matters at t = 80. Center both seeds on an 81 × 81 board. Fix the ordinary birth and survival rules. Record N(t), the number alive, and A(t), the enclosing width times height, at generations 0, 4, 20, 40 and 80 for both seeds. Include dead squares inside the rectangle. Set A = 0 for an empty board.
+
+## Make the evidence
+
+The first saved board is history[[1]], so the board for t is history[[t+1]]. Check for boundary contact over the entire history. Use the seven original code blocks below in order. Save snapshots at 0, 20 and 80, plus a labeled population or area plot. State the source, seed, size, boundary and times in the captions. Keep a copy of the paired table and evaluated notebook. The optional export block writes named files beside a saved notebook.
+
+## Check the pair after your prediction
+
+At times 0, 4, 20, 40 and 80 the original live counts are 5, 8, 32, 33 and 67. Its enclosing areas are 9, 16, 96, 176 and 817. The altered seed begins at N = 4 and A = 9. It is already empty at the second observation, t = 4. From an empty board no site can have the three neighbors required for a birth. Step back to find the first empty generation.
+
+## Explain the pattern
+
+Use 120–180 words. State two numerical comparisons, refer to both figures, connect the local update with the global pattern, give one limitation and propose a next test. Repeat on 121 × 121 and compare counts and areas while allowing for the different absolute coordinates. Changing the birth rule is a separate extension. Restore the original seed before trying it.
+
+[Full workshop code](records/life.wl)
 
 ## One synchronous generation
 
@@ -50,4 +76,4 @@ Both generations have three cells, but their locations differ. The block is fixe
 
 ## Modeling journal
 
-Mini Project 3 · Start from the same R. Compare births at exactly 3 with births at 3 or 6, keeping survival fixed. Plot population and bounding area. In Journal Synthesis 1 explain how local decisions generated a larger pattern and where the social analogy breaks down.
+Mini Project 3 · Compare the original R and its four-cell variant at 0, 4, 20, 40 and 80. Capture the paired table. Use snapshots and a labeled metric plot to explain a global pattern. For a separate threshold experiment keep the initial seed fixed and allow births at 6 as well as 3.

@@ -1,0 +1,140 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["How does information spread?", "Title"],
+Cell["Classroom record  /  MATH 199  /  Vignon S. Oussa", "Subtitle"],
+Cell["Display copy. Read inputs in order. Some steps were exploratory. Use the accompanying class notebook for the edited calculations.", "Text"],
+Cell["How does information spread?", "Text"],
+Cell[BoxData[
+ RowBox[{"G", "=", 
+  RowBox[{"Graph", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+     "1", ",", "2", ",", "3", ",", "4", ",", "5", ",", "6", ",", "7", ",", 
+      "8"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"1", "\[UndirectedEdge]", "2"}], ",", 
+      RowBox[{"1", "\[UndirectedEdge]", "3"}], ",", 
+      RowBox[{"2", "\[UndirectedEdge]", "4"}], ",", 
+      RowBox[{"3", "\[UndirectedEdge]", "4"}], ",", 
+      RowBox[{"4", "\[UndirectedEdge]", "5"}], ",", 
+      RowBox[{"5", "\[UndirectedEdge]", "6"}], ",", 
+      RowBox[{"5", "\[UndirectedEdge]", "7"}], ",", 
+      RowBox[{"7", "\[UndirectedEdge]", "8"}]}], "}"}], ",", 
+    RowBox[{"VertexLabels", "\[Rule]", "\"\<Name\>\""}]}], "]"}]}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"K", "[", "0", "]"}], "=", 
+  RowBox[{"{", "1", "}"}]}]], "DisplayFormula", Evaluatable->False],
+Cell["This means the first element of the set K[0]", "Text"],
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"K", "[", "0", "]"}], "[", 
+  RowBox[{"[", "1", "]"}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"VertexList", "[", 
+  RowBox[{"NeighborhoodGraph", "[", 
+   RowBox[{"G", ",", 
+    RowBox[{
+     RowBox[{"K", "[", "0", "]"}], "[", 
+     RowBox[{"[", "1", "]"}], "]"}]}], "]"}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"K", "[", "1", "]"}], "=", 
+  RowBox[{"VertexList", "[", 
+   RowBox[{"NeighborhoodGraph", "[", 
+    RowBox[{"G", ",", 
+     RowBox[{
+      RowBox[{"K", "[", "0", "]"}], "[", 
+      RowBox[{"[", "1", "]"}], "]"}]}], "]"}], "]"}]}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"VertexList", "[", 
+    RowBox[{"NeighborhoodGraph", "[", 
+     RowBox[{"G", ",", 
+      RowBox[{
+       RowBox[{"K", "[", "1", "]"}], "[", 
+       RowBox[{"[", "k", "]"}], "]"}]}], "]"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"k", ",", "1", ",", 
+     RowBox[{"Length", "[", 
+      RowBox[{"K", "[", "1", "]"}], "]"}]}], "}"}]}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"K", "[", "j", "]"}], "=", 
+    RowBox[{"Table", "[", 
+     RowBox[{
+      RowBox[{"VertexList", "[", 
+       RowBox[{"NeighborhoodGraph", "[", 
+        RowBox[{"G", ",", 
+         RowBox[{
+          RowBox[{"K", "[", 
+           RowBox[{"j", "-", "1"}], "]"}], "[", 
+          RowBox[{"[", "k", "]"}], "]"}]}], "]"}], "]"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"k", ",", "1", ",", 
+        RowBox[{"Length", "[", 
+         RowBox[{"K", "[", 
+          RowBox[{"j", "-", "1"}], "]"}], "]"}]}], "}"}]}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", "1", ",", 
+     RowBox[{"VertexCount", "[", "G", "]"}]}], "}"}]}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[{
+ RowBox[{"H", "=", 
+  RowBox[{"Graph", "[", 
+   RowBox[{
+    RowBox[{"Table", "[", 
+     RowBox[{"k", ",", 
+      RowBox[{"{", 
+       RowBox[{"k", ",", "1", ",", "300"}], "}"}]}], "]"}], ",", 
+    RowBox[{"Table", "[", 
+     RowBox[{
+      RowBox[{"k", "\[UndirectedEdge]", 
+       RowBox[{"RandomChoice", "[", 
+        RowBox[{"Table", "[", 
+         RowBox[{"k", ",", 
+          RowBox[{"{", 
+           RowBox[{"k", ",", "1", ",", "300"}], "}"}]}], "]"}], "]"}]}], ",", 
+      RowBox[{"{", 
+       RowBox[{"k", ",", "1", ",", "300"}], "}"}]}], "]"}]}], 
+   "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"S", "[", "0", "]"}], "=", 
+   RowBox[{"{", "1", "}"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"S", "[", "1", "]"}], "=", 
+   RowBox[{"VertexList", "[", 
+    RowBox[{"NeighborhoodGraph", "[", 
+     RowBox[{"H", ",", 
+      RowBox[{
+       RowBox[{"S", "[", "0", "]"}], "[", 
+       RowBox[{"[", "1", "]"}], "]"}]}], "]"}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"S", "[", "j", "]"}], "=", 
+    RowBox[{"Table", "[", 
+     RowBox[{
+      RowBox[{"VertexList", "[", 
+       RowBox[{"NeighborhoodGraph", "[", 
+        RowBox[{"H", ",", 
+         RowBox[{
+          RowBox[{"S", "[", 
+           RowBox[{"j", "-", "1"}], "]"}], "[", 
+          RowBox[{"[", "k", "]"}], "]"}]}], "]"}], "]"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"k", ",", "1", ",", 
+        RowBox[{"Length", "[", 
+         RowBox[{"S", "[", 
+          RowBox[{"j", "-", "1"}], "]"}], "]"}]}], "}"}]}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", "1", ",", 
+     RowBox[{"VertexCount", "[", "H", "]"}]}], "}"}]}], "]"}]}], "DisplayFormula", Evaluatable->False]
+},StyleDefinitions->"Default.nb"]

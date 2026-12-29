@@ -14,7 +14,29 @@ One saved run counted 33 working, 38 middle and 29 upper. Those counts total 100
 
 Compare a fresh draw with the recorded financial counts. Find how often the youngest band coincides with the graduate code. Switch on one consistency check and inspect the same rows again. Financial counts should stay fixed.
 
-A table describes a population at one instant. Add a rule to model change. For instance, let each agent choose a contact, introduce a message and compare reach across network rules. Use synthetic IDs. Omit fields unrelated to the question and explain every field you retain.
+The original nine lists are shown with their exact classroom labels in the experiment and in the source record. They are artificial categories. A marked education entry becomes unassigned in the optional consistency check. Neither the flag nor its repair was in the classroom generator.
+
+## What makes a society?
+
+The opening question asks about connected people, the groups they form and the spaces where they live. The notebook first builds a table of attributes. It does not yet connect the rows. Explain what a claim about friendship would require beyond the nine entries. Decide which attributes you can leave out entirely.
+
+## Build one individual
+
+Make one list per field. Choose a valid index independently in each list and retrieve its label. For age there are nine possible indices. The first denotes 0–10, the next eight ranges end with the separate over-80 category. The gender entries are the ten placeholder strings 1 through 10. No meanings are supplied for them. Read the complete nine lists below. They are deliberately crude classroom assumptions and cannot support inference about actual identities.
+
+## Build one hundred and count
+
+Repeat the entire row generator 100 times. Society[[All,1]] takes the first field from all rows. Counts gives the distribution of that field. In the stored example the order of appearance was Middle class 38, Working class 33 and Upperclass 29. Their sum is 100. Dividing by 100 gives the empirical proportions. A new call to RandomChoice will generally give different frequencies.
+
+## Try to break the generator
+
+With independent uniform draws, an age from 0–10 and graduate education coincide with probability 1/27. Flag that pair on the same row. Changing the education field to an unassigned code preserves the financial counts. It does not establish a realistic joint distribution. Explain how dependence between two attributes might change the frequency.
+
+## Finish the seminar investigation
+
+Distinguish population construction from a dynamical model. Attach a contact graph to the row IDs. Let one person begin informed, propagate the message and compare reach across three edge probabilities. Use at least 20 fresh runs at each setting. Include the hand check, a table, a plot, sources, one model correction and a remaining limitation. The graph is a proposed final extension of the class table.
+
+[Original record · Artifical society.nb](records/society.nb)
 
 ## Generate rows and count
 
@@ -40,6 +62,18 @@ BlockRandom[SeedRandom[199];
 ~~~
 
 Everyone ultimately reached under certain transmission belongs to the source component. Each trial draws a new graph. The seed is set once, outside the loop. Compare the median with the full range.
+
+## Use the nine classroom lists and retrieve labels
+
+~~~wolfram
+BlockRandom[SeedRandom[199];
+  Module[{fields,person,society},fields = {{"Working class","Middle class","Upperclass"},{"Minority","Mixed","Majority"},{"Left","Right"},{"Muslim","Christian","Atheist"},{"0-10","11-20","21-30","31-40","41-50","51-60","61-70","71-80",">80"},Map[ToString,Range[10]],{"Married","Not Married"},{"Part time","Full time","Unemployed"},{"HS","College","Graduate"}};
+  person = Map[Function[f,RandomChoice[f]],fields];
+  society = Table[Map[Function[f,RandomChoice[f]],fields],{100}];
+  {person,Dimensions[society],Counts[Part[society,All,1]]}]]
+~~~
+
+This preserves the original list order and the independent uniform choices. The demonstration row precedes the separate population of 100.
 
 ## Check
 

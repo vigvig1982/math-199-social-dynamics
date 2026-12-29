@@ -16,6 +16,26 @@ Compare the two setups. In the eight-person version, inspect 8 before and after 
 
 Seven people give 2⁷ = 128 starting profiles. With fixed edges, current scores and deterministic ties, a repeated profile forces the future to repeat. With accumulated earnings the state also includes the ledger. One repeated profile alone cannot establish a cycle.
 
+## Read each edge twice
+
+For a row player the four payoffs against C and D are β − γ and −γ when cooperating, β and 0 when defecting. In the seven-player example the five links incident to cooperators count five gifts, worth 8 − 2 each to the group. The total is 30. Check that the first profile is C D D C D D D and the score vector is (−4, 16, 0, −6, 8, 16, 0). A switching decision uses only eligible people and happens simultaneously.
+
+## Follow the eight agents
+
+Begin C C D D C D C D. The second activity calls cost ψ. With β = 5 and ψ = 3, agent 2 meets a defector and a cooperator and earns −3 + 2 = −1. Agent 8 compares agent 5 at −9 with agent 7 at −4. Even though 8 earned 10, the rule requires copying a neighbor. Accumulated earnings stay with a person who changes action.
+
+## Change one assumption
+
+Replace compulsory copying with a requirement that a neighbor strictly outperform the focal agent. Under that rule 8 stays D on the first update. All four original cooperators change to D, so defection fills the network. Return to the original setup before changing cost. The manuscript left some ties open. The eight-person lab uses the lowest numbered eligible best neighbor.
+
+## Why a flat line can mislead
+
+With two players, one C and one D, compulsory copying swaps their strategies every round. The fraction cooperating stays at 1/2, but the profile has period two. On an all-C triangle each agent earns 2(5 − 3) = 4 every round. The profile stays constant but the cumulative ledger grows. A complete state must contain everything needed to determine the next update.
+
+## Audit all seven-player starts
+
+Encode C as 1 and D as 0. Enumerate all 128 binary profiles at the original cost, then vary the cost with the same graph. For each trajectory, record the first repeated profile and the distance back to its first occurrence. A fixed point has period 1. Compare the class notebook’s round 5 counts with the eventual periods in the experiment. At cost 2 the eventual counts provide a check. Of the 128 starts, 118 end at all D, three at four cooperators, two at five, and five at all C. Every one reaches a fixed profile. The finite-profile argument applies to current scoring. Do not use it for an unbounded ledger.
+
 ## Seven players and all 128 starts
 
 ~~~wolfram
@@ -37,6 +57,14 @@ Module[{edges = {{1,4},{2,4},{2,7},{3,4},{3,5},{4,5},{4,6},{5,8},{6,7},{7,8}},a,
 ~~~
 
 The ledger paired with each new profile includes the round that determined it. The initial ledger is zero.
+
+## Two controls for convergence
+
+~~~wolfram
+{NestList[Reverse,{1,0},5],Table[{k,ConstantArray[2*(5-3)*k,3]},{k,0,5}]}
+~~~
+
+One experiment changes individual choices without moving the proportion. The other keeps choices fixed while earnings change.
 
 ## Check
 

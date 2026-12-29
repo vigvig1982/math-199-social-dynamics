@@ -9,3 +9,6 @@ Module[{edges = {{1,4},{2,4},{2,7},{3,4},{3,5},{4,5},{4,6},{5,8},{6,7},{7,8}},a,
   step = Function[state,Module[{x = First[state],score},score = Last[state]+5*Dot[a,x]-3*x*Map[Total,a];
   {Table[Part[x,Min[MaximalBy[Flatten[Position[Part[a,i],1]],Function[j,Part[score,j]]]]],{i,8}],score}]];
   NestList[step,{{1,1,0,0,1,0,1,0},ConstantArray[0,8]},4]]
+
+(* Two controls for convergence *)
+{NestList[Reverse,{1,0},5],Table[{k,ConstantArray[2*(5-3)*k,3]},{k,0,5}]}

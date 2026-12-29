@@ -1,0 +1,577 @@
+[
+ {
+  "ch": 2,
+  "key": "week-2",
+  "title": "Week 2",
+  "file": "Week_2.nb",
+  "entries": [
+   [
+    "text",
+    "How do we translate a story into mathematics\nVariables, proportions, functions, tables and plots\n\nLet us start with a fictive population of n individuals. In this population, every individual has 5 traits: openness, conscientious, extroversion, agreeability and neuroticism. \n\nEvery individual in this population will be represented by a vector or an ordered list with the sequence of numbers in this list congruent with the traits described above (in that specific order.) \n\nIn addition to this, we will assume that every trait is observed on a continuous scale of 0 to 1, where 0 means complete absence of the given trait and 1, the highest possible rating. \n Suppose for instance that Individual 1 has 0.5 for openness. This would mean that this individual has a relatively open personality compared to an individual whose score is 0.2"
+   ],
+   [
+    "code",
+    "n=15;\n{{0.5,0.1,0.4,0.8,0.23},{0.2,0.3,0.9,0.8,0.7}}",
+    "BoxData[{\n RowBox[{\n  RowBox[{\"n\", \"=\", \"15\"}], \";\"}], \"\\[IndentingNewLine]\", \n RowBox[{\"{\", \n  RowBox[{\n   RowBox[{\"{\", \n    RowBox[{\"0.5\", \",\", \"0.1\", \",\", \"0.4\", \",\", \"0.8\", \",\", \"0.23\"}], \"}\"}], \",\", \n   RowBox[{\"{\", \n    RowBox[{\"0.2\", \",\", \"0.3\", \",\", \"0.9\", \",\", \"0.8\", \",\", \"0.7\"}], \"}\"}]}], \n  \"}\"}]}]"
+   ],
+   [
+    "code",
+    "population=Table[Table[RandomReal[{0,1}],{k,1,5}],{j,1,n}];",
+    "BoxData[\n RowBox[{\n  RowBox[{\"population\", \"=\", \n   RowBox[{\"Table\", \"[\", \n    RowBox[{\n     RowBox[{\"Table\", \"[\", \n      RowBox[{\n       RowBox[{\"RandomReal\", \"[\", \n        RowBox[{\"{\", \n         RowBox[{\"0\", \",\", \"1\"}], \"}\"}], \"]\"}], \",\", \n       RowBox[{\"{\", \n        RowBox[{\"k\", \",\", \"1\", \",\", \"5\"}], \"}\"}]}], \"]\"}], \",\", \n     RowBox[{\"{\", \n      RowBox[{\"j\", \",\", \"1\", \",\", \"n\"}], \"}\"}]}], \"]\"}]}], \";\"}]]"
+   ],
+   [
+    "code",
+    "population[[5]]",
+    "BoxData[\n RowBox[{\"population\", \"[\", \n  RowBox[{\"[\", \"5\", \"]\"}], \"]\"}]]"
+   ],
+   [
+    "code",
+    "population//MatrixForm",
+    "BoxData[\n RowBox[{\"population\", \"//\", \"MatrixForm\"}]]"
+   ],
+   [
+    "code",
+    "MatrixForm[population]",
+    "BoxData[\n RowBox[{\"MatrixForm\", \"[\", \"population\", \"]\"}]]"
+   ],
+   [
+    "code",
+    "MatrixPlot[population]",
+    "BoxData[\n RowBox[{\"MatrixPlot\", \"[\", \"population\", \"]\"}]]"
+   ],
+   [
+    "text",
+    "Question about proportion: how many individuals in our population score on openness above 0.6? What is the proportion of this individuals scoring above 0.6 on openness?"
+   ],
+   [
+    "code",
+    "population[[All,1]]//MatrixForm",
+    "BoxData[\n RowBox[{\n  RowBox[{\"population\", \"[\", \n   RowBox[{\"[\", \n    RowBox[{\"All\", \",\", \"1\"}], \"]\"}], \"]\"}], \"//\", \"MatrixForm\"}]]"
+   ],
+   [
+    "code",
+    "Table[population[[All,1]][[k]]>0.6,{k,1,n}]",
+    "BoxData[\n RowBox[{\"Table\", \"[\", \n  RowBox[{\n   RowBox[{\n    RowBox[{\n     RowBox[{\"population\", \"[\", \n      RowBox[{\"[\", \n       RowBox[{\"All\", \",\", \"1\"}], \"]\"}], \"]\"}], \"[\", \n     RowBox[{\"[\", \"k\", \"]\"}], \"]\"}], \">\", \"0.6\"}], \",\", \n   RowBox[{\"{\", \n    RowBox[{\"k\", \",\", \"1\", \",\", \"n\"}], \"}\"}]}], \"]\"}]]"
+   ],
+   [
+    "code",
+    "Count[Table[population[[All,1]][[k]]>0.6,{k,1,n}],True]",
+    "BoxData[\n RowBox[{\"Count\", \"[\", \n  RowBox[{\n   RowBox[{\"Table\", \"[\", \n    RowBox[{\n     RowBox[{\n      RowBox[{\n       RowBox[{\"population\", \"[\", \n        RowBox[{\"[\", \n         RowBox[{\"All\", \",\", \"1\"}], \"]\"}], \"]\"}], \"[\", \n       RowBox[{\"[\", \"k\", \"]\"}], \"]\"}], \">\", \"0.6\"}], \",\", \n     RowBox[{\"{\", \n      RowBox[{\"k\", \",\", \"1\", \",\", \"n\"}], \"}\"}]}], \"]\"}], \",\", \"True\"}], \n  \"]\"}]]"
+   ],
+   [
+    "code",
+    "N[Count[Table[population[[All,1]][[k]]>0.6,{k,1,n}],True]/n]",
+    "BoxData[\n RowBox[{\"N\", \"[\", \n  RowBox[{\n   RowBox[{\"Count\", \"[\", \n    RowBox[{\n     RowBox[{\"Table\", \"[\", \n      RowBox[{\n       RowBox[{\n        RowBox[{\n         RowBox[{\"population\", \"[\", \n          RowBox[{\"[\", \n           RowBox[{\"All\", \",\", \"1\"}], \"]\"}], \"]\"}], \"[\", \n         RowBox[{\"[\", \"k\", \"]\"}], \"]\"}], \">\", \"0.6\"}], \",\", \n       RowBox[{\"{\", \n        RowBox[{\"k\", \",\", \"1\", \",\", \"n\"}], \"}\"}]}], \"]\"}], \",\", \"True\"}], \n    \"]\"}], \"/\", \"n\"}], \"]\"}]]"
+   ],
+   [
+    "text",
+    "As the number of individuals within our population is growing, on average, what is the proportion of individuals scoring above 0.6 on trait openness?"
+   ],
+   [
+    "code",
+    "PopulationFunction[n_]:=Table[Table[RandomReal[{0,1}],{k,1,5}],{j,1,n}]",
+    "BoxData[\n RowBox[{\n  RowBox[{\"PopulationFunction\", \"[\", \"n_\", \"]\"}], \":=\", \n  RowBox[{\"Table\", \"[\", \n   RowBox[{\n    RowBox[{\"Table\", \"[\", \n     RowBox[{\n      RowBox[{\"RandomReal\", \"[\", \n       RowBox[{\"{\", \n        RowBox[{\"0\", \",\", \"1\"}], \"}\"}], \"]\"}], \",\", \n      RowBox[{\"{\", \n       RowBox[{\"k\", \",\", \"1\", \",\", \"5\"}], \"}\"}]}], \"]\"}], \",\", \n    RowBox[{\"{\", \n     RowBox[{\"j\", \",\", \"1\", \",\", \"n\"}], \"}\"}]}], \"]\"}]}]]"
+   ],
+   [
+    "code",
+    "PopulationFunction[100]//MatrixForm;\nTable[N[Count[Table[PopulationFunction[m][[All,1]][[k]]>0.6,{k,1,m}],True]/m],{m,1,200}]",
+    "BoxData[{\n RowBox[{\n  RowBox[{\n   RowBox[{\"PopulationFunction\", \"[\", \"100\", \"]\"}], \"//\", \"MatrixForm\"}], \n  \";\"}], \"\\[IndentingNewLine]\", \n RowBox[{\"Table\", \"[\", \n  RowBox[{\n   RowBox[{\"N\", \"[\", \n    RowBox[{\n     RowBox[{\"Count\", \"[\", \n      RowBox[{\n       RowBox[{\"Table\", \"[\", \n        RowBox[{\n         RowBox[{\n          RowBox[{\n           RowBox[{\n            RowBox[{\"PopulationFunction\", \"[\", \"m\", \"]\"}], \"[\", \n            RowBox[{\"[\", \n             RowBox[{\"All\", \",\", \"1\"}], \"]\"}], \"]\"}], \"[\", \n           RowBox[{\"[\", \"k\", \"]\"}], \"]\"}], \">\", \"0.6\"}], \",\", \n         RowBox[{\"{\", \n          RowBox[{\"k\", \",\", \"1\", \",\", \"m\"}], \"}\"}]}], \"]\"}], \",\", \"True\"}], \n      \"]\"}], \"/\", \"m\"}], \"]\"}], \",\", \n   RowBox[{\"{\", \n    RowBox[{\"m\", \",\", \"1\", \",\", \"200\"}], \"}\"}]}], \"]\"}]}]"
+   ],
+   [
+    "code",
+    "ListPlot[Table[N[Count[Table[PopulationFunction[m][[All,1]][[k]]>0.6,{k,1,m}],True]/m],{m,1,200}]]",
+    "BoxData[\n RowBox[{\"ListPlot\", \"[\", \n  RowBox[{\"Table\", \"[\", \n   RowBox[{\n    RowBox[{\"N\", \"[\", \n     RowBox[{\n      RowBox[{\"Count\", \"[\", \n       RowBox[{\n        RowBox[{\"Table\", \"[\", \n         RowBox[{\n          RowBox[{\n           RowBox[{\n            RowBox[{\n             RowBox[{\"PopulationFunction\", \"[\", \"m\", \"]\"}], \"[\", \n             RowBox[{\"[\", \n              RowBox[{\"All\", \",\", \"1\"}], \"]\"}], \"]\"}], \"[\", \n            RowBox[{\"[\", \"k\", \"]\"}], \"]\"}], \">\", \"0.6\"}], \",\", \n          RowBox[{\"{\", \n           RowBox[{\"k\", \",\", \"1\", \",\", \"m\"}], \"}\"}]}], \"]\"}], \",\", \"True\"}], \n       \"]\"}], \"/\", \"m\"}], \"]\"}], \",\", \n    RowBox[{\"{\", \n     RowBox[{\"m\", \",\", \"1\", \",\", \"200\"}], \"}\"}]}], \"]\"}], \"]\"}]]"
+   ],
+   [
+    "code",
+    "ListLinePlot[Table[N[Count[Table[PopulationFunction[m][[All,1]][[k]]>0.6,{k,1,m}],True]/m],{m,1,2000}]]",
+    "BoxData[\n RowBox[{\"ListLinePlot\", \"[\", \n  RowBox[{\"Table\", \"[\", \n   RowBox[{\n    RowBox[{\"N\", \"[\", \n     RowBox[{\n      RowBox[{\"Count\", \"[\", \n       RowBox[{\n        RowBox[{\"Table\", \"[\", \n         RowBox[{\n          RowBox[{\n           RowBox[{\n            RowBox[{\n             RowBox[{\"PopulationFunction\", \"[\", \"m\", \"]\"}], \"[\", \n             RowBox[{\"[\", \n              RowBox[{\"All\", \",\", \"1\"}], \"]\"}], \"]\"}], \"[\", \n            RowBox[{\"[\", \"k\", \"]\"}], \"]\"}], \">\", \"0.6\"}], \",\", \n          RowBox[{\"{\", \n           RowBox[{\"k\", \",\", \"1\", \",\", \"m\"}], \"}\"}]}], \"]\"}], \",\", \"True\"}], \n       \"]\"}], \"/\", \"m\"}], \"]\"}], \",\", \n    RowBox[{\"{\", \n     RowBox[{\"m\", \",\", \"1\", \",\", \"2000\"}], \"}\"}]}], \"]\"}], \"]\"}]]"
+   ]
+  ]
+ },
+ {
+  "ch": 2,
+  "key": "in-class",
+  "title": "In-class activities",
+  "file": "In-class activities.nb",
+  "entries": [
+   [
+    "code",
+    "{RandomReal[{0,1}],RandomReal[{0,1}],RandomReal[{0,1}],RandomReal[{0,1}],RandomReal[{0,1}]}",
+    "BoxData[\n RowBox[{\"{\", \n  RowBox[{\n   RowBox[{\"RandomReal\", \"[\", \n    RowBox[{\"{\", \n     RowBox[{\"0\", \",\", \"1\"}], \"}\"}], \"]\"}], \",\", \n   RowBox[{\"RandomReal\", \"[\", \n    RowBox[{\"{\", \n     RowBox[{\"0\", \",\", \"1\"}], \"}\"}], \"]\"}], \",\", \n   RowBox[{\"RandomReal\", \"[\", \n    RowBox[{\"{\", \n     RowBox[{\"0\", \",\", \"1\"}], \"}\"}], \"]\"}], \",\", \n   RowBox[{\"RandomReal\", \"[\", \n    RowBox[{\"{\", \n     RowBox[{\"0\", \",\", \"1\"}], \"}\"}], \"]\"}], \",\", \n   RowBox[{\"RandomReal\", \"[\", \n    RowBox[{\"{\", \n     RowBox[{\"0\", \",\", \"1\"}], \"}\"}], \"]\"}]}], \"}\"}]]"
+   ],
+   [
+    "code",
+    "n=15;",
+    "BoxData[\n RowBox[{\n  RowBox[{\"n\", \"=\", \"15\"}], \";\"}]]"
+   ],
+   [
+    "code",
+    "population=Table[Table[RandomReal[{0,1}],{trait,1,5}],{size,1,n}]",
+    "BoxData[\n RowBox[{\"population\", \"=\", \n  RowBox[{\"Table\", \"[\", \n   RowBox[{\n    RowBox[{\"Table\", \"[\", \n     RowBox[{\n      RowBox[{\"RandomReal\", \"[\", \n       RowBox[{\"{\", \n        RowBox[{\"0\", \",\", \"1\"}], \"}\"}], \"]\"}], \",\", \n      RowBox[{\"{\", \n       RowBox[{\"trait\", \",\", \"1\", \",\", \"5\"}], \"}\"}]}], \"]\"}], \",\", \n    RowBox[{\"{\", \n     RowBox[{\"size\", \",\", \"1\", \",\", \"n\"}], \"}\"}]}], \"]\"}]}]]"
+   ],
+   [
+    "code",
+    "MatrixForm[population]",
+    "BoxData[\n RowBox[{\"MatrixForm\", \"[\", \"population\", \"]\"}]]"
+   ],
+   [
+    "code",
+    "RandomInteger[{1,20}]",
+    "BoxData[\n RowBox[{\"RandomInteger\", \"[\", \n  RowBox[{\"{\", \n   RowBox[{\"1\", \",\", \"20\"}], \"}\"}], \"]\"}]]"
+   ],
+   [
+    "code",
+    "population[[5]]",
+    "BoxData[\n RowBox[{\"population\", \"[\", \n  RowBox[{\"[\", \"5\", \"]\"}], \"]\"}]]"
+   ],
+   [
+    "code",
+    "MatrixPlot[population,Mesh->True]",
+    "BoxData[\n RowBox[{\"MatrixPlot\", \"[\", \n  RowBox[{\"population\", \",\", \n   RowBox[{\"Mesh\", \"->\", \"True\"}]}], \"]\"}]]"
+   ],
+   [
+    "text",
+    "Count of subjects in a population declared above who have a score of 0.4 or higher in trait conscientiousness"
+   ],
+   [
+    "code",
+    "Count[Table[population[[All,2]][[k]]>0.4,{k,1,15}],True]",
+    "BoxData[\n RowBox[{\"Count\", \"[\", \n  RowBox[{\n   RowBox[{\"Table\", \"[\", \n    RowBox[{\n     RowBox[{\n      RowBox[{\n       RowBox[{\"population\", \"[\", \n        RowBox[{\"[\", \n         RowBox[{\"All\", \",\", \"2\"}], \"]\"}], \"]\"}], \"[\", \n       RowBox[{\"[\", \"k\", \"]\"}], \"]\"}], \">\", \"0.4\"}], \",\", \n     RowBox[{\"{\", \n      RowBox[{\"k\", \",\", \"1\", \",\", \"15\"}], \"}\"}]}], \"]\"}], \",\", \"True\"}], \n  \"]\"}]]"
+   ],
+   [
+    "text",
+    "As the number of individuals in the population is growing, on average what is the proportion of individuals scoring at and above 0.6 on trait neuroticism?"
+   ],
+   [
+    "code",
+    "Count[Table[population[[All,5]][[k]]>=0.6,{k,1,Length[population]}],True]",
+    "BoxData[\n RowBox[{\"Count\", \"[\", \n  RowBox[{\n   RowBox[{\"Table\", \"[\", \n    RowBox[{\n     RowBox[{\n      RowBox[{\n       RowBox[{\"population\", \"[\", \n        RowBox[{\"[\", \n         RowBox[{\"All\", \",\", \"5\"}], \"]\"}], \"]\"}], \"[\", \n       RowBox[{\"[\", \"k\", \"]\"}], \"]\"}], \">=\", \"0.6\"}], \",\", \n     RowBox[{\"{\", \n      RowBox[{\"k\", \",\", \"1\", \",\", \n       RowBox[{\"Length\", \"[\", \"population\", \"]\"}]}], \"}\"}]}], \"]\"}], \",\", \n   \"True\"}], \"]\"}]]"
+   ],
+   [
+    "text",
+    "In order to answer the question at hand, we will need to remodel population into a function"
+   ],
+   [
+    "code",
+    "pop[n_]:=Table[Table[RandomReal[{0,1}],{k,1,5}],{j,1,n}]",
+    "BoxData[\n RowBox[{\n  RowBox[{\"pop\", \"[\", \"n_\", \"]\"}], \":=\", \n  RowBox[{\"Table\", \"[\", \n   RowBox[{\n    RowBox[{\"Table\", \"[\", \n     RowBox[{\n      RowBox[{\"RandomReal\", \"[\", \n       RowBox[{\"{\", \n        RowBox[{\"0\", \",\", \"1\"}], \"}\"}], \"]\"}], \",\", \n      RowBox[{\"{\", \n       RowBox[{\"k\", \",\", \"1\", \",\", \"5\"}], \"}\"}]}], \"]\"}], \",\", \n    RowBox[{\"{\", \n     RowBox[{\"j\", \",\", \"1\", \",\", \"n\"}], \"}\"}]}], \"]\"}]}]]"
+   ],
+   [
+    "code",
+    "Table[pop[k]//MatrixForm,{k,1,10}]",
+    "BoxData[\n RowBox[{\"Table\", \"[\", \n  RowBox[{\n   RowBox[{\n    RowBox[{\"pop\", \"[\", \"k\", \"]\"}], \"//\", \"MatrixForm\"}], \",\", \n   RowBox[{\"{\", \n    RowBox[{\"k\", \",\", \"1\", \",\", \"10\"}], \"}\"}]}], \"]\"}]]"
+   ],
+   [
+    "text",
+    "Let m be the variable keeping track of the number of individuals in the population"
+   ],
+   [
+    "code",
+    "Table[Mean[Table[Mean[Table[Count[Table[pop[j][[All,5]][[k]]>=0.6,{k,1,Length[pop[j]]}],True],{j,1,m}]/m],{m,1,25}]//N],{k,1,20}]",
+    "BoxData[\n RowBox[{\"Table\", \"[\", \n  RowBox[{\n   RowBox[{\"Mean\", \"[\", \n    RowBox[{\n     RowBox[{\"Table\", \"[\", \n      RowBox[{\n       RowBox[{\"Mean\", \"[\", \n        RowBox[{\n         RowBox[{\"Table\", \"[\", \n          RowBox[{\n           RowBox[{\"Count\", \"[\", \n            RowBox[{\n             RowBox[{\"Table\", \"[\", \n              RowBox[{\n               RowBox[{\n                RowBox[{\n                 RowBox[{\n                  RowBox[{\"pop\", \"[\", \"j\", \"]\"}], \"[\", \n                  RowBox[{\"[\", \n                   RowBox[{\"All\", \",\", \"5\"}], \"]\"}], \"]\"}], \"[\", \n                 RowBox[{\"[\", \"k\", \"]\"}], \"]\"}], \">=\", \"0.6\"}], \",\", \n               RowBox[{\"{\", \n                RowBox[{\"k\", \",\", \"1\", \",\", \n                 RowBox[{\"Length\", \"[\", \n                  RowBox[{\"pop\", \"[\", \"j\", \"]\"}], \"]\"}]}], \"}\"}]}], \"]\"}], \n             \",\", \"True\"}], \"]\"}], \",\", \n           RowBox[{\"{\", \n            RowBox[{\"j\", \",\", \"1\", \",\", \"m\"}], \"}\"}]}], \"]\"}], \"/\", \"m\"}], \n        \"]\"}], \",\", \n       RowBox[{\"{\", \n        RowBox[{\"m\", \",\", \"1\", \",\", \"25\"}], \"}\"}]}], \"]\"}], \"//\", \"N\"}], \n    \"]\"}], \",\", \n   RowBox[{\"{\", \n    RowBox[{\"k\", \",\", \"1\", \",\", \"20\"}], \"}\"}]}], \"]\"}]]"
+   ],
+   [
+    "code",
+    "ListLinePlot[{0.2271859465994343`,0.26587803314328995`,0.21920854327514214`,0.21133494058789284`,0.2302926449784678`,0.22284688854526621`,0.22073106008255813`,0.27523267365875764`,0.20366081126336688`,0.23140038428004214`,0.24933453939619737`,0.21078727745963108`,0.20519250187575494`,0.20906377789083166`,0.20891559973091314`,0.21711570142971198`,0.24572396092867752`,0.24930827265390731`,0.19944128549443524`,0.196417109260096`},PlotRange->1]",
+    "BoxData[\n RowBox[{\"ListLinePlot\", \"[\", \n  RowBox[{\n   RowBox[{\"{\", \n    RowBox[{\n    \"0.2271859465994343`\", \",\", \"0.26587803314328995`\", \",\", \n     \"0.21920854327514214`\", \",\", \"0.21133494058789284`\", \",\", \n     \"0.2302926449784678`\", \",\", \"0.22284688854526621`\", \",\", \n     \"0.22073106008255813`\", \",\", \"0.27523267365875764`\", \",\", \n     \"0.20366081126336688`\", \",\", \"0.23140038428004214`\", \",\", \n     \"0.24933453939619737`\", \",\", \"0.21078727745963108`\", \",\", \n     \"0.20519250187575494`\", \",\", \"0.20906377789083166`\", \",\", \n     \"0.20891559973091314`\", \",\", \"0.21711570142971198`\", \",\", \n     \"0.24572396092867752`\", \",\", \"0.24930827265390731`\", \",\", \n     \"0.19944128549443524`\", \",\", \"0.196417109260096`\"}], \"}\"}], \",\", \n   RowBox[{\"PlotRange\", \"->\", \"1\"}]}], \"]\"}]]"
+   ],
+   [
+    "text",
+    "As the number of individuals in the population is growing, on average what is the proportion of individuals scoring at and above 0.7 on trait conscientiousness  at and above 0.8 on agreeable and at and below 0.2 on neuroticism?"
+   ],
+   [
+    "code",
+    "L=Table[Mean[Table[Mean[Table[Count[Table[pop[j][[All,2]][[k]]>=0.7&&pop[j][[All,4]][[k]]>=0.8&&pop[j][[All,5]][[k]]<=0.2,{k,1,Length[pop[j]]}],True],{j,1,m}]/m],{m,1,25}]//N],{k,1,20}]",
+    "BoxData[\n RowBox[{\"L\", \"=\", \n  RowBox[{\"Table\", \"[\", \n   RowBox[{\n    RowBox[{\"Mean\", \"[\", \n     RowBox[{\n      RowBox[{\"Table\", \"[\", \n       RowBox[{\n        RowBox[{\"Mean\", \"[\", \n         RowBox[{\n          RowBox[{\"Table\", \"[\", \n           RowBox[{\n            RowBox[{\"Count\", \"[\", \n             RowBox[{\n              RowBox[{\"Table\", \"[\", \n               RowBox[{\n                RowBox[{\n                 RowBox[{\n                  RowBox[{\n                   RowBox[{\n                    RowBox[{\"pop\", \"[\", \"j\", \"]\"}], \"[\", \n                    RowBox[{\"[\", \n                    RowBox[{\"All\", \",\", \"2\"}], \"]\"}], \"]\"}], \"[\", \n                   RowBox[{\"[\", \"k\", \"]\"}], \"]\"}], \">=\", \"0.7\"}], \"&&\", \n                 RowBox[{\n                  RowBox[{\n                   RowBox[{\n                    RowBox[{\"pop\", \"[\", \"j\", \"]\"}], \"[\", \n                    RowBox[{\"[\", \n                    RowBox[{\"All\", \",\", \"4\"}], \"]\"}], \"]\"}], \"[\", \n                   RowBox[{\"[\", \"k\", \"]\"}], \"]\"}], \">=\", \"0.8\"}], \"&&\", \n                 RowBox[{\n                  RowBox[{\n                   RowBox[{\n                    RowBox[{\"pop\", \"[\", \"j\", \"]\"}], \"[\", \n                    RowBox[{\"[\", \n                    RowBox[{\"All\", \",\", \"5\"}], \"]\"}], \"]\"}], \"[\", \n                   RowBox[{\"[\", \"k\", \"]\"}], \"]\"}], \"<=\", \"0.2\"}]}], \",\", \n                RowBox[{\"{\", \n                 RowBox[{\"k\", \",\", \"1\", \",\", \n                  RowBox[{\"Length\", \"[\", \n                   RowBox[{\"pop\", \"[\", \"j\", \"]\"}], \"]\"}]}], \"}\"}]}], \"]\"}], \n              \",\", \"True\"}], \"]\"}], \",\", \n            RowBox[{\"{\", \n             RowBox[{\"j\", \",\", \"1\", \",\", \"m\"}], \"}\"}]}], \"]\"}], \"/\", \"m\"}], \n         \"]\"}], \",\", \n        RowBox[{\"{\", \n         RowBox[{\"m\", \",\", \"1\", \",\", \"25\"}], \"}\"}]}], \"]\"}], \"//\", \"N\"}], \n     \"]\"}], \",\", \n    RowBox[{\"{\", \n     RowBox[{\"k\", \",\", \"1\", \",\", \"20\"}], \"}\"}]}], \"]\"}]}]]"
+   ],
+   [
+    "code",
+    "ListLinePlot[L,PlotRange->1]",
+    "BoxData[\n RowBox[{\"ListLinePlot\", \"[\", \n  RowBox[{\"L\", \",\", \n   RowBox[{\"PlotRange\", \"->\", \"1\"}]}], \"]\"}]]"
+   ]
+  ]
+ },
+ {
+  "ch": 3,
+  "key": "simple-rules",
+  "title": "How can a simple rule generate change?",
+  "file": "How can a simple rule generate change.nb",
+  "entries": [
+   [
+    "text",
+    "How can a simple rule generate change: Define precisely what a rule is in your own words in one or two paragraphs. Moreover, write at least 3 sentences explaining how this translates into a mathematically sound definition\n\nA mathematical rule is a precise prescription that determines how an admissible input is transformed into an output. Formally, if X is the set of all admissible inputs and Y is a set of possible outputs, a rule f is a function f: X -> Y such that every element x in X is assigned exactly one value in Y called f(x)."
+   ],
+   [
+    "code",
+    "f[x_]:=2x+1",
+    "BoxData[\n RowBox[{\n  RowBox[{\"f\", \"[\", \"x_\", \"]\"}], \":=\", \n  RowBox[{\n   RowBox[{\"2\", \"x\"}], \"+\", \"1\"}]}]]"
+   ],
+   [
+    "code",
+    "f[0]",
+    "BoxData[\n RowBox[{\"f\", \"[\", \"0\", \"]\"}]]"
+   ],
+   [
+    "code",
+    "f[2]",
+    "BoxData[\n RowBox[{\"f\", \"[\", \"2\", \"]\"}]]"
+   ],
+   [
+    "text",
+    "What would happen if you keep iterating f from a starting value?"
+   ],
+   [
+    "code",
+    "x=1;\n{x,f[x],f[f[x]],f[f[f[x]]]}",
+    "BoxData[{\n RowBox[{\n  RowBox[{\"x\", \"=\", \"1\"}], \";\"}], \"\\[IndentingNewLine]\", \n RowBox[{\"{\", \n  RowBox[{\"x\", \",\", \n   RowBox[{\"f\", \"[\", \"x\", \"]\"}], \",\", \n   RowBox[{\"f\", \"[\", \n    RowBox[{\"f\", \"[\", \"x\", \"]\"}], \"]\"}], \",\", \n   RowBox[{\"f\", \"[\", \n    RowBox[{\"f\", \"[\", \n     RowBox[{\"f\", \"[\", \"x\", \"]\"}], \"]\"}], \"]\"}]}], \"}\"}]}]"
+   ],
+   [
+    "code",
+    "Table[Nest[f,x,k],{k,1,20}]",
+    "BoxData[\n RowBox[{\"Table\", \"[\", \n  RowBox[{\n   RowBox[{\"Nest\", \"[\", \n    RowBox[{\"f\", \",\", \"x\", \",\", \"k\"}], \"]\"}], \",\", \n   RowBox[{\"{\", \n    RowBox[{\"k\", \",\", \"1\", \",\", \"20\"}], \"}\"}]}], \"]\"}]]"
+   ],
+   [
+    "code",
+    "PrimeQ[Table[Nest[f,x,k],{k,1,20}]]",
+    "BoxData[\n RowBox[{\"PrimeQ\", \"[\", \n  RowBox[{\"Table\", \"[\", \n   RowBox[{\n    RowBox[{\"Nest\", \"[\", \n     RowBox[{\"f\", \",\", \"x\", \",\", \"k\"}], \"]\"}], \",\", \n    RowBox[{\"{\", \n     RowBox[{\"k\", \",\", \"1\", \",\", \"20\"}], \"}\"}]}], \"]\"}], \"]\"}]]"
+   ],
+   [
+    "code",
+    "h[x_]:=4x(1-x)",
+    "BoxData[\n RowBox[{\n  RowBox[{\"h\", \"[\", \"x_\", \"]\"}], \":=\", \n  RowBox[{\"4\", \"x\", \n   RowBox[{\"(\", \n    RowBox[{\"1\", \"-\", \"x\"}], \")\"}]}]}]]"
+   ],
+   [
+    "code",
+    "Plot[h[x],{x,0,1}]",
+    "BoxData[\n RowBox[{\"Plot\", \"[\", \n  RowBox[{\n   RowBox[{\"h\", \"[\", \"x\", \"]\"}], \",\", \n   RowBox[{\"{\", \n    RowBox[{\"x\", \",\", \"0\", \",\", \"1\"}], \"}\"}]}], \"]\"}]]"
+   ],
+   [
+    "code",
+    "Table[Nest[h,0.2,k],{k,1,20}]",
+    "BoxData[\n RowBox[{\"Table\", \"[\", \n  RowBox[{\n   RowBox[{\"Nest\", \"[\", \n    RowBox[{\"h\", \",\", \"0.2\", \",\", \"k\"}], \"]\"}], \",\", \n   RowBox[{\"{\", \n    RowBox[{\"k\", \",\", \"1\", \",\", \"20\"}], \"}\"}]}], \"]\"}]]"
+   ],
+   [
+    "code",
+    "ListLinePlot[Table[Nest[h,0.2,k],{k,1,20}]]",
+    "BoxData[\n RowBox[{\"ListLinePlot\", \"[\", \n  RowBox[{\"Table\", \"[\", \n   RowBox[{\n    RowBox[{\"Nest\", \"[\", \n     RowBox[{\"h\", \",\", \"0.2\", \",\", \"k\"}], \"]\"}], \",\", \n    RowBox[{\"{\", \n     RowBox[{\"k\", \",\", \"1\", \",\", \"20\"}], \"}\"}]}], \"]\"}], \"]\"}]]"
+   ],
+   [
+    "code",
+    "g[t_]:=4 (Sin[Pi t])^2(1-(Sin[Pi t])^2)",
+    "BoxData[\n RowBox[{\n  RowBox[{\"g\", \"[\", \"t_\", \"]\"}], \":=\", \n  RowBox[{\"4\", \" \", \n   RowBox[{\n    RowBox[{\"(\", \n     RowBox[{\"Sin\", \"[\", \n      RowBox[{\"Pi\", \" \", \"t\"}], \"]\"}], \")\"}], \"^\", \"2\"}], \n   RowBox[{\"(\", \n    RowBox[{\"1\", \"-\", \n     RowBox[{\n      RowBox[{\"(\", \n       RowBox[{\"Sin\", \"[\", \n        RowBox[{\"Pi\", \" \", \"t\"}], \"]\"}], \")\"}], \"^\", \"2\"}]}], \n    \")\"}]}]}]]"
+   ],
+   [
+    "code",
+    "g[t]",
+    "BoxData[\n RowBox[{\"g\", \"[\", \"t\", \"]\"}]]"
+   ],
+   [
+    "code",
+    "Plot[4 Sin[Pi t]^(2) (1-Sin[Pi t]^(2)),{t,0,2Pi}]",
+    "BoxData[\n RowBox[{\"Plot\", \"[\", \n  RowBox[{\n   RowBox[{\"4\", \" \", \n    SuperscriptBox[\n     RowBox[{\"Sin\", \"[\", \n      RowBox[{\"\\[Pi]\", \" \", \"t\"}], \"]\"}], \"2\"], \" \", \n    RowBox[{\"(\", \n     RowBox[{\"1\", \"-\", \n      SuperscriptBox[\n       RowBox[{\"Sin\", \"[\", \n        RowBox[{\"\\[Pi]\", \" \", \"t\"}], \"]\"}], \"2\"]}], \")\"}]}], \",\", \n   RowBox[{\"{\", \n    RowBox[{\"t\", \",\", \"0\", \",\", \n     RowBox[{\"2\", \"Pi\"}]}], \"}\"}]}], \"]\"}]]"
+   ],
+   [
+    "code",
+    "Table[Nest[g,7.2,k],{k,1,20}]",
+    "BoxData[\n RowBox[{\"Table\", \"[\", \n  RowBox[{\n   RowBox[{\"Nest\", \"[\", \n    RowBox[{\"g\", \",\", \"7.2\", \",\", \"k\"}], \"]\"}], \",\", \n   RowBox[{\"{\", \n    RowBox[{\"k\", \",\", \"1\", \",\", \"20\"}], \"}\"}]}], \"]\"}]]"
+   ],
+   [
+    "text",
+    "Dynamical systems: a simple function is applied repeated and the orbit can display stability, cycles, bifurcations, chaos, tipping points, fractals, synchronization and even computation. \nLet X be a state space and F: X ->X be an update rule, starting from x_0 in X, we may define x_(n+1) = F(x_n) and the resulting sequence is x_0, F(x_0), F(F(x_0)), ... is called the orbit of x_0."
+   ],
+   [
+    "code",
+    "f[x_]:=x/2\nTable[Nest[f,0.3,k],{k,1,50}]\nListLinePlot[Table[Nest[f,0.3,k],{k,1,50}],PlotRange->0.14]",
+    "BoxData[{\n RowBox[{\n  RowBox[{\"f\", \"[\", \"x_\", \"]\"}], \":=\", \n  RowBox[{\"x\", \"/\", \"2\"}]}], \"\\[IndentingNewLine]\", \n RowBox[{\"Table\", \"[\", \n  RowBox[{\n   RowBox[{\"Nest\", \"[\", \n    RowBox[{\"f\", \",\", \"0.3\", \",\", \"k\"}], \"]\"}], \",\", \n   RowBox[{\"{\", \n    RowBox[{\"k\", \",\", \"1\", \",\", \"50\"}], \"}\"}]}], \"]\"}], \"\\[IndentingNewLine]\", \n RowBox[{\"ListLinePlot\", \"[\", \n  RowBox[{\n   RowBox[{\"Table\", \"[\", \n    RowBox[{\n     RowBox[{\"Nest\", \"[\", \n      RowBox[{\"f\", \",\", \"0.3\", \",\", \"k\"}], \"]\"}], \",\", \n     RowBox[{\"{\", \n      RowBox[{\"k\", \",\", \"1\", \",\", \"50\"}], \"}\"}]}], \"]\"}], \",\", \n   RowBox[{\"PlotRange\", \"->\", \"0.14\"}]}], \"]\"}]}]"
+   ],
+   [
+    "text",
+    "A fractal is a geometric shape that is self-similar at every level of resolution. \nFor instance the Mandelbrot set is the set of all complex numbers c for which the sequence z_n=z_(n-1)^2+c does not diverge to infinity when the initial value is set to be equal to 0."
+   ],
+   [
+    "code",
+    "MandelbrotSetPlot[]",
+    "BoxData[\n RowBox[{\"MandelbrotSetPlot\", \"[\", \"]\"}]]"
+   ],
+   [
+    "text",
+    "Our next task is to attempt to construct a fractal-like set made out of triangles."
+   ],
+   [
+    "code",
+    "Triangle[{{-1/2,1},{0,3/2},{1/2,1}}]",
+    "BoxData[\n RowBox[{\"Triangle\", \"[\", \n  RowBox[{\"{\", \n   RowBox[{\n    RowBox[{\"{\", \n     RowBox[{\n      RowBox[{\n       RowBox[{\"-\", \"1\"}], \"/\", \"2\"}], \",\", \"1\"}], \"}\"}], \",\", \n    RowBox[{\"{\", \n     RowBox[{\"0\", \",\", \n      RowBox[{\"3\", \"/\", \"2\"}]}], \"}\"}], \",\", \n    RowBox[{\"{\", \n     RowBox[{\n      RowBox[{\"1\", \"/\", \"2\"}], \",\", \"1\"}], \"}\"}]}], \"}\"}], \"]\"}]]"
+   ],
+   [
+    "code",
+    "Graphics[Triangle[{{-1,1},{0,2},{1,1}}],PlotRange->3,Axes->True,GridLines->Automatic]",
+    "BoxData[\n RowBox[{\"Graphics\", \"[\", \n  RowBox[{\n   RowBox[{\"Triangle\", \"[\", \n    RowBox[{\"{\", \n     RowBox[{\n      RowBox[{\"{\", \n       RowBox[{\n        RowBox[{\"-\", \"1\"}], \",\", \"1\"}], \"}\"}], \",\", \n      RowBox[{\"{\", \n       RowBox[{\"0\", \",\", \"2\"}], \"}\"}], \",\", \n      RowBox[{\"{\", \n       RowBox[{\"1\", \",\", \"1\"}], \"}\"}]}], \"}\"}], \"]\"}], \",\", \n   RowBox[{\"PlotRange\", \"->\", \"3\"}], \",\", \n   RowBox[{\"Axes\", \"->\", \"True\"}], \",\", \n   RowBox[{\"GridLines\", \"->\", \"Automatic\"}]}], \"]\"}]]"
+   ],
+   [
+    "code",
+    "Manipulate[Graphics[{Triangle[{{-1,1},{0,2},{1,1}}],Triangle[{({{Cos[t],-Sin[t]},{Sin[t],Cos[t]}}).{-1,1},({{Cos[t],-Sin[t]},{Sin[t],Cos[t]}}).{0,2},({{Cos[t],-Sin[t]},{Sin[t],Cos[t]}}).{1,1}}]},PlotRange->3,Axes->True,GridLines->Automatic],{t,0,2Pi}]",
+    "BoxData[\n RowBox[{\"Manipulate\", \"[\", \n  RowBox[{\n   RowBox[{\"Graphics\", \"[\", \n    RowBox[{\n     RowBox[{\"{\", \n      RowBox[{\n       RowBox[{\"Triangle\", \"[\", \n        RowBox[{\"{\", \n         RowBox[{\n          RowBox[{\"{\", \n           RowBox[{\n            RowBox[{\"-\", \"1\"}], \",\", \"1\"}], \"}\"}], \",\", \n          RowBox[{\"{\", \n           RowBox[{\"0\", \",\", \"2\"}], \"}\"}], \",\", \n          RowBox[{\"{\", \n           RowBox[{\"1\", \",\", \"1\"}], \"}\"}]}], \"}\"}], \"]\"}], \",\", \n       RowBox[{\"Triangle\", \"[\", \n        RowBox[{\"{\", \n         RowBox[{\n          RowBox[{\n           RowBox[{\"(\", \"\\[NoBreak]\", GridBox[{\n              {\n               RowBox[{\"Cos\", \"[\", \"t\", \"]\"}], \n               RowBox[{\"-\", \n                RowBox[{\"Sin\", \"[\", \"t\", \"]\"}]}]},\n              {\n               RowBox[{\"Sin\", \"[\", \"t\", \"]\"}], \n               RowBox[{\"Cos\", \"[\", \"t\", \"]\"}]}\n             }], \"\\[NoBreak]\", \")\"}], \".\", \n           RowBox[{\"{\", \n            RowBox[{\n             RowBox[{\"-\", \"1\"}], \",\", \"1\"}], \"}\"}]}], \",\", \n          RowBox[{\n           RowBox[{\"(\", \"\\[NoBreak]\", GridBox[{\n              {\n               RowBox[{\"Cos\", \"[\", \"t\", \"]\"}], \n               RowBox[{\"-\", \n                RowBox[{\"Sin\", \"[\", \"t\", \"]\"}]}]},\n              {\n               RowBox[{\"Sin\", \"[\", \"t\", \"]\"}], \n               RowBox[{\"Cos\", \"[\", \"t\", \"]\"}]}\n             }], \"\\[NoBreak]\", \")\"}], \".\", \n           RowBox[{\"{\", \n            RowBox[{\"0\", \",\", \"2\"}], \"}\"}]}], \",\", \n          RowBox[{\n           RowBox[{\"(\", \"\\[NoBreak]\", GridBox[{\n              {\n               RowBox[{\"Cos\", \"[\", \"t\", \"]\"}], \n               RowBox[{\"-\", \n                RowBox[{\"Sin\", \"[\", \"t\", \"]\"}]}]},\n              {\n               RowBox[{\"Sin\", \"[\", \"t\", \"]\"}], \n               RowBox[{\"Cos\", \"[\", \"t\", \"]\"}]}\n             }], \"\\[NoBreak]\", \")\"}], \".\", \n           RowBox[{\"{\", \n            RowBox[{\"1\", \",\", \"1\"}], \"}\"}]}]}], \"}\"}], \"]\"}]}], \"}\"}], \",\", \n     RowBox[{\"PlotRange\", \"->\", \"3\"}], \",\", \n     RowBox[{\"Axes\", \"->\", \"True\"}], \",\", \n     RowBox[{\"GridLines\", \"->\", \"Automatic\"}]}], \"]\"}], \",\", \n   RowBox[{\"{\", \n    RowBox[{\"t\", \",\", \"0\", \",\", \n     RowBox[{\"2\", \"Pi\"}]}], \"}\"}]}], \"]\"}]]"
+   ],
+   [
+    "code",
+    "Graphics[{Triangle[{{-1,1},{0,2},{1,1}}],Triangle[{({{Cos[Pi/2],-Sin[Pi/2]},{Sin[Pi/2],Cos[Pi/2]}}).{-1,1},({{Cos[Pi/2],-Sin[Pi/2]},{Sin[Pi/2],Cos[Pi/2]}}).{0,2},({{Cos[Pi/2],-Sin[Pi/2]},{Sin[Pi/2],Cos[Pi/2]}}).{1,1}}]},PlotRange->3,Axes->True,GridLines->Automatic]",
+    "BoxData[\n RowBox[{\"Graphics\", \"[\", \n  RowBox[{\n   RowBox[{\"{\", \n    RowBox[{\n     RowBox[{\"Triangle\", \"[\", \n      RowBox[{\"{\", \n       RowBox[{\n        RowBox[{\"{\", \n         RowBox[{\n          RowBox[{\"-\", \"1\"}], \",\", \"1\"}], \"}\"}], \",\", \n        RowBox[{\"{\", \n         RowBox[{\"0\", \",\", \"2\"}], \"}\"}], \",\", \n        RowBox[{\"{\", \n         RowBox[{\"1\", \",\", \"1\"}], \"}\"}]}], \"}\"}], \"]\"}], \",\", \n     RowBox[{\"Triangle\", \"[\", \n      RowBox[{\"{\", \n       RowBox[{\n        RowBox[{\n         RowBox[{\"(\", \"\\[NoBreak]\", GridBox[{\n            {\n             RowBox[{\"Cos\", \"[\", \n              RowBox[{\"Pi\", \"/\", \"2\"}], \"]\"}], \n             RowBox[{\"-\", \n              RowBox[{\"Sin\", \"[\", \n               RowBox[{\"Pi\", \"/\", \"2\"}], \"]\"}]}]},\n            {\n             RowBox[{\"Sin\", \"[\", \n              RowBox[{\"Pi\", \"/\", \"2\"}], \"]\"}], \n             RowBox[{\"Cos\", \"[\", \n              RowBox[{\"Pi\", \"/\", \"2\"}], \"]\"}]}\n           }], \"\\[NoBreak]\", \")\"}], \".\", \n         RowBox[{\"{\", \n          RowBox[{\n           RowBox[{\"-\", \"1\"}], \",\", \"1\"}], \"}\"}]}], \",\", \n        RowBox[{\n         RowBox[{\"(\", \"\\[NoBreak]\", GridBox[{\n            {\n             RowBox[{\"Cos\", \"[\", \n              RowBox[{\"Pi\", \"/\", \"2\"}], \"]\"}], \n             RowBox[{\"-\", \n              RowBox[{\"Sin\", \"[\", \n               RowBox[{\"Pi\", \"/\", \"2\"}], \"]\"}]}]},\n            {\n             RowBox[{\"Sin\", \"[\", \n              RowBox[{\"Pi\", \"/\", \"2\"}], \"]\"}], \n             RowBox[{\"Cos\", \"[\", \n              RowBox[{\"Pi\", \"/\", \"2\"}], \"]\"}]}\n           }], \"\\[NoBreak]\", \")\"}], \".\", \n         RowBox[{\"{\", \n          RowBox[{\"0\", \",\", \"2\"}], \"}\"}]}], \",\", \n        RowBox[{\n         RowBox[{\"(\", \"\\[NoBreak]\", GridBox[{\n            {\n             RowBox[{\"Cos\", \"[\", \n              RowBox[{\"Pi\", \"/\", \"2\"}], \"]\"}], \n             RowBox[{\"-\", \n              RowBox[{\"Sin\", \"[\", \n               RowBox[{\"Pi\", \"/\", \"2\"}], \"]\"}]}]},\n            {\n             RowBox[{\"Sin\", \"[\", \n              RowBox[{\"Pi\", \"/\", \"2\"}], \"]\"}], \n             RowBox[{\"Cos\", \"[\", \n              RowBox[{\"Pi\", \"/\", \"2\"}], \"]\"}]}\n           }], \"\\[NoBreak]\", \")\"}], \".\", \n         RowBox[{\"{\", \n          RowBox[{\"1\", \",\", \"1\"}], \"}\"}]}]}], \"}\"}], \"]\"}]}], \"}\"}], \",\", \n   RowBox[{\"PlotRange\", \"->\", \"3\"}], \",\", \n   RowBox[{\"Axes\", \"->\", \"True\"}], \",\", \n   RowBox[{\"GridLines\", \"->\", \"Automatic\"}]}], \"]\"}]]"
+   ],
+   [
+    "code",
+    "Graphics[Table[Triangle[{1.15^(-k)(({{Cos[k Pi/2],-Sin[k Pi/2]},{Sin[k Pi/2],Cos[k Pi/2]}}).{-1,1}),1.15^(-k)(({{Cos[k Pi/2],-Sin[k Pi/2]},{Sin[k Pi/2],Cos[k Pi/2]}}).{0,2}),1.15^(-k)(({{Cos[k Pi/2],-Sin[k Pi/2]},{Sin[k Pi/2],Cos[k Pi/2]}}).{1,1})}],{k,0,5}]]",
+    "BoxData[\n RowBox[{\"Graphics\", \"[\", \n  RowBox[{\"Table\", \"[\", \n   RowBox[{\n    RowBox[{\"Triangle\", \"[\", \n     RowBox[{\"{\", \n      RowBox[{\n       RowBox[{\n        SuperscriptBox[\"1.15\", \n         RowBox[{\"-\", \"k\"}]], \n        RowBox[{\"(\", \n         RowBox[{\n          RowBox[{\"(\", \"\\[NoBreak]\", GridBox[{\n             {\n              RowBox[{\"Cos\", \"[\", \n               RowBox[{\"k\", \" \", \n                RowBox[{\"Pi\", \"/\", \"2\"}]}], \"]\"}], \n              RowBox[{\"-\", \n               RowBox[{\"Sin\", \"[\", \n                RowBox[{\"k\", \" \", \n                 RowBox[{\"Pi\", \"/\", \"2\"}]}], \"]\"}]}]},\n             {\n              RowBox[{\"Sin\", \"[\", \n               RowBox[{\"k\", \" \", \n                RowBox[{\"Pi\", \"/\", \"2\"}]}], \"]\"}], \n              RowBox[{\"Cos\", \"[\", \n               RowBox[{\"k\", \" \", \n                RowBox[{\"Pi\", \"/\", \"2\"}]}], \"]\"}]}\n            }], \"\\[NoBreak]\", \")\"}], \".\", \n          RowBox[{\"{\", \n           RowBox[{\n            RowBox[{\"-\", \"1\"}], \",\", \"1\"}], \"}\"}]}], \")\"}]}], \",\", \n       RowBox[{\n        SuperscriptBox[\"1.15\", \n         RowBox[{\"-\", \"k\"}]], \n        RowBox[{\"(\", \n         RowBox[{\n          RowBox[{\"(\", \"\\[NoBreak]\", GridBox[{\n             {\n              RowBox[{\"Cos\", \"[\", \n               RowBox[{\"k\", \" \", \n                RowBox[{\"Pi\", \"/\", \"2\"}]}], \"]\"}], \n              RowBox[{\"-\", \n               RowBox[{\"Sin\", \"[\", \n                RowBox[{\"k\", \" \", \n                 RowBox[{\"Pi\", \"/\", \"2\"}]}], \"]\"}]}]},\n             {\n              RowBox[{\"Sin\", \"[\", \n               RowBox[{\"k\", \" \", \n                RowBox[{\"Pi\", \"/\", \"2\"}]}], \"]\"}], \n              RowBox[{\"Cos\", \"[\", \n               RowBox[{\"k\", \" \", \n                RowBox[{\"Pi\", \"/\", \"2\"}]}], \"]\"}]}\n            }], \"\\[NoBreak]\", \")\"}], \".\", \n          RowBox[{\"{\", \n           RowBox[{\"0\", \",\", \"2\"}], \"}\"}]}], \")\"}]}], \",\", \n       RowBox[{\n        SuperscriptBox[\"1.15\", \n         RowBox[{\"-\", \"k\"}]], \n        RowBox[{\"(\", \n         RowBox[{\n          RowBox[{\"(\", \"\\[NoBreak]\", GridBox[{\n             {\n              RowBox[{\"Cos\", \"[\", \n               RowBox[{\"k\", \" \", \n                RowBox[{\"Pi\", \"/\", \"2\"}]}], \"]\"}], \n              RowBox[{\"-\", \n               RowBox[{\"Sin\", \"[\", \n                RowBox[{\"k\", \" \", \n                 RowBox[{\"Pi\", \"/\", \"2\"}]}], \"]\"}]}]},\n             {\n              RowBox[{\"Sin\", \"[\", \n               RowBox[{\"k\", \" \", \n                RowBox[{\"Pi\", \"/\", \"2\"}]}], \"]\"}], \n              RowBox[{\"Cos\", \"[\", \n               RowBox[{\"k\", \" \", \n                RowBox[{\"Pi\", \"/\", \"2\"}]}], \"]\"}]}\n            }], \"\\[NoBreak]\", \")\"}], \".\", \n          RowBox[{\"{\", \n           RowBox[{\"1\", \",\", \"1\"}], \"}\"}]}], \")\"}]}]}], \"}\"}], \"]\"}], \",\", \n    RowBox[{\"{\", \n     RowBox[{\"k\", \",\", \"0\", \",\", \"5\"}], \"}\"}]}], \"]\"}], \"]\"}]]"
+   ]
+  ]
+ },
+ {
+  "ch": 4,
+  "key": "feedback",
+  "title": "Feedback",
+  "file": "Feedback.nb",
+  "entries": [
+   [
+    "text",
+    "What is feedback?\nIn a mathematical model, feedback means that some quantity produced by a system at one stage is used an input that influences the evolution of the system. In a sense a feedback can be viewed as a mechanism that influences the manner in which a system updates itself. \nIn discrete-time formulation, let x_n be the state of a system at time n. Define x_(n+1) = F (x_n, u_n)  and y_n=H(x_n) \nwhere x_n is the state of a system, u_n an input and y_n is the observed output. The system has feedback when the input is determined at least partly by the current or previous output/state. For example suppose that u_n = K(y_n). Substituting this into the evolution equation gives the closed-loop system x_n+1 = F (x_n, K(H(x_n)))"
+   ],
+   [
+    "code",
+    "x[0]=RandomReal[{0,1}];\nu[0]=RandomReal[{0,1}];\nStateUpdater[a_,b_]:=Cos[a^2+b^2]\nx[1]=StateUpdater[x[0],u[0]]\nOutputer[t_]:=Sin[t^2]\ny[1]=Outputer[x[1]]\nFeedback[s_]:=Cosh[s/(s+1)]\nu[1]=Feedback[y[1]]\nManipulate[MatrixForm[Table[{x[k]=StateUpdater[x[k-1],u[k-1]],y[k]=Outputer[x[k]],u[k]=Feedback[y[k]]},{k,2,n}]],{n,2,50}]",
+    "BoxData[{\n RowBox[{\n  RowBox[{\n   RowBox[{\"x\", \"[\", \"0\", \"]\"}], \"=\", \n   RowBox[{\"RandomReal\", \"[\", \n    RowBox[{\"{\", \n     RowBox[{\"0\", \",\", \"1\"}], \"}\"}], \"]\"}]}], \";\"}], \"\\[IndentingNewLine]\", \n RowBox[{\n  RowBox[{\n   RowBox[{\"u\", \"[\", \"0\", \"]\"}], \"=\", \n   RowBox[{\"RandomReal\", \"[\", \n    RowBox[{\"{\", \n     RowBox[{\"0\", \",\", \"1\"}], \"}\"}], \"]\"}]}], \";\"}], \"\\[IndentingNewLine]\", \n RowBox[{\n  RowBox[{\"StateUpdater\", \"[\", \n   RowBox[{\"a_\", \",\", \"b_\"}], \"]\"}], \":=\", \n  RowBox[{\"Cos\", \"[\", \n   RowBox[{\n    RowBox[{\"a\", \"^\", \"2\"}], \"+\", \n    RowBox[{\"b\", \"^\", \"2\"}]}], \"]\"}]}], \"\\[IndentingNewLine]\", \n RowBox[{\n  RowBox[{\"x\", \"[\", \"1\", \"]\"}], \"=\", \n  RowBox[{\"StateUpdater\", \"[\", \n   RowBox[{\n    RowBox[{\"x\", \"[\", \"0\", \"]\"}], \",\", \n    RowBox[{\"u\", \"[\", \"0\", \"]\"}]}], \"]\"}]}], \"\\[IndentingNewLine]\", \n RowBox[{\n  RowBox[{\"Outputer\", \"[\", \"t_\", \"]\"}], \":=\", \n  RowBox[{\"Sin\", \"[\", \n   RowBox[{\"t\", \"^\", \"2\"}], \"]\"}]}], \"\\[IndentingNewLine]\", \n RowBox[{\n  RowBox[{\"y\", \"[\", \"1\", \"]\"}], \"=\", \n  RowBox[{\"Outputer\", \"[\", \n   RowBox[{\"x\", \"[\", \"1\", \"]\"}], \"]\"}]}], \"\\[IndentingNewLine]\", \n RowBox[{\n  RowBox[{\"Feedback\", \"[\", \"s_\", \"]\"}], \":=\", \n  RowBox[{\"Cosh\", \"[\", \n   RowBox[{\"s\", \"/\", \n    RowBox[{\"(\", \n     RowBox[{\"s\", \"+\", \"1\"}], \")\"}]}], \"]\"}]}], \"\\[IndentingNewLine]\", \n RowBox[{\n  RowBox[{\"u\", \"[\", \"1\", \"]\"}], \"=\", \n  RowBox[{\"Feedback\", \"[\", \n   RowBox[{\"y\", \"[\", \"1\", \"]\"}], \"]\"}]}], \"\\[IndentingNewLine]\", \n RowBox[{\"Manipulate\", \"[\", \n  RowBox[{\n   RowBox[{\"MatrixForm\", \"[\", \n    RowBox[{\"Table\", \"[\", \n     RowBox[{\n      RowBox[{\"{\", \n       RowBox[{\n        RowBox[{\n         RowBox[{\"x\", \"[\", \"k\", \"]\"}], \"=\", \n         RowBox[{\"StateUpdater\", \"[\", \n          RowBox[{\n           RowBox[{\"x\", \"[\", \n            RowBox[{\"k\", \"-\", \"1\"}], \"]\"}], \",\", \n           RowBox[{\"u\", \"[\", \n            RowBox[{\"k\", \"-\", \"1\"}], \"]\"}]}], \"]\"}]}], \",\", \n        RowBox[{\n         RowBox[{\"y\", \"[\", \"k\", \"]\"}], \"=\", \n         RowBox[{\"Outputer\", \"[\", \n          RowBox[{\"x\", \"[\", \"k\", \"]\"}], \"]\"}]}], \",\", \n        RowBox[{\n         RowBox[{\"u\", \"[\", \"k\", \"]\"}], \"=\", \n         RowBox[{\"Feedback\", \"[\", \n          RowBox[{\"y\", \"[\", \"k\", \"]\"}], \"]\"}]}]}], \"}\"}], \",\", \n      RowBox[{\"{\", \n       RowBox[{\"k\", \",\", \"2\", \",\", \"n\"}], \"}\"}]}], \"]\"}], \"]\"}], \",\", \n   RowBox[{\"{\", \n    RowBox[{\"n\", \",\", \"2\", \",\", \"50\"}], \"}\"}]}], \n  \"]\"}], \"\\[IndentingNewLine]\"}]"
+   ],
+   [
+    "code",
+    "x[2]=StateUpdater[x[1],u[1]]\ny[2]=Outputer[x[2]]\nu[2]=Feedback[y[2]]",
+    "BoxData[{\n RowBox[{\n  RowBox[{\"x\", \"[\", \"2\", \"]\"}], \"=\", \n  RowBox[{\"StateUpdater\", \"[\", \n   RowBox[{\n    RowBox[{\"x\", \"[\", \"1\", \"]\"}], \",\", \n    RowBox[{\"u\", \"[\", \"1\", \"]\"}]}], \"]\"}]}], \"\\[IndentingNewLine]\", \n RowBox[{\n  RowBox[{\"y\", \"[\", \"2\", \"]\"}], \"=\", \n  RowBox[{\"Outputer\", \"[\", \n   RowBox[{\"x\", \"[\", \"2\", \"]\"}], \"]\"}]}], \"\\[IndentingNewLine]\", \n RowBox[{\n  RowBox[{\"u\", \"[\", \"2\", \"]\"}], \"=\", \n  RowBox[{\"Feedback\", \"[\", \n   RowBox[{\"y\", \"[\", \"2\", \"]\"}], \"]\"}]}]}]"
+   ]
+  ]
+ },
+ {
+  "ch": 5,
+  "key": "connections",
+  "title": "Who is connected to whom?",
+  "file": "Who is connected to whom.nb",
+  "entries": [
+   [
+    "code",
+    "G=Graph[{a,b,c,d,e,f,g},{a<->b,a<->c,b<->c,c<->d,d<->e,d<->f,e<->f},VertexLabels->\"Name\",VertexShapeFunction->\"ConcaveDiamond\",VertexSize->Medium,VertexStyle->{a->Blue,b->Red,c->Green,d->Yellow,e->Black,f->Pink}]",
+    "BoxData[\n RowBox[{\"G\", \"=\", \n  RowBox[{\"Graph\", \"[\", \n   RowBox[{\n    RowBox[{\"{\", \n     RowBox[{\n     \"a\", \",\", \"b\", \",\", \"c\", \",\", \"d\", \",\", \"e\", \",\", \"f\", \",\", \"g\"}], \"}\"}],\n     \",\", \n    RowBox[{\"{\", \n     RowBox[{\n      RowBox[{\"a\", \"\\[UndirectedEdge]\", \"b\"}], \",\", \n      RowBox[{\"a\", \"\\[UndirectedEdge]\", \"c\"}], \",\", \n      RowBox[{\"b\", \"\\[UndirectedEdge]\", \"c\"}], \",\", \n      RowBox[{\"c\", \"\\[UndirectedEdge]\", \"d\"}], \",\", \n      RowBox[{\"d\", \"\\[UndirectedEdge]\", \"e\"}], \",\", \n      RowBox[{\"d\", \"\\[UndirectedEdge]\", \"f\"}], \",\", \n      RowBox[{\"e\", \"\\[UndirectedEdge]\", \"f\"}]}], \"}\"}], \",\", \n    RowBox[{\"VertexLabels\", \"->\", \"\\\"\\<Name\\>\\\"\"}], \",\", \n    RowBox[{\"VertexShapeFunction\", \"->\", \"\\\"\\<ConcaveDiamond\\>\\\"\"}], \",\", \n    RowBox[{\"VertexSize\", \"->\", \"Medium\"}], \",\", \n    RowBox[{\"VertexStyle\", \"->\", \n     RowBox[{\"{\", \n      RowBox[{\n       RowBox[{\"a\", \"->\", \"Blue\"}], \",\", \n       RowBox[{\"b\", \"->\", \"Red\"}], \",\", \n       RowBox[{\"c\", \"->\", \"Green\"}], \",\", \n       RowBox[{\"d\", \"->\", \"Yellow\"}], \",\", \n       RowBox[{\"e\", \"->\", \"Black\"}], \",\", \n       RowBox[{\"f\", \"->\", \"Pink\"}]}], \"}\"}]}]}], \"]\"}]}]]"
+   ],
+   [
+    "code",
+    "VertexDegree[G,g]",
+    "BoxData[\n RowBox[{\"VertexDegree\", \"[\", \n  RowBox[{\"G\", \",\", \"g\"}], \"]\"}]]"
+   ],
+   [
+    "code",
+    "VertexDegree[G,e]",
+    "BoxData[\n RowBox[{\"VertexDegree\", \"[\", \n  RowBox[{\"G\", \",\", \"e\"}], \"]\"}]]"
+   ],
+   [
+    "code",
+    "VertexDegree[G]",
+    "BoxData[\n RowBox[{\"VertexDegree\", \"[\", \"G\", \"]\"}]]"
+   ],
+   [
+    "code",
+    "EdgeCount[G]",
+    "BoxData[\n RowBox[{\"EdgeCount\", \"[\", \"G\", \"]\"}]]"
+   ],
+   [
+    "code",
+    "VertexCount[G]",
+    "BoxData[\n RowBox[{\"VertexCount\", \"[\", \"G\", \"]\"}]]"
+   ],
+   [
+    "code",
+    "EdgeList[G]",
+    "BoxData[\n RowBox[{\"EdgeList\", \"[\", \"G\", \"]\"}]]"
+   ],
+   [
+    "code",
+    "MatrixForm[AdjacencyMatrix[G]]",
+    "BoxData[\n RowBox[{\"MatrixForm\", \"[\", \n  RowBox[{\"AdjacencyMatrix\", \"[\", \"G\", \"]\"}], \"]\"}]]"
+   ],
+   [
+    "code",
+    "n=700;\nV=Table[k,{k,1,n}];\nR=Table[k<->RandomChoice[Complement[V,{k}]],{k,1,n}];\nTable[Print[Graph[V,Table[k<->RandomChoice[Complement[V,{k}]],{k,1,n}]]],{j,1,20}]",
+    "BoxData[{\n RowBox[{\n  RowBox[{\"n\", \"=\", \"700\"}], \";\"}], \"\\[IndentingNewLine]\", \n RowBox[{\n  RowBox[{\"V\", \"=\", \n   RowBox[{\"Table\", \"[\", \n    RowBox[{\"k\", \",\", \n     RowBox[{\"{\", \n      RowBox[{\"k\", \",\", \"1\", \",\", \"n\"}], \"}\"}]}], \"]\"}]}], \n  \";\"}], \"\\[IndentingNewLine]\", \n RowBox[{\n  RowBox[{\"R\", \"=\", \n   RowBox[{\"Table\", \"[\", \n    RowBox[{\n     RowBox[{\"k\", \"\\[UndirectedEdge]\", \n      RowBox[{\"RandomChoice\", \"[\", \n       RowBox[{\"Complement\", \"[\", \n        RowBox[{\"V\", \",\", \n         RowBox[{\"{\", \"k\", \"}\"}]}], \"]\"}], \"]\"}]}], \",\", \n     RowBox[{\"{\", \n      RowBox[{\"k\", \",\", \"1\", \",\", \"n\"}], \"}\"}]}], \"]\"}]}], \n  \";\"}], \"\\[IndentingNewLine]\", \n RowBox[{\"Table\", \"[\", \n  RowBox[{\n   RowBox[{\"Print\", \"[\", \n    RowBox[{\"Graph\", \"[\", \n     RowBox[{\"V\", \",\", \n      RowBox[{\"Table\", \"[\", \n       RowBox[{\n        RowBox[{\"k\", \"\\[UndirectedEdge]\", \n         RowBox[{\"RandomChoice\", \"[\", \n          RowBox[{\"Complement\", \"[\", \n           RowBox[{\"V\", \",\", \n            RowBox[{\"{\", \"k\", \"}\"}]}], \"]\"}], \"]\"}]}], \",\", \n        RowBox[{\"{\", \n         RowBox[{\"k\", \",\", \"1\", \",\", \"n\"}], \"}\"}]}], \"]\"}]}], \"]\"}], \"]\"}], \n   \",\", \n   RowBox[{\"{\", \n    RowBox[{\"j\", \",\", \"1\", \",\", \"20\"}], \"}\"}]}], \"]\"}]}]"
+   ],
+   [
+    "code",
+    "MatrixForm[AdjacencyMatrix[G]]",
+    "BoxData[\n RowBox[{\"MatrixForm\", \"[\", \n  RowBox[{\"AdjacencyMatrix\", \"[\", \"G\", \"]\"}], \"]\"}]]"
+   ],
+   [
+    "code",
+    "G",
+    "BoxData[\"G\"]"
+   ],
+   [
+    "code",
+    "G=Graph[V,Table[k<->RandomChoice[Complement[V,{k}]],{k,1,n}]]",
+    "BoxData[\n RowBox[{\"G\", \"=\", \n  RowBox[{\"Graph\", \"[\", \n   RowBox[{\"V\", \",\", \n    RowBox[{\"Table\", \"[\", \n     RowBox[{\n      RowBox[{\"k\", \"\\[UndirectedEdge]\", \n       RowBox[{\"RandomChoice\", \"[\", \n        RowBox[{\"Complement\", \"[\", \n         RowBox[{\"V\", \",\", \n          RowBox[{\"{\", \"k\", \"}\"}]}], \"]\"}], \"]\"}]}], \",\", \n      RowBox[{\"{\", \n       RowBox[{\"k\", \",\", \"1\", \",\", \"n\"}], \"}\"}]}], \"]\"}]}], \"]\"}]}]]"
+   ]
+  ]
+ },
+ {
+  "ch": 6,
+  "key": "spread",
+  "title": "How does information spread?",
+  "file": "How does information spread.nb",
+  "entries": [
+   [
+    "text",
+    "How does information spread?"
+   ],
+   [
+    "code",
+    "G=Graph[{1,2,3,4,5,6,7,8},{1<->2,1<->3,2<->4,3<->4,4<->5,5<->6,5<->7,7<->8},VertexLabels->\"Name\"]",
+    "BoxData[\n RowBox[{\"G\", \"=\", \n  RowBox[{\"Graph\", \"[\", \n   RowBox[{\n    RowBox[{\"{\", \n     RowBox[{\n     \"1\", \",\", \"2\", \",\", \"3\", \",\", \"4\", \",\", \"5\", \",\", \"6\", \",\", \"7\", \",\", \n      \"8\"}], \"}\"}], \",\", \n    RowBox[{\"{\", \n     RowBox[{\n      RowBox[{\"1\", \"\\[UndirectedEdge]\", \"2\"}], \",\", \n      RowBox[{\"1\", \"\\[UndirectedEdge]\", \"3\"}], \",\", \n      RowBox[{\"2\", \"\\[UndirectedEdge]\", \"4\"}], \",\", \n      RowBox[{\"3\", \"\\[UndirectedEdge]\", \"4\"}], \",\", \n      RowBox[{\"4\", \"\\[UndirectedEdge]\", \"5\"}], \",\", \n      RowBox[{\"5\", \"\\[UndirectedEdge]\", \"6\"}], \",\", \n      RowBox[{\"5\", \"\\[UndirectedEdge]\", \"7\"}], \",\", \n      RowBox[{\"7\", \"\\[UndirectedEdge]\", \"8\"}]}], \"}\"}], \",\", \n    RowBox[{\"VertexLabels\", \"\\[Rule]\", \"\\\"\\<Name\\>\\\"\"}]}], \"]\"}]}]]"
+   ],
+   [
+    "code",
+    "K[0]={1}",
+    "BoxData[\n RowBox[{\n  RowBox[{\"K\", \"[\", \"0\", \"]\"}], \"=\", \n  RowBox[{\"{\", \"1\", \"}\"}]}]]"
+   ],
+   [
+    "text",
+    "This means the first element of the set K[0]"
+   ],
+   [
+    "code",
+    "K[0][[1]]",
+    "BoxData[\n RowBox[{\n  RowBox[{\"K\", \"[\", \"0\", \"]\"}], \"[\", \n  RowBox[{\"[\", \"1\", \"]\"}], \"]\"}]]"
+   ],
+   [
+    "code",
+    "VertexList[NeighborhoodGraph[G,K[0][[1]]]]",
+    "BoxData[\n RowBox[{\"VertexList\", \"[\", \n  RowBox[{\"NeighborhoodGraph\", \"[\", \n   RowBox[{\"G\", \",\", \n    RowBox[{\n     RowBox[{\"K\", \"[\", \"0\", \"]\"}], \"[\", \n     RowBox[{\"[\", \"1\", \"]\"}], \"]\"}]}], \"]\"}], \"]\"}]]"
+   ],
+   [
+    "code",
+    "K[1]=VertexList[NeighborhoodGraph[G,K[0][[1]]]]",
+    "BoxData[\n RowBox[{\n  RowBox[{\"K\", \"[\", \"1\", \"]\"}], \"=\", \n  RowBox[{\"VertexList\", \"[\", \n   RowBox[{\"NeighborhoodGraph\", \"[\", \n    RowBox[{\"G\", \",\", \n     RowBox[{\n      RowBox[{\"K\", \"[\", \"0\", \"]\"}], \"[\", \n      RowBox[{\"[\", \"1\", \"]\"}], \"]\"}]}], \"]\"}], \"]\"}]}]]"
+   ],
+   [
+    "code",
+    "Table[VertexList[NeighborhoodGraph[G,K[1][[k]]]],{k,1,Length[K[1]]}]",
+    "BoxData[\n RowBox[{\"Table\", \"[\", \n  RowBox[{\n   RowBox[{\"VertexList\", \"[\", \n    RowBox[{\"NeighborhoodGraph\", \"[\", \n     RowBox[{\"G\", \",\", \n      RowBox[{\n       RowBox[{\"K\", \"[\", \"1\", \"]\"}], \"[\", \n       RowBox[{\"[\", \"k\", \"]\"}], \"]\"}]}], \"]\"}], \"]\"}], \",\", \n   RowBox[{\"{\", \n    RowBox[{\"k\", \",\", \"1\", \",\", \n     RowBox[{\"Length\", \"[\", \n      RowBox[{\"K\", \"[\", \"1\", \"]\"}], \"]\"}]}], \"}\"}]}], \"]\"}]]"
+   ],
+   [
+    "code",
+    "Table[K[j]=Table[VertexList[NeighborhoodGraph[G,K[j-1][[k]]]],{k,1,Length[K[j-1]]}],{j,1,VertexCount[G]}]",
+    "BoxData[\n RowBox[{\"Table\", \"[\", \n  RowBox[{\n   RowBox[{\n    RowBox[{\"K\", \"[\", \"j\", \"]\"}], \"=\", \n    RowBox[{\"Table\", \"[\", \n     RowBox[{\n      RowBox[{\"VertexList\", \"[\", \n       RowBox[{\"NeighborhoodGraph\", \"[\", \n        RowBox[{\"G\", \",\", \n         RowBox[{\n          RowBox[{\"K\", \"[\", \n           RowBox[{\"j\", \"-\", \"1\"}], \"]\"}], \"[\", \n          RowBox[{\"[\", \"k\", \"]\"}], \"]\"}]}], \"]\"}], \"]\"}], \",\", \n      RowBox[{\"{\", \n       RowBox[{\"k\", \",\", \"1\", \",\", \n        RowBox[{\"Length\", \"[\", \n         RowBox[{\"K\", \"[\", \n          RowBox[{\"j\", \"-\", \"1\"}], \"]\"}], \"]\"}]}], \"}\"}]}], \"]\"}]}], \",\", \n   RowBox[{\"{\", \n    RowBox[{\"j\", \",\", \"1\", \",\", \n     RowBox[{\"VertexCount\", \"[\", \"G\", \"]\"}]}], \"}\"}]}], \"]\"}]]"
+   ],
+   [
+    "code",
+    "H=Graph[Table[k,{k,1,300}],Table[k<->RandomChoice[Table[k,{k,1,300}]],{k,1,300}]]\nS[0]={1};\nS[1]=VertexList[NeighborhoodGraph[H,S[0][[1]]]];\nTable[S[j]=Table[VertexList[NeighborhoodGraph[H,S[j-1][[k]]]],{k,1,Length[S[j-1]]}],{j,1,VertexCount[H]}]",
+    "BoxData[{\n RowBox[{\"H\", \"=\", \n  RowBox[{\"Graph\", \"[\", \n   RowBox[{\n    RowBox[{\"Table\", \"[\", \n     RowBox[{\"k\", \",\", \n      RowBox[{\"{\", \n       RowBox[{\"k\", \",\", \"1\", \",\", \"300\"}], \"}\"}]}], \"]\"}], \",\", \n    RowBox[{\"Table\", \"[\", \n     RowBox[{\n      RowBox[{\"k\", \"\\[UndirectedEdge]\", \n       RowBox[{\"RandomChoice\", \"[\", \n        RowBox[{\"Table\", \"[\", \n         RowBox[{\"k\", \",\", \n          RowBox[{\"{\", \n           RowBox[{\"k\", \",\", \"1\", \",\", \"300\"}], \"}\"}]}], \"]\"}], \"]\"}]}], \",\", \n      RowBox[{\"{\", \n       RowBox[{\"k\", \",\", \"1\", \",\", \"300\"}], \"}\"}]}], \"]\"}]}], \n   \"]\"}]}], \"\\[IndentingNewLine]\", \n RowBox[{\n  RowBox[{\n   RowBox[{\"S\", \"[\", \"0\", \"]\"}], \"=\", \n   RowBox[{\"{\", \"1\", \"}\"}]}], \";\"}], \"\\[IndentingNewLine]\", \n RowBox[{\n  RowBox[{\n   RowBox[{\"S\", \"[\", \"1\", \"]\"}], \"=\", \n   RowBox[{\"VertexList\", \"[\", \n    RowBox[{\"NeighborhoodGraph\", \"[\", \n     RowBox[{\"H\", \",\", \n      RowBox[{\n       RowBox[{\"S\", \"[\", \"0\", \"]\"}], \"[\", \n       RowBox[{\"[\", \"1\", \"]\"}], \"]\"}]}], \"]\"}], \"]\"}]}], \n  \";\"}], \"\\[IndentingNewLine]\", \n RowBox[{\"Table\", \"[\", \n  RowBox[{\n   RowBox[{\n    RowBox[{\"S\", \"[\", \"j\", \"]\"}], \"=\", \n    RowBox[{\"Table\", \"[\", \n     RowBox[{\n      RowBox[{\"VertexList\", \"[\", \n       RowBox[{\"NeighborhoodGraph\", \"[\", \n        RowBox[{\"H\", \",\", \n         RowBox[{\n          RowBox[{\"S\", \"[\", \n           RowBox[{\"j\", \"-\", \"1\"}], \"]\"}], \"[\", \n          RowBox[{\"[\", \"k\", \"]\"}], \"]\"}]}], \"]\"}], \"]\"}], \",\", \n      RowBox[{\"{\", \n       RowBox[{\"k\", \",\", \"1\", \",\", \n        RowBox[{\"Length\", \"[\", \n         RowBox[{\"S\", \"[\", \n          RowBox[{\"j\", \"-\", \"1\"}], \"]\"}], \"]\"}]}], \"}\"}]}], \"]\"}]}], \",\", \n   RowBox[{\"{\", \n    RowBox[{\"j\", \",\", \"1\", \",\", \n     RowBox[{\"VertexCount\", \"[\", \"H\", \"]\"}]}], \"}\"}]}], \"]\"}]}]"
+   ]
+  ]
+ },
+ {
+  "ch": 9,
+  "key": "emergence",
+  "title": "What is emergence?",
+  "file": "What is emergence.nb",
+  "entries": [
+   [
+    "code",
+    "G=RegionPlot[x^2+y^2<=1,{x,-2,2},{y,-2,2},GridLines->Automatic];",
+    "BoxData[\n RowBox[{\n  RowBox[{\"G\", \"=\", \n   RowBox[{\"RegionPlot\", \"[\", \n    RowBox[{\n     RowBox[{\n      RowBox[{\n       RowBox[{\"x\", \"^\", \"2\"}], \"+\", \n       RowBox[{\"y\", \"^\", \"2\"}]}], \"<=\", \"1\"}], \",\", \n     RowBox[{\"{\", \n      RowBox[{\"x\", \",\", \n       RowBox[{\"-\", \"2\"}], \",\", \"2\"}], \"}\"}], \",\", \n     RowBox[{\"{\", \n      RowBox[{\"y\", \",\", \n       RowBox[{\"-\", \"2\"}], \",\", \"2\"}], \"}\"}], \",\", \n     RowBox[{\"GridLines\", \"->\", \"Automatic\"}]}], \"]\"}]}], \";\"}]]"
+   ],
+   [
+    "code",
+    "r=RandomReal[{0,1}];\nt=RandomReal[{0,2Pi}];\nbird=Point[{r Cos[t],r Sin[t]}];\nH=Graphics[{Red,bird}];\nShow[{G,H}]",
+    "BoxData[{\n RowBox[{\n  RowBox[{\"r\", \"=\", \n   RowBox[{\"RandomReal\", \"[\", \n    RowBox[{\"{\", \n     RowBox[{\"0\", \",\", \"1\"}], \"}\"}], \"]\"}]}], \";\"}], \"\\[IndentingNewLine]\", \n RowBox[{\n  RowBox[{\"t\", \"=\", \n   RowBox[{\"RandomReal\", \"[\", \n    RowBox[{\"{\", \n     RowBox[{\"0\", \",\", \n      RowBox[{\"2\", \"Pi\"}]}], \"}\"}], \"]\"}]}], \";\"}], \"\\[IndentingNewLine]\", \n RowBox[{\n  RowBox[{\"bird\", \"=\", \n   RowBox[{\"Point\", \"[\", \n    RowBox[{\"{\", \n     RowBox[{\n      RowBox[{\"r\", \" \", \n       RowBox[{\"Cos\", \"[\", \"t\", \"]\"}]}], \",\", \n      RowBox[{\"r\", \" \", \n       RowBox[{\"Sin\", \"[\", \"t\", \"]\"}]}]}], \"}\"}], \"]\"}]}], \n  \";\"}], \"\\[IndentingNewLine]\", \n RowBox[{\n  RowBox[{\"H\", \"=\", \n   RowBox[{\"Graphics\", \"[\", \n    RowBox[{\"{\", \n     RowBox[{\"Red\", \",\", \"bird\"}], \"}\"}], \"]\"}]}], \n  \";\"}], \"\\[IndentingNewLine]\", \n RowBox[{\"Show\", \"[\", \n  RowBox[{\"{\", \n   RowBox[{\"G\", \",\", \"H\"}], \"}\"}], \"]\"}]}]"
+   ],
+   [
+    "code",
+    "numb=50;\nPos=Table[{r=RandomReal[{0,1}],t=RandomReal[{0,2Pi}],\n{r Cos[t],r Sin[t]}},{k,1,numb}][[All,3]];\nH=Graphics[Point@Pos];\nDir=Table[{RandomReal[{-1,1}],RandomReal[{-1,1}]},{k,1,numb}];\n{Pos[[1]],Dir[[1]]}\nShow[{G,H}]",
+    "BoxData[{\n RowBox[{\n  RowBox[{\"numb\", \"=\", \"50\"}], \";\"}], \"\\[IndentingNewLine]\", \n RowBox[{\n  RowBox[{\"Pos\", \"=\", \n   RowBox[{\n    RowBox[{\"Table\", \"[\", \n     RowBox[{\n      RowBox[{\"{\", \n       RowBox[{\n        RowBox[{\"r\", \"=\", \n         RowBox[{\"RandomReal\", \"[\", \n          RowBox[{\"{\", \n           RowBox[{\"0\", \",\", \"1\"}], \"}\"}], \"]\"}]}], \",\", \n        RowBox[{\"t\", \"=\", \n         RowBox[{\"RandomReal\", \"[\", \n          RowBox[{\"{\", \n           RowBox[{\"0\", \",\", \n            RowBox[{\"2\", \"Pi\"}]}], \"}\"}], \"]\"}]}], \",\", \"\\[IndentingNewLine]\", \n        RowBox[{\"{\", \n         RowBox[{\n          RowBox[{\"r\", \" \", \n           RowBox[{\"Cos\", \"[\", \"t\", \"]\"}]}], \",\", \n          RowBox[{\"r\", \" \", \n           RowBox[{\"Sin\", \"[\", \"t\", \"]\"}]}]}], \"}\"}]}], \"}\"}], \",\", \n      RowBox[{\"{\", \n       RowBox[{\"k\", \",\", \"1\", \",\", \"numb\"}], \"}\"}]}], \"]\"}], \"[\", \n    RowBox[{\"[\", \n     RowBox[{\"All\", \",\", \"3\"}], \"]\"}], \"]\"}]}], \";\"}], \"\\[IndentingNewLine]\", \n RowBox[{\n  RowBox[{\"H\", \"=\", \n   RowBox[{\"Graphics\", \"[\", \n    RowBox[{\"Point\", \"@\", \"Pos\"}], \"]\"}]}], \";\"}], \"\\[IndentingNewLine]\", \n RowBox[{\n  RowBox[{\"Dir\", \"=\", \n   RowBox[{\"Table\", \"[\", \n    RowBox[{\n     RowBox[{\"{\", \n      RowBox[{\n       RowBox[{\"RandomReal\", \"[\", \n        RowBox[{\"{\", \n         RowBox[{\n          RowBox[{\"-\", \"1\"}], \",\", \"1\"}], \"}\"}], \"]\"}], \",\", \n       RowBox[{\"RandomReal\", \"[\", \n        RowBox[{\"{\", \n         RowBox[{\n          RowBox[{\"-\", \"1\"}], \",\", \"1\"}], \"}\"}], \"]\"}]}], \"}\"}], \",\", \n     RowBox[{\"{\", \n      RowBox[{\"k\", \",\", \"1\", \",\", \"numb\"}], \"}\"}]}], \"]\"}]}], \n  \";\"}], \"\\[IndentingNewLine]\", \n RowBox[{\"{\", \n  RowBox[{\n   RowBox[{\"Pos\", \"[\", \n    RowBox[{\"[\", \"1\", \"]\"}], \"]\"}], \",\", \n   RowBox[{\"Dir\", \"[\", \n    RowBox[{\"[\", \"1\", \"]\"}], \"]\"}]}], \"}\"}], \"\\[IndentingNewLine]\", \n RowBox[{\"Show\", \"[\", \n  RowBox[{\"{\", \n   RowBox[{\"G\", \",\", \"H\"}], \"}\"}], \"]\"}]}]"
+   ],
+   [
+    "code",
+    "Pos[[1]]",
+    "BoxData[\n RowBox[{\"Pos\", \"[\", \n  RowBox[{\"[\", \"1\", \"]\"}], \"]\"}]]"
+   ],
+   [
+    "code",
+    "Dir[[1]]",
+    "BoxData[\n RowBox[{\"Dir\", \"[\", \n  RowBox[{\"[\", \"1\", \"]\"}], \"]\"}]]"
+   ],
+   [
+    "code",
+    "Pos=Table[{r=RandomReal[{0,1}],t=RandomReal[{0,2Pi}],\nPoint[{r Cos[t],r Sin[t]}]},{k,1,40}][[All,3]];\nH=Graphics[Pos];\nShow[{G,H}]",
+    "BoxData[{\n RowBox[{\n  RowBox[{\"Pos\", \"=\", \n   RowBox[{\n    RowBox[{\"Table\", \"[\", \n     RowBox[{\n      RowBox[{\"{\", \n       RowBox[{\n        RowBox[{\"r\", \"=\", \n         RowBox[{\"RandomReal\", \"[\", \n          RowBox[{\"{\", \n           RowBox[{\"0\", \",\", \"1\"}], \"}\"}], \"]\"}]}], \",\", \n        RowBox[{\"t\", \"=\", \n         RowBox[{\"RandomReal\", \"[\", \n          RowBox[{\"{\", \n           RowBox[{\"0\", \",\", \n            RowBox[{\"2\", \"Pi\"}]}], \"}\"}], \"]\"}]}], \",\", \"\\[IndentingNewLine]\", \n        RowBox[{\"Point\", \"[\", \n         RowBox[{\"{\", \n          RowBox[{\n           RowBox[{\"r\", \" \", \n            RowBox[{\"Cos\", \"[\", \"t\", \"]\"}]}], \",\", \n           RowBox[{\"r\", \" \", \n            RowBox[{\"Sin\", \"[\", \"t\", \"]\"}]}]}], \"}\"}], \"]\"}]}], \"}\"}], \",\", \n      RowBox[{\"{\", \n       RowBox[{\"k\", \",\", \"1\", \",\", \"40\"}], \"}\"}]}], \"]\"}], \"[\", \n    RowBox[{\"[\", \n     RowBox[{\"All\", \",\", \"3\"}], \"]\"}], \"]\"}]}], \";\"}], \"\\[IndentingNewLine]\", \n RowBox[{\n  RowBox[{\"H\", \"=\", \n   RowBox[{\"Graphics\", \"[\", \"Pos\", \"]\"}]}], \";\"}], \"\\[IndentingNewLine]\", \n RowBox[{\"Show\", \"[\", \n  RowBox[{\"{\", \n   RowBox[{\"G\", \",\", \"H\"}], \"}\"}], \"]\"}]}]"
+   ]
+  ]
+ },
+ {
+  "ch": 12,
+  "key": "dist",
+  "title": "Wealth growth and inequality",
+  "file": "dist.nb",
+  "entries": [
+   [
+    "text",
+    "this is an an incredibly simplified simulation on wealth growth and ineqaulity"
+   ],
+   [
+    "code",
+    "(*Setup*)SeedRandom[42];\nn=100;\nsteps=100;\ng=RandomGraph[{n,230}];\nadj=AdjacencyList[g,#]&/@Range[n];\nedges=EdgeList[g]/. UndirectedEdge[a_,b_]:>{a,b};\npos=GraphEmbedding[g,\"SpringElectricalEmbedding\"];\n\nwealth0=RandomVariate[LogNormalDistribution[4.5,0.45],n];\n\nbaseMiddle0=115.0;\nbaseOwner0=230.0;\nmoneyGrowth=0.015;      (*1.5% slow economy growth*)\nlivingDrain=0.012;      (*1.2% cost-of-living drain*)\n\ngetRole[w_,t_]:=With[{scale=(1+moneyGrowth)^t},Which[w>=baseOwner0*scale,3,w>=baseMiddle0*scale,2,True,1]];\n\nroles0=getRole[#,0]&/@wealth0;\n\n(*Simulation step*)\nstep[{w_,r_,t_}]:=Module[{newW,newR,transfers,drain,weights,growthPool},transfers=Table[Total[Function[nbr,Which[r[[i]]==1&&r[[nbr]]==2,-Min[w[[i]]*0.025,2.5],r[[i]]==2&&r[[nbr]]==1,Min[w[[nbr]]*0.025,2.5],r[[i]]==1&&r[[nbr]]==3,-Min[w[[i]]*0.045,4.0],r[[i]]==3&&r[[nbr]]==1,Min[w[[nbr]]*0.045,4.0],r[[i]]==2&&r[[nbr]]==3,-Min[w[[i]]*0.035,3.5],r[[i]]==3&&r[[nbr]]==2,Min[w[[nbr]]*0.035,3.5],r[[i]]==r[[nbr]],(w[[nbr]]-w[[i]])*0.01,True,0.0]]/@adj[[i]]],{i,n}];\nnewW=Max[#,0.0]&/@(w+transfers);\ndrain=newW*livingDrain;\nnewW=newW-drain;\nweights=Table[Switch[r[[i]],3,3.0+0.04*newW[[i]],2,1.5+0.01*newW[[i]],1,0.6],{i,n}];\ngrowthPool=Total[drain]+Total[w]*moneyGrowth;\nnewW=newW+growthPool*Normalize[weights,Total];\nnewR=getRole[#,t+1]&/@newW;\n{newW,newR,t+1}];\n\nhistory=NestList[step,{wealth0,roles0,0},steps];\nmaxW=Max[history[[All,1]]];\n\n(*Visualization*)\nManipulate[Module[{w,r,stepIdx,radii,colors,curMid,curOwn,totW},{w,r,stepIdx}=history[[t+1]];\ncurMid=Round[baseMiddle0*(1+moneyGrowth)^t,0.1];\ncurOwn=Round[baseOwner0*(1+moneyGrowth)^t,0.1];\ntotW=Round[Total[w],0.1];\nradii=Rescale[Sqrt[Max[#,0]+10.0],{Sqrt[10.0],Sqrt[maxW+10.0]},{0.035,0.45}]&/@w;\ncolors=Switch[#,1,RGBColor[0.9,0.25,0.2],2,RGBColor[0.2,0.55,0.9],3,RGBColor[0.1,0.85,0.3]]&/@r;\nGraphics[{{GrayLevel[0.85],Thin,Line[pos[[#]]]&/@edges},Table[{colors[[i]],EdgeForm[Black],Disk[pos[[i]],radii[[i]]],Which[r[[i]]==3&&radii[[i]]>0.055,{Yellow,Disk[pos[[i]],radii[[i]]*0.28]},r[[i]]==2&&radii[[i]]>0.055,{White,Disk[pos[[i]],radii[[i]]*0.22]},True,Nothing]},{i,n}]},PlotRange->All,PlotRangePadding->0.5,ImageSize->560,PlotLabel->Style[Column[{Row[{\"t = \",t,\"   |   Workers: \",Count[r,1],\"   |   Middle: \",Count[r,2],\"   |   Owners: \",Count[r,3]}],Row[{\"Total Wealth: $\",totW,\"   |   Owner Bar: $\",curOwn}]},Center],12]]],{{t,0,\"t\"},0,steps,1,Appearance->\"Open\"}]",
+    "BoxData[\n RowBox[{\n  RowBox[{\"(*\", \"Setup\", \"*)\"}], \n  RowBox[{\n   RowBox[{\n    RowBox[{\"SeedRandom\", \"[\", \"42\", \"]\"}], \";\"}], \"\\n\", \n   RowBox[{\n    RowBox[{\"n\", \"=\", \"100\"}], \";\"}], \"\\n\", \n   RowBox[{\n    RowBox[{\"steps\", \"=\", \"100\"}], \";\"}], \"\\n\", \n   RowBox[{\n    RowBox[{\"g\", \"=\", \n     RowBox[{\"RandomGraph\", \"[\", \n      RowBox[{\"{\", \n       RowBox[{\"n\", \",\", \"230\"}], \"}\"}], \"]\"}]}], \";\"}], \"\\n\", \n   RowBox[{\n    RowBox[{\"adj\", \"=\", \n     RowBox[{\n      RowBox[{\n       RowBox[{\"AdjacencyList\", \"[\", \n        RowBox[{\"g\", \",\", \"#\"}], \"]\"}], \"&\"}], \"/@\", \n      RowBox[{\"Range\", \"[\", \"n\", \"]\"}]}]}], \";\"}], \"\\n\", \n   RowBox[{\n    RowBox[{\"edges\", \"=\", \n     RowBox[{\n      RowBox[{\"EdgeList\", \"[\", \"g\", \"]\"}], \"/.\", \" \", \n      RowBox[{\n       RowBox[{\"UndirectedEdge\", \"[\", \n        RowBox[{\"a_\", \",\", \"b_\"}], \"]\"}], \":>\", \n       RowBox[{\"{\", \n        RowBox[{\"a\", \",\", \"b\"}], \"}\"}]}]}]}], \";\"}], \"\\n\", \n   RowBox[{\n    RowBox[{\"pos\", \"=\", \n     RowBox[{\"GraphEmbedding\", \"[\", \n      RowBox[{\"g\", \",\", \"\\\"\\<SpringElectricalEmbedding\\>\\\"\"}], \"]\"}]}], \";\"}],\n    \"\\[IndentingNewLine]\", \"\\n\", \n   RowBox[{\n    RowBox[{\"wealth0\", \"=\", \n     RowBox[{\"RandomVariate\", \"[\", \n      RowBox[{\n       RowBox[{\"LogNormalDistribution\", \"[\", \n        RowBox[{\"4.5\", \",\", \"0.45\"}], \"]\"}], \",\", \"n\"}], \"]\"}]}], \";\"}], \n   \"\\[IndentingNewLine]\", \"\\n\", \n   RowBox[{\n    RowBox[{\"baseMiddle0\", \"=\", \"115.0\"}], \";\"}], \"\\n\", \n   RowBox[{\n    RowBox[{\"baseOwner0\", \"=\", \"230.0\"}], \";\"}], \"\\n\", \n   RowBox[{\n    RowBox[{\"moneyGrowth\", \"=\", \"0.015\"}], \";\"}], \"      \", \n   RowBox[{\"(*\", \n    RowBox[{\"1.5\", \"%\", \" \", \"slow\", \" \", \"economy\", \" \", \"growth\"}], \"*)\"}], \n   \"\\n\", \n   RowBox[{\n    RowBox[{\"livingDrain\", \"=\", \"0.012\"}], \";\"}], \"      \", \n   RowBox[{\"(*\", \n    RowBox[{\n     RowBox[{\"1.2\", \"%\", \" \", \"cost\"}], \"-\", \"of\", \"-\", \n     RowBox[{\"living\", \" \", \"drain\"}]}], \"*)\"}], \"\\n\", \"\\[IndentingNewLine]\", \n   \n   RowBox[{\n    RowBox[{\n     RowBox[{\"getRole\", \"[\", \n      RowBox[{\"w_\", \",\", \"t_\"}], \"]\"}], \":=\", \n     RowBox[{\"With\", \"[\", \n      RowBox[{\n       RowBox[{\"{\", \n        RowBox[{\"scale\", \"=\", \n         RowBox[{\n          RowBox[{\"(\", \n           RowBox[{\"1\", \"+\", \"moneyGrowth\"}], \")\"}], \"^\", \"t\"}]}], \"}\"}], \",\", \n       RowBox[{\"Which\", \"[\", \n        RowBox[{\n         RowBox[{\"w\", \">=\", \n          RowBox[{\"baseOwner0\", \"*\", \"scale\"}]}], \",\", \"3\", \",\", \n         RowBox[{\"w\", \">=\", \n          RowBox[{\"baseMiddle0\", \"*\", \"scale\"}]}], \",\", \"2\", \",\", \"True\", \",\",\n          \"1\"}], \"]\"}]}], \"]\"}]}], \";\"}], \"\\n\", \"\\[IndentingNewLine]\", \n   RowBox[{\n    RowBox[{\"roles0\", \"=\", \n     RowBox[{\n      RowBox[{\n       RowBox[{\"getRole\", \"[\", \n        RowBox[{\"#\", \",\", \"0\"}], \"]\"}], \"&\"}], \"/@\", \"wealth0\"}]}], \";\"}], \n   \"\\[IndentingNewLine]\", \"\\n\", \n   RowBox[{\"(*\", \n    RowBox[{\"Simulation\", \" \", \"step\"}], \"*)\"}], \"\\[IndentingNewLine]\", \n   RowBox[{\n    RowBox[{\n     RowBox[{\"step\", \"[\", \n      RowBox[{\"{\", \n       RowBox[{\"w_\", \",\", \"r_\", \",\", \"t_\"}], \"}\"}], \"]\"}], \":=\", \n     RowBox[{\"Module\", \"[\", \n      RowBox[{\n       RowBox[{\"{\", \n        RowBox[{\n        \"newW\", \",\", \"newR\", \",\", \"transfers\", \",\", \"drain\", \",\", \"weights\", \",\",\n          \"growthPool\"}], \"}\"}], \",\", \n       RowBox[{\n        RowBox[{\"transfers\", \"=\", \n         RowBox[{\"Table\", \"[\", \n          RowBox[{\n           RowBox[{\"Total\", \"[\", \n            RowBox[{\n             RowBox[{\"Function\", \"[\", \n              RowBox[{\"nbr\", \",\", \n               RowBox[{\"Which\", \"[\", \n                RowBox[{\n                 RowBox[{\n                  RowBox[{\n                   RowBox[{\"r\", \"[\", \n                    RowBox[{\"[\", \"i\", \"]\"}], \"]\"}], \"==\", \"1\"}], \"&&\", \n                  RowBox[{\n                   RowBox[{\"r\", \"[\", \n                    RowBox[{\"[\", \"nbr\", \"]\"}], \"]\"}], \"==\", \"2\"}]}], \",\", \n                 RowBox[{\"-\", \n                  RowBox[{\"Min\", \"[\", \n                   RowBox[{\n                    RowBox[{\n                    RowBox[{\"w\", \"[\", \n                    RowBox[{\"[\", \"i\", \"]\"}], \"]\"}], \"*\", \"0.025\"}], \",\", \n                    \"2.5\"}], \"]\"}]}], \",\", \n                 RowBox[{\n                  RowBox[{\n                   RowBox[{\"r\", \"[\", \n                    RowBox[{\"[\", \"i\", \"]\"}], \"]\"}], \"==\", \"2\"}], \"&&\", \n                  RowBox[{\n                   RowBox[{\"r\", \"[\", \n                    RowBox[{\"[\", \"nbr\", \"]\"}], \"]\"}], \"==\", \"1\"}]}], \",\", \n                 RowBox[{\"Min\", \"[\", \n                  RowBox[{\n                   RowBox[{\n                    RowBox[{\"w\", \"[\", \n                    RowBox[{\"[\", \"nbr\", \"]\"}], \"]\"}], \"*\", \"0.025\"}], \",\", \n                   \"2.5\"}], \"]\"}], \",\", \n                 RowBox[{\n                  RowBox[{\n                   RowBox[{\"r\", \"[\", \n                    RowBox[{\"[\", \"i\", \"]\"}], \"]\"}], \"==\", \"1\"}], \"&&\", \n                  RowBox[{\n                   RowBox[{\"r\", \"[\", \n                    RowBox[{\"[\", \"nbr\", \"]\"}], \"]\"}], \"==\", \"3\"}]}], \",\", \n                 RowBox[{\"-\", \n                  RowBox[{\"Min\", \"[\", \n                   RowBox[{\n                    RowBox[{\n                    RowBox[{\"w\", \"[\", \n                    RowBox[{\"[\", \"i\", \"]\"}], \"]\"}], \"*\", \"0.045\"}], \",\", \n                    \"4.0\"}], \"]\"}]}], \",\", \n                 RowBox[{\n                  RowBox[{\n                   RowBox[{\"r\", \"[\", \n                    RowBox[{\"[\", \"i\", \"]\"}], \"]\"}], \"==\", \"3\"}], \"&&\", \n                  RowBox[{\n                   RowBox[{\"r\", \"[\", \n                    RowBox[{\"[\", \"nbr\", \"]\"}], \"]\"}], \"==\", \"1\"}]}], \",\", \n                 RowBox[{\"Min\", \"[\", \n                  RowBox[{\n                   RowBox[{\n                    RowBox[{\"w\", \"[\", \n                    RowBox[{\"[\", \"nbr\", \"]\"}], \"]\"}], \"*\", \"0.045\"}], \",\", \n                   \"4.0\"}], \"]\"}], \",\", \n                 RowBox[{\n                  RowBox[{\n                   RowBox[{\"r\", \"[\", \n                    RowBox[{\"[\", \"i\", \"]\"}], \"]\"}], \"==\", \"2\"}], \"&&\", \n                  RowBox[{\n                   RowBox[{\"r\", \"[\", \n                    RowBox[{\"[\", \"nbr\", \"]\"}], \"]\"}], \"==\", \"3\"}]}], \",\", \n                 RowBox[{\"-\", \n                  RowBox[{\"Min\", \"[\", \n                   RowBox[{\n                    RowBox[{\n                    RowBox[{\"w\", \"[\", \n                    RowBox[{\"[\", \"i\", \"]\"}], \"]\"}], \"*\", \"0.035\"}], \",\", \n                    \"3.5\"}], \"]\"}]}], \",\", \n                 RowBox[{\n                  RowBox[{\n                   RowBox[{\"r\", \"[\", \n                    RowBox[{\"[\", \"i\", \"]\"}], \"]\"}], \"==\", \"3\"}], \"&&\", \n                  RowBox[{\n                   RowBox[{\"r\", \"[\", \n                    RowBox[{\"[\", \"nbr\", \"]\"}], \"]\"}], \"==\", \"2\"}]}], \",\", \n                 RowBox[{\"Min\", \"[\", \n                  RowBox[{\n                   RowBox[{\n                    RowBox[{\"w\", \"[\", \n                    RowBox[{\"[\", \"nbr\", \"]\"}], \"]\"}], \"*\", \"0.035\"}], \",\", \n                   \"3.5\"}], \"]\"}], \",\", \n                 RowBox[{\n                  RowBox[{\"r\", \"[\", \n                   RowBox[{\"[\", \"i\", \"]\"}], \"]\"}], \"==\", \n                  RowBox[{\"r\", \"[\", \n                   RowBox[{\"[\", \"nbr\", \"]\"}], \"]\"}]}], \",\", \n                 RowBox[{\n                  RowBox[{\"(\", \n                   RowBox[{\n                    RowBox[{\"w\", \"[\", \n                    RowBox[{\"[\", \"nbr\", \"]\"}], \"]\"}], \"-\", \n                    RowBox[{\"w\", \"[\", \n                    RowBox[{\"[\", \"i\", \"]\"}], \"]\"}]}], \")\"}], \"*\", \"0.01\"}], \",\",\n                  \"True\", \",\", \"0.0\"}], \"]\"}]}], \"]\"}], \"/@\", \n             RowBox[{\"adj\", \"[\", \n              RowBox[{\"[\", \"i\", \"]\"}], \"]\"}]}], \"]\"}], \",\", \n           RowBox[{\"{\", \n            RowBox[{\"i\", \",\", \"n\"}], \"}\"}]}], \"]\"}]}], \";\", \n        \"\\[IndentingNewLine]\", \n        RowBox[{\"newW\", \"=\", \n         RowBox[{\n          RowBox[{\n           RowBox[{\"Max\", \"[\", \n            RowBox[{\"#\", \",\", \"0.0\"}], \"]\"}], \"&\"}], \"/@\", \n          RowBox[{\"(\", \n           RowBox[{\"w\", \"+\", \"transfers\"}], \")\"}]}]}], \";\", \n        \"\\[IndentingNewLine]\", \n        RowBox[{\"drain\", \"=\", \n         RowBox[{\"newW\", \"*\", \"livingDrain\"}]}], \";\", \"\\[IndentingNewLine]\", \n        RowBox[{\"newW\", \"=\", \n         RowBox[{\"newW\", \"-\", \"drain\"}]}], \";\", \"\\[IndentingNewLine]\", \n        RowBox[{\"weights\", \"=\", \n         RowBox[{\"Table\", \"[\", \n          RowBox[{\n           RowBox[{\"Switch\", \"[\", \n            RowBox[{\n             RowBox[{\"r\", \"[\", \n              RowBox[{\"[\", \"i\", \"]\"}], \"]\"}], \",\", \"3\", \",\", \n             RowBox[{\"3.0\", \"+\", \n              RowBox[{\"0.04\", \"*\", \n               RowBox[{\"newW\", \"[\", \n                RowBox[{\"[\", \"i\", \"]\"}], \"]\"}]}]}], \",\", \"2\", \",\", \n             RowBox[{\"1.5\", \"+\", \n              RowBox[{\"0.01\", \"*\", \n               RowBox[{\"newW\", \"[\", \n                RowBox[{\"[\", \"i\", \"]\"}], \"]\"}]}]}], \",\", \"1\", \",\", \"0.6\"}], \n            \"]\"}], \",\", \n           RowBox[{\"{\", \n            RowBox[{\"i\", \",\", \"n\"}], \"}\"}]}], \"]\"}]}], \";\", \n        \"\\[IndentingNewLine]\", \n        RowBox[{\"growthPool\", \"=\", \n         RowBox[{\n          RowBox[{\"Total\", \"[\", \"drain\", \"]\"}], \"+\", \n          RowBox[{\n           RowBox[{\"Total\", \"[\", \"w\", \"]\"}], \"*\", \"moneyGrowth\"}]}]}], \";\", \n        \"\\[IndentingNewLine]\", \n        RowBox[{\"newW\", \"=\", \n         RowBox[{\"newW\", \"+\", \n          RowBox[{\"growthPool\", \"*\", \n           RowBox[{\"Normalize\", \"[\", \n            RowBox[{\"weights\", \",\", \"Total\"}], \"]\"}]}]}]}], \";\", \n        \"\\[IndentingNewLine]\", \n        RowBox[{\"newR\", \"=\", \n         RowBox[{\n          RowBox[{\n           RowBox[{\"getRole\", \"[\", \n            RowBox[{\"#\", \",\", \n             RowBox[{\"t\", \"+\", \"1\"}]}], \"]\"}], \"&\"}], \"/@\", \"newW\"}]}], \";\", \n        \"\\[IndentingNewLine]\", \n        RowBox[{\"{\", \n         RowBox[{\"newW\", \",\", \"newR\", \",\", \n          RowBox[{\"t\", \"+\", \"1\"}]}], \"}\"}]}]}], \"]\"}]}], \";\"}], \"\\n\", \"\\[IndentingNewLine]\", \n   RowBox[{\n    RowBox[{\"history\", \"=\", \n     RowBox[{\"NestList\", \"[\", \n      RowBox[{\"step\", \",\", \n       RowBox[{\"{\", \n        RowBox[{\"wealth0\", \",\", \"roles0\", \",\", \"0\"}], \"}\"}], \",\", \"steps\"}], \n      \"]\"}]}], \";\"}], \"\\n\", \n   RowBox[{\n    RowBox[{\"maxW\", \"=\", \n     RowBox[{\"Max\", \"[\", \n      RowBox[{\"history\", \"[\", \n       RowBox[{\"[\", \n        RowBox[{\"All\", \",\", \"1\"}], \"]\"}], \"]\"}], \"]\"}]}], \";\"}], \n   \"\\[IndentingNewLine]\", \"\\n\", \n   RowBox[{\"(*\", \"Visualization\", \"*)\"}], \"\\[IndentingNewLine]\", \n   RowBox[{\"Manipulate\", \"[\", \n    RowBox[{\n     RowBox[{\"Module\", \"[\", \n      RowBox[{\n       RowBox[{\"{\", \n        RowBox[{\n        \"w\", \",\", \"r\", \",\", \"stepIdx\", \",\", \"radii\", \",\", \"colors\", \",\", \n         \"curMid\", \",\", \"curOwn\", \",\", \"totW\"}], \"}\"}], \",\", \n       RowBox[{\n        RowBox[{\n         RowBox[{\"{\", \n          RowBox[{\"w\", \",\", \"r\", \",\", \"stepIdx\"}], \"}\"}], \"=\", \n         RowBox[{\"history\", \"[\", \n          RowBox[{\"[\", \n           RowBox[{\"t\", \"+\", \"1\"}], \"]\"}], \"]\"}]}], \";\", \n        \"\\[IndentingNewLine]\", \n        RowBox[{\"curMid\", \"=\", \n         RowBox[{\"Round\", \"[\", \n          RowBox[{\n           RowBox[{\"baseMiddle0\", \"*\", \n            RowBox[{\n             RowBox[{\"(\", \n              RowBox[{\"1\", \"+\", \"moneyGrowth\"}], \")\"}], \"^\", \"t\"}]}], \",\", \n           \"0.1\"}], \"]\"}]}], \";\", \"\\[IndentingNewLine]\", \n        RowBox[{\"curOwn\", \"=\", \n         RowBox[{\"Round\", \"[\", \n          RowBox[{\n           RowBox[{\"baseOwner0\", \"*\", \n            RowBox[{\n             RowBox[{\"(\", \n              RowBox[{\"1\", \"+\", \"moneyGrowth\"}], \")\"}], \"^\", \"t\"}]}], \",\", \n           \"0.1\"}], \"]\"}]}], \";\", \"\\[IndentingNewLine]\", \n        RowBox[{\"totW\", \"=\", \n         RowBox[{\"Round\", \"[\", \n          RowBox[{\n           RowBox[{\"Total\", \"[\", \"w\", \"]\"}], \",\", \"0.1\"}], \"]\"}]}], \";\", \n        \"\\[IndentingNewLine]\", \n        RowBox[{\"radii\", \"=\", \n         RowBox[{\n          RowBox[{\n           RowBox[{\"Rescale\", \"[\", \n            RowBox[{\n             RowBox[{\"Sqrt\", \"[\", \n              RowBox[{\n               RowBox[{\"Max\", \"[\", \n                RowBox[{\"#\", \",\", \"0\"}], \"]\"}], \"+\", \"10.0\"}], \"]\"}], \",\", \n             RowBox[{\"{\", \n              RowBox[{\n               RowBox[{\"Sqrt\", \"[\", \"10.0\", \"]\"}], \",\", \n               RowBox[{\"Sqrt\", \"[\", \n                RowBox[{\"maxW\", \"+\", \"10.0\"}], \"]\"}]}], \"}\"}], \",\", \n             RowBox[{\"{\", \n              RowBox[{\"0.035\", \",\", \"0.45\"}], \"}\"}]}], \"]\"}], \"&\"}], \"/@\", \n          \"w\"}]}], \";\", \"\\[IndentingNewLine]\", \n        RowBox[{\"colors\", \"=\", \n         RowBox[{\n          RowBox[{\n           RowBox[{\"Switch\", \"[\", \n            RowBox[{\"#\", \",\", \"1\", \",\", \n             RowBox[{\"RGBColor\", \"[\", \n              RowBox[{\"0.9\", \",\", \"0.25\", \",\", \"0.2\"}], \"]\"}], \",\", \"2\", \",\", \n             \n             RowBox[{\"RGBColor\", \"[\", \n              RowBox[{\"0.2\", \",\", \"0.55\", \",\", \"0.9\"}], \"]\"}], \",\", \"3\", \",\", \n             \n             RowBox[{\"RGBColor\", \"[\", \n              RowBox[{\"0.1\", \",\", \"0.85\", \",\", \"0.3\"}], \"]\"}]}], \"]\"}], \"&\"}],\n           \"/@\", \"r\"}]}], \";\", \"\\[IndentingNewLine]\", \n        RowBox[{\"Graphics\", \"[\", \n         RowBox[{\n          RowBox[{\"{\", \n           RowBox[{\n            RowBox[{\"{\", \n             RowBox[{\n              RowBox[{\"GrayLevel\", \"[\", \"0.85\", \"]\"}], \",\", \"Thin\", \",\", \n              RowBox[{\n               RowBox[{\n                RowBox[{\"Line\", \"[\", \n                 RowBox[{\"pos\", \"[\", \n                  RowBox[{\"[\", \"#\", \"]\"}], \"]\"}], \"]\"}], \"&\"}], \"/@\", \n               \"edges\"}]}], \"}\"}], \",\", \n            RowBox[{\"Table\", \"[\", \n             RowBox[{\n              RowBox[{\"{\", \n               RowBox[{\n                RowBox[{\"colors\", \"[\", \n                 RowBox[{\"[\", \"i\", \"]\"}], \"]\"}], \",\", \n                RowBox[{\"EdgeForm\", \"[\", \"Black\", \"]\"}], \",\", \n                RowBox[{\"Disk\", \"[\", \n                 RowBox[{\n                  RowBox[{\"pos\", \"[\", \n                   RowBox[{\"[\", \"i\", \"]\"}], \"]\"}], \",\", \n                  RowBox[{\"radii\", \"[\", \n                   RowBox[{\"[\", \"i\", \"]\"}], \"]\"}]}], \"]\"}], \",\", \n                RowBox[{\"Which\", \"[\", \n                 RowBox[{\n                  RowBox[{\n                   RowBox[{\n                    RowBox[{\"r\", \"[\", \n                    RowBox[{\"[\", \"i\", \"]\"}], \"]\"}], \"==\", \"3\"}], \"&&\", \n                   RowBox[{\n                    RowBox[{\"radii\", \"[\", \n                    RowBox[{\"[\", \"i\", \"]\"}], \"]\"}], \">\", \"0.055\"}]}], \",\", \n                  RowBox[{\"{\", \n                   RowBox[{\"Yellow\", \",\", \n                    RowBox[{\"Disk\", \"[\", \n                    RowBox[{\n                    RowBox[{\"pos\", \"[\", \n                    RowBox[{\"[\", \"i\", \"]\"}], \"]\"}], \",\", \n                    RowBox[{\n                    RowBox[{\"radii\", \"[\", \n                    RowBox[{\"[\", \"i\", \"]\"}], \"]\"}], \"*\", \"0.28\"}]}], \"]\"}]}], \n                   \"}\"}], \",\", \n                  RowBox[{\n                   RowBox[{\n                    RowBox[{\"r\", \"[\", \n                    RowBox[{\"[\", \"i\", \"]\"}], \"]\"}], \"==\", \"2\"}], \"&&\", \n                   RowBox[{\n                    RowBox[{\"radii\", \"[\", \n                    RowBox[{\"[\", \"i\", \"]\"}], \"]\"}], \">\", \"0.055\"}]}], \",\", \n                  RowBox[{\"{\", \n                   RowBox[{\"White\", \",\", \n                    RowBox[{\"Disk\", \"[\", \n                    RowBox[{\n                    RowBox[{\"pos\", \"[\", \n                    RowBox[{\"[\", \"i\", \"]\"}], \"]\"}], \",\", \n                    RowBox[{\n                    RowBox[{\"radii\", \"[\", \n                    RowBox[{\"[\", \"i\", \"]\"}], \"]\"}], \"*\", \"0.22\"}]}], \"]\"}]}], \n                   \"}\"}], \",\", \"True\", \",\", \"Nothing\"}], \"]\"}]}], \"}\"}], \",\", \n              \n              RowBox[{\"{\", \n               RowBox[{\"i\", \",\", \"n\"}], \"}\"}]}], \"]\"}]}], \"}\"}], \",\", \n          RowBox[{\"PlotRange\", \"->\", \"All\"}], \",\", \n          RowBox[{\"PlotRangePadding\", \"->\", \"0.5\"}], \",\", \n          RowBox[{\"ImageSize\", \"->\", \"560\"}], \",\", \n          RowBox[{\"PlotLabel\", \"->\", \n           RowBox[{\"Style\", \"[\", \n            RowBox[{\n             RowBox[{\"Column\", \"[\", \n              RowBox[{\n               RowBox[{\"{\", \n                RowBox[{\n                 RowBox[{\"Row\", \"[\", \n                  RowBox[{\"{\", \n                   \n                   RowBox[{\"\\\"\\<t = \\>\\\"\", \",\", \"t\", \n                    \",\", \"\\\"\\<   |   Workers: \\>\\\"\", \",\", \n                    RowBox[{\"Count\", \"[\", \n                    RowBox[{\"r\", \",\", \"1\"}], \"]\"}], \n                    \",\", \"\\\"\\<   |   Middle: \\>\\\"\", \",\", \n                    RowBox[{\"Count\", \"[\", \n                    RowBox[{\"r\", \",\", \"2\"}], \"]\"}], \n                    \",\", \"\\\"\\<   |   Owners: \\>\\\"\", \",\", \n                    RowBox[{\"Count\", \"[\", \n                    RowBox[{\"r\", \",\", \"3\"}], \"]\"}]}], \"}\"}], \"]\"}], \",\", \n                 RowBox[{\"Row\", \"[\", \n                  RowBox[{\"{\", \n                   \n                   RowBox[{\"\\\"\\<Total Wealth: $\\>\\\"\", \",\", \"totW\", \n                    \",\", \"\\\"\\<   |   Owner Bar: $\\>\\\"\", \",\", \"curOwn\"}], \n                   \"}\"}], \"]\"}]}], \"}\"}], \",\", \"Center\"}], \"]\"}], \",\", \"12\"}],\n             \"]\"}]}]}], \"]\"}]}]}], \"]\"}], \",\", \n     RowBox[{\"{\", \n      RowBox[{\n       RowBox[{\"{\", \n        RowBox[{\"t\", \",\", \"0\", \",\", \"\\\"\\<t\\>\\\"\"}], \"}\"}], \",\", \"0\", \",\", \n       \"steps\", \",\", \"1\", \",\", \n       RowBox[{\"Appearance\", \"->\", \"\\\"\\<Open\\>\\\"\"}]}], \"}\"}]}], \"]\"}], \"\\n\", \n   \"\\n\", \"\\n\"}]}]]"
+   ]
+  ]
+ },
+ {
+  "ch": 15,
+  "key": "society",
+  "title": "Artificial society",
+  "file": "Artifical society.nb",
+  "entries": [
+   [
+    "text",
+    "Artificial Society"
+   ],
+   [
+    "text",
+    "What is a society? A society is a group of connected individuals. It is worth noting that individuals are often organized in groups living in allocated spaces. Societies are often organized in classes (financial, ethnic, political, religious, age, gender, marital status, occupation, education level.)\n\nYour task for today is to build a society of 100 individuals organized around the classes listed above."
+   ],
+   [
+    "code",
+    "Financial={\"Working class\", \"Middle class\", \"Upperclass\"};\nEthnic={\"Minority\", \"Mixed\",\"Majority\"}; \nPolitical={\"Left\",\"Right\"};\nReligious={\"Muslim\",\"Christian\",\"Atheist\"};\nAge={\"0-10\",\"11-20\",\"21-30\",\"31-40\",\"41-50\",\"51-60\",\"61-70\",\"71-80\",\">80\"};\nGender={\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\"};\nMaritalStatus={\"Married\",\"Not Married\"};\nOccupation={\"Part time\", \"Full time\", \"Unemployed\"};\nEducationLevel={\"HS\", \"College\",\"Graduate\"};",
+    "BoxData[\n{RowBox[{RowBox[{\"Financial\",\"=\",RowBox[{\"{\",RowBox[{\"\\\"Working class\\\"\",\",\",\" \",\"\\\"Middle class\\\"\",\",\",\" \",\"\\\"Upperclass\\\"\"}],\"}\"}]}],\";\"}],\"\\n\",RowBox[\n{RowBox[{RowBox[{\"Ethnic\",\"=\",RowBox[{\"{\",RowBox[{\"\\\"Minority\\\"\",\",\",\" \",\"\\\"Mixed\\\"\",\",\",\"\\\"Majority\\\"\"}],\"}\"}]}],\";\"}],\" \"}],\"\\n\",RowBox[\n{RowBox[{\"Political\",\"=\",RowBox[{\"{\",RowBox[{\"\\\"Left\\\"\",\",\",\"\\\"Right\\\"\"}],\"}\"}]}],\";\"}],\"\\n\",RowBox[\n{RowBox[{\"Religious\",\"=\",RowBox[{\"{\",RowBox[{\"\\\"Muslim\\\"\",\",\",\"\\\"Christian\\\"\",\",\",\"\\\"Atheist\\\"\"}],\"}\"}]}],\";\"}],\"\\n\",RowBox[\n{RowBox[{\"Age\",\"=\",RowBox[{\"{\",RowBox[{\"\\\"0-10\\\"\",\",\",\"\\\"11-20\\\"\",\",\",\"\\\"21-30\\\"\",\",\",\"\\\"31-40\\\"\",\",\",\"\\\"41-50\\\"\",\",\",\"\\\"51-60\\\"\",\",\",\"\\\"61-70\\\"\",\",\",\"\\\"71-80\\\"\",\",\",\"\\\">80\\\"\"}],\"}\"}]}],\";\"}],\"\\n\",RowBox[\n{RowBox[{\"Gender\",\"=\",RowBox[{\"{\",RowBox[{\"\\\"1\\\"\",\",\",\"\\\"2\\\"\",\",\",\"\\\"3\\\"\",\",\",\"\\\"4\\\"\",\",\",\"\\\"5\\\"\",\",\",\"\\\"6\\\"\",\",\",\"\\\"7\\\"\",\",\",\"\\\"8\\\"\",\",\",\"\\\"9\\\"\",\",\",\"\\\"10\\\"\"}],\"}\"}]}],\";\"}],\"\\n\",RowBox[\n{RowBox[{\"MaritalStatus\",\"=\",RowBox[{\"{\",RowBox[{\"\\\"Married\\\"\",\",\",\"\\\"Not Married\\\"\"}],\"}\"}]}],\";\"}],\"\\n\",RowBox[\n{RowBox[{\"Occupation\",\"=\",RowBox[{\"{\",RowBox[{\"\\\"Part time\\\"\",\",\",\" \",\"\\\"Full time\\\"\",\",\",\" \",\"\\\"Unemployed\\\"\"}],\"}\"}]}],\";\"}],\"\\n\",RowBox[\n{RowBox[{\"EducationLevel\",\"=\",RowBox[{\"{\",RowBox[{\"\\\"HS\\\"\",\",\",\" \",\"\\\"College\\\"\",\",\",\"\\\"Graduate\\\"\"}],\"}\"}]}],\";\"}]}]"
+   ],
+   [
+    "text",
+    "Any individual in a society will be characterized by an element of each class type listed above"
+   ],
+   [
+    "code",
+    "{Financial[[RandomChoice[{1,2,3}]]],Ethnic[[RandomChoice[{1,2,3}]]],Political[[RandomChoice[{1,2}]]],Religious[[RandomChoice[{1,2,3}]]],Age[[RandomChoice[{1,2,3,4,5,6,7,8,9}]]],Gender[[RandomChoice[{1,2,3,4,5,6,7,8,9,10}]]],MaritalStatus[[RandomChoice[{1,2}]]],Occupation[[RandomChoice[{1,2,3}]]],EducationLevel[[RandomChoice[{1,2,3}]]]}",
+    "BoxData[RowBox[{\"{\",RowBox[{RowBox[{\"Financial\",\"[\",RowBox[{\"[\",RowBox[{\"RandomChoice\",\"[\",RowBox[\n{\"{\",RowBox[{\"1\",\",\",\"2\",\",\",\"3\"}],\"}\"}],\"]\"}],\"]\"}],\"]\"}],\",\",RowBox[{\"Ethnic\",\"[\",RowBox[\n{\"[\",RowBox[{\"RandomChoice\",\"[\",RowBox[{\"{\",RowBox[{\"1\",\",\",\"2\",\",\",\"3\"}],\"}\"}],\"]\"}],\"]\"}],\"]\"}],\",\",RowBox[\n{\"Political\",\"[\",RowBox[{\"[\",RowBox[{\"RandomChoice\",\"[\",RowBox[{\"{\",RowBox[{\"1\",\",\",\"2\"}],\"}\"}],\"]\"}],\"]\"}],\"]\"}],\",\",RowBox[\n{\"Religious\",\"[\",RowBox[{\"[\",RowBox[{\"RandomChoice\",\"[\",RowBox[{\"{\",RowBox[{\"1\",\",\",\"2\",\",\",\"3\"}],\"}\"}],\"]\"}],\"]\"}],\"]\"}],\",\",RowBox[\n{\"Age\",\"[\",RowBox[{\"[\",RowBox[{\"RandomChoice\",\"[\",RowBox[{\"{\",RowBox[{\"1\",\",\",\"2\",\",\",\"3\",\",\",\"4\",\",\",\"5\",\",\",\"6\",\",\",\"7\",\",\",\"8\",\",\",\"9\"}],\"}\"}],\"]\"}],\"]\"}],\"]\"}],\",\",RowBox[\n{\"Gender\",\"[\",RowBox[{\"[\",RowBox[{\"RandomChoice\",\"[\",RowBox[{\"{\",RowBox[{\"1\",\",\",\"2\",\",\",\"3\",\",\",\"4\",\",\",\"5\",\",\",\"6\",\",\",\"7\",\",\",\"8\",\",\",\"9\",\",\",\"10\"}],\"}\"}],\"]\"}],\"]\"}],\"]\"}],\",\",RowBox[\n{\"MaritalStatus\",\"[\",RowBox[{\"[\",RowBox[{\"RandomChoice\",\"[\",RowBox[{\"{\",RowBox[{\"1\",\",\",\"2\"}],\"}\"}],\"]\"}],\"]\"}],\"]\"}],\",\",RowBox[\n{\"Occupation\",\"[\",RowBox[{\"[\",RowBox[{\"RandomChoice\",\"[\",RowBox[{\"{\",RowBox[{\"1\",\",\",\"2\",\",\",\"3\"}],\"}\"}],\"]\"}],\"]\"}],\"]\"}],\",\",RowBox[\n{\"EducationLevel\",\"[\",RowBox[{\"[\",RowBox[{\"RandomChoice\",\"[\",RowBox[{\"{\",RowBox[{\"1\",\",\",\"2\",\",\",\"3\"}],\"}\"}],\"]\"}],\"]\"}],\"]\"}]}],\"}\"}]]"
+   ],
+   [
+    "text",
+    "In order to create a society of 100 individuals, we will need to iterate the process above 100 times"
+   ],
+   [
+    "code",
+    "Society=Table[{Financial[[RandomChoice[{1,2,3}]]],Ethnic[[RandomChoice[{1,2,3}]]],Political[[RandomChoice[{1,2}]]],Religious[[RandomChoice[{1,2,3}]]],Age[[RandomChoice[{1,2,3,4,5,6,7,8,9}]]],Gender[[RandomChoice[{1,2,3,4,5,6,7,8,9,10}]]],MaritalStatus[[RandomChoice[{1,2}]]],Occupation[[RandomChoice[{1,2,3}]]],EducationLevel[[RandomChoice[{1,2,3}]]]},{k,1,100}];",
+    "BoxData[RowBox[\n{RowBox[{\"Society\",\"=\",RowBox[{\"Table\",\"[\",RowBox[{RowBox[{\"{\",RowBox[{RowBox[{\"Financial\",\"[\",RowBox[\n{\"[\",RowBox[{\"RandomChoice\",\"[\",RowBox[{\"{\",RowBox[{\"1\",\",\",\"2\",\",\",\"3\"}],\"}\"}],\"]\"}],\"]\"}],\"]\"}],\",\",RowBox[\n{\"Ethnic\",\"[\",RowBox[{\"[\",RowBox[{\"RandomChoice\",\"[\",RowBox[{\"{\",RowBox[{\"1\",\",\",\"2\",\",\",\"3\"}],\"}\"}],\"]\"}],\"]\"}],\"]\"}],\",\",RowBox[\n{\"Political\",\"[\",RowBox[{\"[\",RowBox[{\"RandomChoice\",\"[\",RowBox[{\"{\",RowBox[{\"1\",\",\",\"2\"}],\"}\"}],\"]\"}],\"]\"}],\"]\"}],\",\",RowBox[\n{\"Religious\",\"[\",RowBox[{\"[\",RowBox[{\"RandomChoice\",\"[\",RowBox[{\"{\",RowBox[{\"1\",\",\",\"2\",\",\",\"3\"}],\"}\"}],\"]\"}],\"]\"}],\"]\"}],\",\",RowBox[\n{\"Age\",\"[\",RowBox[{\"[\",RowBox[{\"RandomChoice\",\"[\",RowBox[{\"{\",RowBox[{\"1\",\",\",\"2\",\",\",\"3\",\",\",\"4\",\",\",\"5\",\",\",\"6\",\",\",\"7\",\",\",\"8\",\",\",\"9\"}],\"}\"}],\"]\"}],\"]\"}],\"]\"}],\",\",RowBox[\n{\"Gender\",\"[\",RowBox[{\"[\",RowBox[{\"RandomChoice\",\"[\",RowBox[{\"{\",RowBox[{\"1\",\",\",\"2\",\",\",\"3\",\",\",\"4\",\",\",\"5\",\",\",\"6\",\",\",\"7\",\",\",\"8\",\",\",\"9\",\",\",\"10\"}],\"}\"}],\"]\"}],\"]\"}],\"]\"}],\",\",RowBox[\n{\"MaritalStatus\",\"[\",RowBox[{\"[\",RowBox[{\"RandomChoice\",\"[\",RowBox[{\"{\",RowBox[{\"1\",\",\",\"2\"}],\"}\"}],\"]\"}],\"]\"}],\"]\"}],\",\",RowBox[\n{\"Occupation\",\"[\",RowBox[{\"[\",RowBox[{\"RandomChoice\",\"[\",RowBox[{\"{\",RowBox[{\"1\",\",\",\"2\",\",\",\"3\"}],\"}\"}],\"]\"}],\"]\"}],\"]\"}],\",\",RowBox[\n{\"EducationLevel\",\"[\",RowBox[{\"[\",RowBox[{\"RandomChoice\",\"[\",RowBox[{\"{\",RowBox[{\"1\",\",\",\"2\",\",\",\"3\"}],\"}\"}],\"]\"}],\"]\"}],\"]\"}]}],\"}\"}],\",\",RowBox[\n{\"{\",RowBox[{\"k\",\",\",\"1\",\",\",\"100\"}],\"}\"}]}],\"]\"}]}],\";\"}]]"
+   ],
+   [
+    "text",
+    "Give me the distribution of financial status in this fictive society. Since there are 3 types in this class, what we want is the number of each type for the given population of 100."
+   ],
+   [
+    "code",
+    "Counts[Society[[All,1]]]",
+    "BoxData[RowBox[{\"Counts\",\"[\",RowBox[{\"Society\",\"[\",RowBox[{\"[\",RowBox[{\"All\",\",\",\"1\"}],\"]\"}],\"]\"}],\"]\"}]]"
+   ]
+  ]
+ }
+]

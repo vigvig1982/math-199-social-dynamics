@@ -1,0 +1,171 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["Week 2", "Title"],
+Cell["Classroom record  /  MATH 199  /  Vignon S. Oussa", "Subtitle"],
+Cell["Display copy. Read inputs in order. Some steps were exploratory. Use the accompanying class notebook for the edited calculations.", "Text"],
+Cell["How do we translate a story into mathematics\nVariables, proportions, functions, tables and plots\n\nLet us start with a fictive population of n individuals. In this population, every individual has 5 traits: openness, conscientious, extroversion, agreeability and neuroticism. \n\nEvery individual in this population will be represented by a vector or an ordered list with the sequence of numbers in this list congruent with the traits described above (in that specific order.) \n\nIn addition to this, we will assume that every trait is observed on a continuous scale of 0 to 1, where 0 means complete absence of the given trait and 1, the highest possible rating. \n Suppose for instance that Individual 1 has 0.5 for openness. This would mean that this individual has a relatively open personality compared to an individual whose score is 0.2", "Text"],
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"n", "=", "15"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"0.5", ",", "0.1", ",", "0.4", ",", "0.8", ",", "0.23"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"0.2", ",", "0.3", ",", "0.9", ",", "0.8", ",", "0.7"}], "}"}]}], 
+  "}"}]}], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"population", "=", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"RandomReal", "[", 
+        RowBox[{"{", 
+         RowBox[{"0", ",", "1"}], "}"}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"k", ",", "1", ",", "5"}], "}"}]}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"j", ",", "1", ",", "n"}], "}"}]}], "]"}]}], ";"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"population", "[", 
+  RowBox[{"[", "5", "]"}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"population", "//", "MatrixForm"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"MatrixForm", "[", "population", "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"MatrixPlot", "[", "population", "]"}]], "DisplayFormula", Evaluatable->False],
+Cell["Question about proportion: how many individuals in our population score on openness above 0.6? What is the proportion of this individuals scoring above 0.6 on openness?", "Text"],
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"population", "[", 
+   RowBox[{"[", 
+    RowBox[{"All", ",", "1"}], "]"}], "]"}], "//", "MatrixForm"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"population", "[", 
+      RowBox[{"[", 
+       RowBox[{"All", ",", "1"}], "]"}], "]"}], "[", 
+     RowBox[{"[", "k", "]"}], "]"}], ">", "0.6"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"k", ",", "1", ",", "n"}], "}"}]}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"Count", "[", 
+  RowBox[{
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"population", "[", 
+        RowBox[{"[", 
+         RowBox[{"All", ",", "1"}], "]"}], "]"}], "[", 
+       RowBox[{"[", "k", "]"}], "]"}], ">", "0.6"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"k", ",", "1", ",", "n"}], "}"}]}], "]"}], ",", "True"}], 
+  "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"N", "[", 
+  RowBox[{
+   RowBox[{"Count", "[", 
+    RowBox[{
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{"population", "[", 
+          RowBox[{"[", 
+           RowBox[{"All", ",", "1"}], "]"}], "]"}], "[", 
+         RowBox[{"[", "k", "]"}], "]"}], ">", "0.6"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"k", ",", "1", ",", "n"}], "}"}]}], "]"}], ",", "True"}], 
+    "]"}], "/", "n"}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell["As the number of individuals within our population is growing, on average, what is the proportion of individuals scoring above 0.6 on trait openness?", "Text"],
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"PopulationFunction", "[", "n_", "]"}], ":=", 
+  RowBox[{"Table", "[", 
+   RowBox[{
+    RowBox[{"Table", "[", 
+     RowBox[{
+      RowBox[{"RandomReal", "[", 
+       RowBox[{"{", 
+        RowBox[{"0", ",", "1"}], "}"}], "]"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"k", ",", "1", ",", "5"}], "}"}]}], "]"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"j", ",", "1", ",", "n"}], "}"}]}], "]"}]}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"PopulationFunction", "[", "100", "]"}], "//", "MatrixForm"}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"N", "[", 
+    RowBox[{
+     RowBox[{"Count", "[", 
+      RowBox[{
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{"PopulationFunction", "[", "m", "]"}], "[", 
+            RowBox[{"[", 
+             RowBox[{"All", ",", "1"}], "]"}], "]"}], "[", 
+           RowBox[{"[", "k", "]"}], "]"}], ">", "0.6"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"k", ",", "1", ",", "m"}], "}"}]}], "]"}], ",", "True"}], 
+      "]"}], "/", "m"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"m", ",", "1", ",", "200"}], "}"}]}], "]"}]}], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"ListPlot", "[", 
+  RowBox[{"Table", "[", 
+   RowBox[{
+    RowBox[{"N", "[", 
+     RowBox[{
+      RowBox[{"Count", "[", 
+       RowBox[{
+        RowBox[{"Table", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{
+             RowBox[{"PopulationFunction", "[", "m", "]"}], "[", 
+             RowBox[{"[", 
+              RowBox[{"All", ",", "1"}], "]"}], "]"}], "[", 
+            RowBox[{"[", "k", "]"}], "]"}], ">", "0.6"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"k", ",", "1", ",", "m"}], "}"}]}], "]"}], ",", "True"}], 
+       "]"}], "/", "m"}], "]"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"m", ",", "1", ",", "200"}], "}"}]}], "]"}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"ListLinePlot", "[", 
+  RowBox[{"Table", "[", 
+   RowBox[{
+    RowBox[{"N", "[", 
+     RowBox[{
+      RowBox[{"Count", "[", 
+       RowBox[{
+        RowBox[{"Table", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{
+             RowBox[{"PopulationFunction", "[", "m", "]"}], "[", 
+             RowBox[{"[", 
+              RowBox[{"All", ",", "1"}], "]"}], "]"}], "[", 
+            RowBox[{"[", "k", "]"}], "]"}], ">", "0.6"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"k", ",", "1", ",", "m"}], "}"}]}], "]"}], ",", "True"}], 
+       "]"}], "/", "m"}], "]"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"m", ",", "1", ",", "2000"}], "}"}]}], "]"}], "]"}]], "DisplayFormula", Evaluatable->False]
+},StyleDefinitions->"Default.nb"]

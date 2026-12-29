@@ -6,3 +6,10 @@ BlockRandom[SeedRandom[199];
   Module[{n = 20,v,graphs},v = Range[n];
   graphs = Table[SimpleGraph[Graph[v,Table[UndirectedEdge[i,RandomChoice[DeleteCases[v,i]]],{i,v}]]],{20}];
   {First[graphs],Map[EdgeCount,graphs],Map[Function[g,Length[ConnectedComponents[g]]],graphs]}]]
+
+(* Count choices and check the isolate *)
+BlockRandom[SeedRandom[199];
+  Module[{n = 700,v,picks,g},v = Range[n];
+  picks = Table[UndirectedEdge[k,RandomChoice[Complement[v,{k}]]],{k,v}];
+  g = SimpleGraph[Graph[v,picks]];
+  {Length[picks],EdgeCount[g],VertexCount[g],Min[VertexDegree[g]],Graph[g,VertexSize->Tiny]}]]

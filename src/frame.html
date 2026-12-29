@@ -1,34 +1,28 @@
 <div id="sd199" lang="en">
-<header class="bar wrap">
-<a class="brand" href="#sd-home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 26L16 6L33 15L26 33Z M16 6L26 33M6 26L33 15" stroke="#19675e" stroke-width="2" fill="none"/><g fill="#12625c"><circle cx="6" cy="26" r="5"/><circle cx="16" cy="6" r="5"/><circle cx="26" cy="33" r="5"/></g><circle fill="#b84425" cx="33" cy="15" r="6"/></svg>MATH 199 <span> / &nbsp; Math for Social Dynamics</span></a>
-<nav class="actions" aria-label="Book"><a href="#sd-index">Contents</a><a href="#sd-resources">Course files</a><button id="sd-print" class="light">Print book</button></nav>
-</header>
+<header class="mast"><div class="bar wrap">
+<a class="brand" href="#sd-home"><svg viewBox="0 0 48 46" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9Q13 7 24 13Q35 7 44 9V37Q32 35 24 41Q13 35 4 37Z M24 13V41 M10 27L17 17L31 27L39 17"/></g><g fill="#e5b16b"><circle cx="10" cy="27" r="3.1"/><circle cx="17" cy="17" r="3.1"/><circle cx="31" cy="27" r="3.1"/><circle cx="39" cy="17" r="3.1"/></g></svg>MATH 199 <span>Math for Social Dynamics</span></a>
+<nav class="actions" aria-label="Book"><a href="#sd-index">Contents</a><a href="#sd-resources">Course files</a><button id="sd-search" class="light"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><circle r="6" cx="8" cy="8" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="m12 12 6 6" stroke="currentColor" stroke-width="1.8"/></svg><span>Search</span></button><button id="sd-type" class="light" aria-label="Increase reading size" aria-pressed="false">Aa</button><button id="sd-print" class="light" aria-label="Print the book" title="Print book"><svg width="20" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11h2"/></svg></button></nav></div>
+<div class="meter" aria-hidden="true"></div></header>
+<dialog id="sd-finder" aria-label="Find a chapter"><div class="row"><h2>Search the book</h2><button class="ghost" id="sd-close">Close</button></div><label>Chapter, topic or Wolfram command<input id="sd-query" type="search" placeholder="Try “tipping point” or “NestList”"></label><p id="sd-hits" role="status"></p><div id="sd-results"></div></dialog>
 <div id="sd-home" tabindex="-1">
-<div class="wrap">
-<div class="hero">
-<div><div class="kicker">First-year seminar &nbsp; / &nbsp; Fall 2026</div>
-<h1>Math for <br>Social <br>Dynamics</h1>
-<p class="subtitle">Modeling people, networks, and artificial societies</p>
-<p class="byline">Vignon S. Oussa &nbsp;·&nbsp; Bridgewater State University</p>
-<div class="actions"><a href="#sd-puzzle" class="btn">Begin reading &nbsp; →</a><a href="#sd-index">Explore 15 chapters</a></div></div>
-<figure class="cover"><div class="row"><span class="tag">Try the class network</span><span id="sd-total" role="status"></span></div>
-<h2>How far can one message travel?</h2>
-<div id="sd-map"></div>
-<figcaption id="sd-mapnote">Move the slider to advance one round at a time.</figcaption>
-<label class="slide"><span>Round <output id="sd-tick">3</output></span><input id="sd-clock" type="range" min="0" max="5" value="3"></label>
-<div class="row"><label class="switch"><input type="checkbox" checked id="sd-bridge">Bridge 4–5</label><button class="light" id="sd-startover">Start at round 0</button><a style="color:#ffdda7" href="#sd-news">Chapter 6 →</a></div></figure>
-</div>
-<div class="intro"><h2>Before you run it</h2><p>Write a prediction. Work out one step by hand. Then change a single rule and look for the first place the two runs disagree. Each chapter gives you a model, a way to test it and a place to record what changed. You need arithmetic and a willingness to try an idea twice. No calculus or programming experience is assumed.</p></div>
-<section id="sd-index" tabindex="-1"><div class="row"><h2>Contents</h2><span class="small">Laboratories 0–12 &nbsp;·&nbsp; Synthesis &nbsp;·&nbsp; Final investigation</span></div><div class="parts">PARTS_MENU</div></section>
-</div>
-<section class="resources" id="sd-resources" tabindex="-1"><div class="wrap">
-<span class="tag">From the classroom</span><h2 style="margin-top:12px">Take the course with you</h2>
-<p>Download the student collection, extract it and open <strong>Start.html</strong>. The reader and its experiments work offline. Use the starter notebooks for your own work and the edited class notebooks to retrace a calculation. Wolfram Cloud or Mathematica is needed only for the .nb files.</p>
-<div class="actions"><a class="btn" href="REPO_URL/raw/refs/heads/main/MATH_199_Students.zip">Student collection ↓</a><a href="REPO_URL/tree/main/class-notebooks">Notebooks on GitHub ↗</a></div>
-<p class="small">This edition follows the Fall 2026 Q02 seminar. Worked examples drawn from the syllabus and added comparisons are identified in the chapters and the <a href="REPO_URL/blob/main/COURSE-MAP.md">source guide</a>. The browser uses its own seeded random generator. Compare rules and distributions across tools.</p>
-<div class="actions small"><a href="https://vignonoussa.com/fall-2026-math-199-q02/">Course page</a><a href="https://vignonoussa.com/math-199-project-0/">The Social Puzzle</a><a href="https://vignonoussa.com/how-do-we-translate-a-story-into-mathematics/">Week 2 lesson</a><a href="https://vignonoussa.com/math-199-q02-math-for-social-dynamics-fall-2026-syllabus/">Original syllabus</a></div>
-</div></section>
-</div>
+<div class="sky"><div class="wrap titlepage"><div class="covertext"><div class="kicker">First-year seminar &nbsp; / &nbsp; Fall 2026</div><h1>Math for <br>Social <em>Dynamics</em></h1>
+<p class="subtitle">Modeling people, networks, <br>and artificial societies</p>
+<div class="byline"><strong>Vignon S. Oussa</strong><span>Bridgewater State University</span></div>
+<div class="actions"><a class="btn" href="#sd-puzzle">Begin reading <span>→</span></a><a href="#sd-index">15 chapters ↓</a></div></div>
+<figure class="land"><div id="sd-skyline" aria-hidden="true"></div><div id="sd-map"></div></figure></div>
+<div class="demo wrap"><div class="front-question"><div class="kicker">Try the class network</div><h2>How far can one message travel?</h2><p id="sd-mapnote" aria-live="polite">Move the slider to advance one round at a time.</p></div>
+<div class="demo-controls"><div class="row"><label for="sd-clock">Round <output id="sd-tick">3</output> of 5</label><span id="sd-total" role="status"></span></div>
+<div class="player"><button id="sd-play" aria-label="Play the network experiment">▶</button><input id="sd-clock" type="range" min="0" max="5" value="3" aria-label="Network round"><button class="light" id="sd-startover" aria-label="Reset network to round zero" title="Start at round 0">↺</button></div>
+<div class="row"><label class="switch"><input type="checkbox" checked id="sd-bridge">Bridge 4–5</label><a href="#sd-news">Explore Chapter 6 →</a></div></div>
+</div></div>
+<div class="wrap"><section id="sd-index" tabindex="-1"><div class="indexhead"><div><div class="kicker">The seminar in three parts</div><h2>Contents</h2></div><p>Start with a prediction, check one step by hand, then change a single rule. Pin a run to compare the outcomes. No prior programming or calculus is needed.</p></div><div class="parts">PARTS_MENU</div></section></div>
+<section class="resources" id="sd-resources" tabindex="-1"><div class="wrap gridfiles">
+<div><span class="kicker">From the classroom</span><h2>Take the course with you</h2>
+<p>Extract the student collection and open <strong>Start.html</strong>. You can read, run experiments and download your journal offline. Use Mathematica or Wolfram Cloud for the .nb files.</p>
+<div class="actions"><a class="btn" href="REPO_URL/raw/refs/heads/main/MATH_199_Students.zip">Student collection ↓</a><a href="REPO_URL/tree/main/class-notebooks">Notebooks on GitHub ↗</a></div></div>
+<div><h3>About this edition</h3><p>Based on discussions and notebook work in the Fall 2026 Q02 seminar. Each chapter distinguishes class material from new comparisons. Review the <a href="REPO_URL/blob/main/COURSE-MAP.md">source guide</a> and <a href="REPO_URL/tree/main/class-notebooks/records">nine notebook records</a>. The browser has its own random generator.</p>
+<div class="actions small"><a href="https://vignonoussa.com/fall-2026-math-199-q02/">Course page</a><a href="https://vignonoussa.com/math-199-project-0/">The Social Puzzle</a><a href="https://vignonoussa.com/how-do-we-translate-a-story-into-mathematics/">Week 2 lesson</a><a href="https://vignonoussa.com/math-199-q02-math-for-social-dynamics-fall-2026-syllabus/">Original syllabus</a></div></div>
+</div></section></div>
 <div id="sd-reader" hidden><div class="layout wrap"><nav class="side" aria-label="Chapters">SIDE_MENU</nav><div style="min-width:0">CHAPTERS_HERE</div></div></div>
 <footer class="wrap foot row"><span>Vignon S. Oussa &nbsp; / &nbsp; MATH 199 · Classroom edition</span><a href="#sd-home">Return to the cover ↑</a></footer>
-<noscript>Use a browser with JavaScript enabled for the simulations, or read the individual text lessons in the <a href="REPO_URL/tree/main/class-notebooks">notebook collection</a>.</noscript></div>
+<noscript>Enable JavaScript for the simulations, or read the <a href="REPO_URL/tree/main/class-notebooks">text lessons on GitHub</a>.</noscript></div>

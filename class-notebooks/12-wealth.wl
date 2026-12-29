@@ -20,3 +20,10 @@ BlockRandom[SeedRandom[42];
   {b+pool*weights/Total[weights],t+1,floor}]];
   h = NestList[step,{w0,0,0},100];
   {Histogram[{w0,First[Last[h]]},30],Counts[role[First[Last[h]],100]],Map[Function[s,Total[TakeLargest[First[s],10]]/Total[First[s]]],Take[h,{1,101,10}]],Total[Part[h,All,3]]}]]
+
+(* Follow a payment through the pool *)
+Module[{w = {80,150},b,pool,weights},b = w+{-2,2};
+  pool = 0.012*Total[b]+0.015*Total[w];
+  b = 0.988*b;
+  weights = {0.6,1.5+0.01*Last[b]};
+  {b,pool,weights,b+pool*weights/Total[weights],b+pool/2}]

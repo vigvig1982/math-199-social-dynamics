@@ -42,13 +42,14 @@ def package(L,files,document,out,book):
   offline=offline.replace('href="'+path,'download href="class-notebooks/')
  offline=offline.replace(url+'/raw/refs/heads/main/MATH_199_Students.zip','Start.html').replace('Student collection ↓','Local course index →')
  offline=offline.replace(url+'/blob/main/COURSE-MAP.md','COURSE-MAP.md')
+ offline=offline.replace(url+'/tree/main/class-notebooks/records','class-notebooks/records/README.md')
  out(U/book,offline)
  student=D/'MATH_199_Students.zip'
  bundle(student,pairs)
- srcs=['build.py','check.py','checks.js','offering.json','README.md','COURSE-MAP.md','PROJECTS.md','assets/FONT-LICENSES.txt','assets/newsreader.woff2','assets/source-sans.woff2']+['src/'+p for p in ['lessons.txt','second.txt','final.txt','frame.html','book.css','figures.js','models.js','reader.js','boxes.py','packages.py']]
+ srcs=['build.py','check.py','checks.js','offering.json','README.md','COURSE-MAP.md','PROJECTS.md','assets/FONT-LICENSES.txt','assets/newsreader.woff2','assets/source-sans.woff2']+['src/'+p for p in ['lessons.txt','second.txt','final.txt','frame.html','book.css','figures.js','models.js','reader.js','boxes.py','packages.py','edition.py','studies.txt','studies2.txt','records.json','classdata.json','handouts.json','studio.js','plates.js']]
  pub=[(p,p) for p in srcs+['book/'+book]+[f.as_posix() for f in files]]+[(student.name,student)]
  if Path('INSTRUCTOR.md').exists():
   kit=[('START-HERE.md','INSTRUCTOR.md'),(student.name,student),('Source/INSTRUCTOR.md','INSTRUCTOR.md')]+[('Source/'+p,p) for p in srcs]+[('Source/'+f.as_posix(),f) for f in files]+[('Source/book/'+book,'book/'+book),('Source/book/wordpress.html','book/wordpress.html')]
   bundle(D/'MATH_199_Teaching_Kit.zip',kit)
  (D/'publish.json').write_text(json.dumps({key:str(p).replace('\\','/') for key,p in pub},indent=2),'utf8')
- print('Built',len(L),'lessons plus',len(files)-1,'notebook collection files and',len(pairs),'student files.')
+ print('Built',len(L),'lessons and',len(pairs),'student files.')

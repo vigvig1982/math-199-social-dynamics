@@ -15,6 +15,12 @@ How many people hear a message when two messengers reach the same person? Start 
 
 No previous programming or calculus is assumed. The browser runs fixed teaching models. It does not evaluate arbitrary Wolfram code. The reader uses its own random generator. Check patterns and exact invariants when comparing it with the notebooks.
 
+## Classroom sources
+
+Use the source buttons under each chapter title to open the corresponding inputs or workshop. The [source index](class-notebooks/records/README.md) pairs nine display notebooks with their chapters. These records preserve 83 substantive input cells and 22 instructional text cells. The Life and opinion workshops include 16 code blocks. The [course map](COURSE-MAP.md) also identifies the two lessons developed from syllabus assignments.
+
+Choose a preset to start an investigation. Pin a run, change one choice, then compare the two diagrams. Use **Inspect the numbers** to check a value or download a CSV. **Add to journal** copies the settings and a short account of the current result. Search includes the notebook transcriptions. Print produces a reading copy with the current diagrams. Use the offline collection for the full code, original records and controls.
+
 ## Reuse and rebuild
 
 Download the repository or use a working copy of the teaching kit. The prebuilt offline book is in [book](book/Math_for_Social_Dynamics.html). To customize the schedule, edit **offering.json**. Keep the chapter references between 1 and 15. Dates may be left blank. Duplicate rows or reorder meetings as needed. Edit the term, instructor and section before distributing it. The book keeps its historical credit.
@@ -26,13 +32,14 @@ python build.py
 python check.py
 ~~~
 
-The build uses the Python standard library. It generates the book, a WordPress HTML block, fifteen editable class notebooks, fifteen starters, paired .wl and Markdown files, and **delivery/MATH_199_Students.zip**. If the separate instructor guide is present it also creates a teaching kit. The optional Node.js checks exercise all 15 models. Review the generated reader, then test the notebooks in a licensed Wolfram environment before a new offering. The structural checks do not evaluate the Wolfram kernel.
+The build uses the Python standard library. It generates the book, a WordPress HTML block, fifteen editable class notebooks, fifteen starters, nine display notebooks, two workshop scripts, paired .wl and Markdown files, and **delivery/MATH_199_Students.zip**. If the separate instructor guide is present it also creates a teaching kit. The optional Node.js checks exercise all 15 models. Review the generated reader, then test the notebooks in a licensed Wolfram environment before a new offering. The structural checks do not evaluate the Wolfram kernel.
 
 ## Edit the lessons
 
 - **src/lessons.txt**, **src/second.txt** and **src/final.txt** contain the lesson records in order. Separate lessons with a line of three hyphens. The header contains key, title, activity and source separated by vertical bars. The next ten lines contain the question, introduction, formula, worked example, experiment, check, hint, explanation, journal task and source note.
 - Add examples in triples of lines, beginning the heading with > and the explanation with =. The middle line is a self-contained Wolfram expression. The simple box writer is for this collection's syntax. Verify new operators and bracket groups if extending it. Starter prompts are in **build.py**.
-- **src/models.js** contains the mathematics. **src/figures.js**, **src/reader.js**, **src/frame.html** and **src/book.css** handle rendering, controls, markup and styles. The same source produces both the offline and WordPress versions.
+- **src/studies.txt** and **src/studies2.txt** hold goals, guided investigations and additional examples. **src/edition.py** combines these with the base lessons, builds the notebook records and generates the reader. Keep **src/records.json**, **src/classdata.json** and **src/handouts.json** as the transcription of the source material. Make teaching changes in the edited lessons.
+- **src/models.js** contains the core algorithms. **src/studio.js** adds the extended investigations. **src/plates.js**, **src/figures.js**, **src/reader.js**, **src/frame.html** and **src/book.css** handle rendering, controls, markup and styles. The same source produces both the offline and WordPress versions.
 - Use **checks.js** for exact cases, limiting settings, validation patterns and invariants. Run the checks again when a model changes. Generated files are overwritten by the next build.
 - To host your own version, change the publication and repository URLs in the build and course links in the frame, rebuild, and serve the standalone HTML. There is no server requirement or automatic publishing step.
 

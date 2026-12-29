@@ -16,6 +16,22 @@ Use 20 trials, then 500. Compare the entire frequency table with the mean. At p 
 
 A second experiment redraws the network itself. With n vertices, there are n(n − 1)/2 possible undirected pairs. At independent link probability q the expected edge count is q times that number. Distinguish randomness in who can speak from randomness in whether a message arrives.
 
+## Specify the experiment
+
+Draw the eight-person graph once. In each round test only links with exactly one informed endpoint at the beginning of that round. Use a fresh draw for each such link. Remember all successes, including those from previous rounds. At a fixed horizon record the number informed. Changing the graph in the middle of a trial would mix two mechanisms.
+
+## From a table to a distribution
+
+For each possible final count from 1 to 8 write the number of trials ending there. The frequencies must add to the trial count. Multiply each count by its frequency and divide the sum by the number of trials to recover the mean. A mean of 5.3 is possible even though a run can never finish with 5.3 people.
+
+## Make the comparison fair
+
+Record p, the round limit, source, graph and seed. Run at least 20 trials per setting. Repeat with 500. With the bridge missing the right four people cannot hear, even at p = 1. With it present, all eight hear by round 5 at p = 1. Check these endpoints before interpreting intermediate probabilities. Independent runs use fresh draws within the loop.
+
+## Prepare Report I
+
+Compare two frequency tables with the same horizon. Record the median, range and fraction of runs reaching all eight. Explain one unusually small count in terms of events that might have failed. Distinguish a conditional calculation about two known senders from the probability that those senders were reached in time.
+
 ## Retry on the same network
 
 ~~~wolfram

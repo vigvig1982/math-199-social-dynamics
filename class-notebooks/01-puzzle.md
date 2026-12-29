@@ -16,6 +16,22 @@ The log is a new illustration drawn from the class network. Move through it one 
 
 Open a notebook in Wolfram Cloud or Mathematica. Evaluate the cell with Shift+Enter. Save a copy, reopen it and change the last ID to 5. Check the result before practicing submission. This is an ungraded access check.
 
+## Where would you start?
+
+Three friends say they have heard an announcement. Does that tell us how many times it was sent? Make two logs that reach exactly the same people. Try {1, 2, 3} and {1, 2, 2, 3}. Both have three distinct values. Their lengths differ. A log of notices can answer a question about traffic while a set of IDs can answer a question about reach.
+
+## Project 0 · The Social Puzzle
+
+Describe an everyday pattern in two to four sentences. Narrow it to one population, one time window and one outcome. For example, how many of eight people know after two rounds if person 1 starts? Define the starting condition, the unit of time and the unit in the count. Explain why you are counting distinct people. Find a source with a named author or organization, date, title and link. Note which part of your question the source supports and one reason it may not apply.
+
+## Lab 0 · Reopen the evidence
+
+Create a private notebook. Enter the sample calculation and use Shift+Enter. Save, close and reopen it. Change the last ID to 5. A genuine recalculation changes the fraction from 4/8 to 5/8. Export the editable .nb and practice uploading the right copy in the course system. Ask a partner to challenge one assumption. Write the change you made and one limitation you could not fix.
+
+## For discussion
+
+Someone outside the group receives a notice. Is your denominator still eight? Decide whether to filter the log or redefine the population. Either decision needs a reason and a record of the change.
+
 ## Counting once
 
 ~~~wolfram
