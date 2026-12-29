@@ -1,0 +1,83 @@
+{
+  "course": "MATH 199",
+  "section": "Q02",
+  "term": "Fall 2026",
+  "instructor": "Vignon S. Oussa",
+  "meetings": [
+    {
+      "chapter": 1,
+      "date": "",
+      "focus": "Project 0 and access check"
+    },
+    {
+      "chapter": 2,
+      "date": "",
+      "focus": "Story, variables and source discussion"
+    },
+    {
+      "chapter": 3,
+      "date": "",
+      "focus": "Compute two updates by hand"
+    },
+    {
+      "chapter": 4,
+      "date": "",
+      "focus": "Compare three settings for Mini Project 1"
+    },
+    {
+      "chapter": 5,
+      "date": "",
+      "focus": "Read a graph and matrix"
+    },
+    {
+      "chapter": 6,
+      "date": "",
+      "focus": "Compare two networks for Mini Project 2"
+    },
+    {
+      "chapter": 7,
+      "date": "",
+      "focus": "Repeat the trials for Report I"
+    },
+    {
+      "chapter": 8,
+      "date": "",
+      "focus": "Workshop Report I and test the local rule"
+    },
+    {
+      "chapter": 9,
+      "date": "",
+      "focus": "Journal Synthesis 1, Mini Project 3 and proposal launch"
+    },
+    {
+      "chapter": 10,
+      "date": "",
+      "focus": "Proposal and restricted influence"
+    },
+    {
+      "chapter": 11,
+      "date": "",
+      "focus": "Workshop Report II and compare strategies"
+    },
+    {
+      "chapter": 12,
+      "date": "",
+      "focus": "Mini Project 4 and final prototype"
+    },
+    {
+      "chapter": 13,
+      "date": "",
+      "focus": "Rank content and plan experiments"
+    },
+    {
+      "chapter": 14,
+      "date": "",
+      "focus": "Mini Project 5 and paired trials"
+    },
+    {
+      "chapter": 15,
+      "date": "",
+      "focus": "Final report, model check, reflection and showcase"
+    }
+  ]
+}

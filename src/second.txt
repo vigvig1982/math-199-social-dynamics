@@ -1,0 +1,86 @@
+life|Local decisions, global patterns|Lab 7|Game of Life workshop
+Can a pattern travel when every position on the board stays fixed?
+On an 81 × 81 board each cell is alive or dead. Count its eight horizontal, vertical and diagonal neighbors. Treat cells beyond the boundary as dead. Read one complete generation before writing the next one. The five-cell R-pentomino was the class challenge.
+Birth at 3 neighbors     ·     survival at 2 or 3     ·     otherwise death
+Start with three live cells in a horizontal line. Each tip sees only the center, so both tips die. The center has two neighbors and survives. The cells just above and below it each see three, so they become alive. The new line is vertical.
+First verify a block, a blinker and a glider. Then follow the R-pentomino to generation 80. Compare population with bounding area, the number of cells in the smallest enclosing rectangle. The view follows the occupied cells. Check the board edge indicator.
+Why is an unchanged count insufficient evidence of a fixed pattern?
+Compare all the occupied coordinates of the blinker before and after one step.
+Both generations have three cells, but their locations differ. The block is fixed. The blinker returns after two generations. The glider translates one row down and one column right after four. A board touching the edge needs a larger-board check.
+Mini Project 3 · Start from the same R. Compare births at exactly 3 with births at 3 or 6, keeping survival fixed. Plot population and bounding area. In Journal Synthesis 1 explain how local decisions generated a larger pattern and where the social analogy breaks down.
+This is a mathematical example of emergence. A mobile pattern does not require a rule for movement. The alternative birth rule is a new comparison for the syllabus threshold investigation.
+>One synchronous generation
+Module[{a = {{0,0,0},{1,1,1},{0,0,0}},b},b = ListCorrelate[{{1,1,1},{1,0,1},{1,1,1}},ArrayPad[a,1]];{MatrixForm[b],MatrixForm[MapThread[Function[{x,k},Boole[k==3 || (k==2 && x==1)]],{a,b},2]]}]
+=The counts include zero padding and exclude the cell itself. The second matrix has a vertical line.
+>The five-cell experiment
+Module[{seed = {{0,1,1},{1,1,0},{0,1,0}},step,h,measure},step = Function[a,MapThread[Function[{x,k},Boole[k==3 || (k==2 && x==1)]],{a,ListCorrelate[{{1,1,1},{1,0,1},{1,1,1}},ArrayPad[a,1]]},2]];h = NestList[step,ArrayPad[seed,39],80];measure = Function[a,Module[{p = Position[a,1]},If[p=={},{0,0,False},{Length[p],Apply[Times,Map[Function[v,Max[v]-Min[v]+1],Transpose[p]]],Min[Flatten[p]]==1 || Max[Flatten[p]]==Length[a]}]]];{ArrayPlot[Last[h]],Map[measure,Take[h,{1,81,10}]],ListLinePlot[Map[Function[a,Total[Flatten[a]]],h],DataRange->{0,80},AxesLabel->{"time","live"}]}]
+=Rows give population, enclosing area and boundary contact every ten steps. Replace the seed by {{0,1,0},{0,0,1},{1,1,1}} to check the glider. Increase the padding to test sensitivity.
+---
+birds|What is emergence?|Synthesis 1|Emergence notebook
+Why do the birds gather near the center before they have even moved?
+Place 50 points in a unit disk. For each, choose an angle uniformly from 0 to 2π and a radius uniformly from 0 to 1. Give each point a direction vector with two independently drawn components between −1 and 1. These are initial conditions. No bird has yet responded to another.
+(x, y) = (r cos θ, r sin θ)     ·     area inside radius r = πr²
+A uniform radius puts half the points inside radius 1/2 on average. That inner disk occupies just one quarter of the area. The initial crowding comes from the sampling rule. To sample uniformly by area let r = √U, with U uniform on [0, 1].
+Keep the angles and the underlying draws fixed. Switch the radius rule. Count the dots inside the small circle and compare the share with your prediction. Inspect the first direction vector separately.
+With 50 birds, how many should we expect inside the small disk under each rule?
+For the second rule solve √U ≤ 1/2 for U.
+The expected counts are 25 and 12.5. A mean over repeated drawings can be fractional even though a single count must be an integer.
+Report II · Use the threshold experiment or the opinion lesson. Describe a pattern, name a local mechanism and test one competing explanation. For your final proposal specify a starting population, one rule, one comparison and a check.
+The area-uniform comparison is an extension. Independent vector components do not give every bird the same speed. To model flocking you would still need a movement rule, an interaction neighborhood and a boundary rule.
+>Positions and directions
+BlockRandom[SeedRandom[199];Module[{u = RandomReal[{0,1},50],a = RandomReal[{0,2*Pi},50],v = RandomReal[{-1,1},{50,2}],pos,p,q},pos = Function[r,Transpose[{r*Cos[a],r*Sin[a]}]];p = pos[u];q = pos[Sqrt[u]];{First[p],First[v],Map[Function[z,Count[Map[Function[b,Norm[b]<=0.5],z],True]],{p,q}],GraphicsRow[Map[Function[z,Graphics[{Circle[],Circle[{0,0},0.5],Point[z]},PlotRange->1.05]],{p,q}]]}]]
+=Match the first position with its direction. The two pictures use the same random numbers. Only the transformation of radius changes.
+---
+opinion|Who listens to whom?|Lab 8|Opinion dynamics lessons
+Can six people keep talking and still end up in separate groups?
+A campus group is dividing a budget between indoor and outdoor activities. Record each preferred outdoor share between 0 and 1. Begin with 0.10, 0.20, 0.30, 0.70, 0.80 and 0.90. A person listens to every opinion at distance at most ε from their own, including themselves.
+New opinion = sum of accepted opinions ÷ number accepted
+At ε = 0.15 the first listener accepts 0.10 and 0.20. Their mean is 0.15. The second listener hears three people and stays at 0.20. Everyone uses the old list. The complete next row is 0.15, 0.20, 0.25, 0.75, 0.80, 0.85.
+Move ε to 1, then to 0.05, and return to 0.15. Change the round. The spread is the highest opinion minus the lowest. Which setting freezes the original disagreement?
+What happens in one round when everyone accepts every opinion?
+All six listeners use the same sum, 3. Divide it by the size of the group.
+All six move to 0.5 and stay there. With ε = 0.05, each listens only to themselves. With ε = 0.15, two groups settle at 0.2 and 0.8 after the second update.
+Draw the listening sets for two different tolerances. Compare final spreads. Explain what ε leaves out about why a person might trust a speaker.
+The weighted lab lets a listener reserve a share s for their own view. The rest goes to a weighted mean of neighbors. With no incoming weight, keep the current view. The second cell explores this separate rule for two people.
+>Bounded confidence
+Module[{v = {1,2,3,7,8,9}/10,e = 15/100,step},step = Function[x,Map[Function[a,Mean[Select[x,Function[b,Abs[a-b]<=e]]]],x]];N[NestList[step,v,5]]]
+=Exact fractions settle comparisons at the threshold. Numerical display is applied only after the iterations.
+>Self-weight in a conversation
+Module[{s = 3/4,pair = {1/10,9/10}},NestList[Function[x,s*x+(1-s)*Reverse[x]],pair,5]]
+=With s = 0 the two opinions swap at each step. At s = 1/2 both take the mean in a single round.
+---
+cooperate|Why cooperate?|Lab 9|Two cooperation labs
+If someone earns more than either neighbor, must they keep their strategy?
+On each link a cooperator C gives the other person a benefit β and pays a cost γ. A defector D gives nothing and pays nothing. With β = 8 and γ = 2, a cooperator earns 6 against C and −2 against D. A defector earns 8 against C and 0 against D.
+Score = β × cooperating neighbors − γ × degree × indicator of cooperation
+The seven-person classroom exercise starts with C at 1 and 4. Everyone copies a top scorer among themselves and their neighbors, retaining their own strategy in a tie when possible. In the eight-person exercise, β = 5, γ = 3. Earnings accumulate. Everyone must copy a neighbor. The lowest numbered best neighbor breaks a tie.
+Compare the two setups. In the eight-person version, inspect 8 before and after the first update. Then change only the cost. Everyone chooses from the same previous round. The initial profile is round 1.
+Why might agent 8 switch even after earning 10?
+Check who is eligible to be copied. In the eight-person network both neighbors of 8 cooperate at the start.
+Agent 8 defects and receives two benefits of 5. Its own score is ineligible, and both neighbors cooperate. It must switch. Agent 4 starts by defecting with three cooperating neighbors, earning 15.
+Mini Project 4 · Choose one opinion, cooperation or resource model. Change one assumption at a time. Show two histories and explain why they differ. Identify one real-world influence that your rule omits.
+Seven people give 2⁷ = 128 starting profiles. With fixed edges, current scores and deterministic ties, a repeated profile forces the future to repeat. With accumulated earnings the state also includes the ledger. One repeated profile alone cannot establish a cycle.
+>Seven players and all 128 starts
+Module[{edges = {{1,2},{1,6},{2,3},{2,6},{2,4},{3,5},{3,6},{3,7},{4,5},{4,6},{5,6},{5,7},{6,7}},a,nbr,step,s = {1,0,0,1,0,0,0}},a = Normal[AdjacencyMatrix[Graph[Range[7],Map[Function[e,Apply[UndirectedEdge,e]],edges]]]];nbr = Function[i,Union[{i},Flatten[Position[Part[a,i],1]]]];step = Function[x,Module[{score = 8*Dot[a,x]-2*x*Map[Total,a]},Table[With[{top = MaximalBy[nbr[i],Function[j,Part[score,j]]]},If[MemberQ[Part[x,top],Part[x,i]],Part[x,i],Part[x,First[top]]]],{i,7}]]];{NestList[step,s,4],Counts[Map[Function[x,Total[Nest[step,x,4]]],Tuples[{0,1},7]]]}]
+=Here 1 encodes C. The counts group every starting profile by the number cooperating in round 5. Their frequencies must sum to 128.
+>Eight players with a ledger
+Module[{edges = {{1,4},{2,4},{2,7},{3,4},{3,5},{4,5},{4,6},{5,8},{6,7},{7,8}},a,step},a = Normal[AdjacencyMatrix[Graph[Range[8],Map[Function[e,Apply[UndirectedEdge,e]],edges]]]];step = Function[state,Module[{x = First[state],score},score = Last[state]+5*Dot[a,x]-3*x*Map[Total,a];{Table[Part[x,Min[MaximalBy[Flatten[Position[Part[a,i],1]],Function[j,Part[score,j]]]]],{i,8}],score}]];NestList[step,{{1,1,0,0,1,0,1,0},ConstantArray[0,8]},4]]
+=The ledger paired with each new profile includes the round that determined it. The initial ledger is zero.
+---
+wealth|Where do the resources go?|Lab 10|Wolfram Cloud · dist.nb
+How can a growing total coexist with an increasingly uneven distribution?
+The class model puts 100 agents on a random graph with 230 edges. Initial resources are lognormal with log mean 4.5 and log standard deviation 0.45. Role cutoffs start at 115 and 230 and scale with 1.015ᵗ. Each step uses the old roles for every transaction.
+Next total = 1.015 × old total + correction from the zero floor
+From a balance of 80 a worker pays a middle agent min(0.025 × 80, 2.5) = 2. A worker pays an owner 4.5% capped at 4. A middle agent pays an owner 3.5% capped at 3.5. Within a role, the richer transfers 1% of the difference. These paired changes sum to zero.
+Compare the original pool weights with equal shares on the same graph and starting balances. Follow the top ten agents’ share alongside the total. Then set growth to zero. What still moves?
+If two workers start with 80 and 100 and have only each other as neighbors, what are their balances just after exchange?
+Take one percent of the gap and move it from the larger to the smaller balance. Stop before the drain.
+The transfer is 0.2, leaving 80.2 and 99.8. The sum stays 180. With 1.5% growth and no floor correction the full step ends at 182.7 in total, independent of pool weights.
+Make a histogram for two dates. Report both a share and a total. Explain which change comes from exchange and which comes from pool allocation. Compare roles using the moving cutoffs.
+Floor negative balances at zero. Deduct 1.2% of the result and pool that deduction with 1.5% of the old total. For post-drain balance b, the weights are 0.6, 1.5 + 0.01b and 3 + 0.04b by ascending role. Divide each weight by their sum, allocate the pool and recompute roles. Clipping a negative balance creates resources. Record it separately. Equal weights are an added control.
+>Audit a single exchange
+Module[{w = {80,100},d},d = (Last[w]-First[w])/100;{w+{d,-d},Total[w],Total[w]*1.015}]
+=Only the final quantity includes growth. Keep the exchange and full-step checks distinct.
+>One hundred people, one hundred steps
+BlockRandom[SeedRandom[42];Module[{n = 100,g,w0,adj,role,flow,step,h,growth = 0.015,equal = False},g = RandomGraph[{n,230}];adj = Table[AdjacencyList[g,i],{i,n}];w0 = RandomVariate[LogNormalDistribution[4.5,0.45],n];role = Function[{w,t},Map[Function[z,Which[z>=230*(1+growth)^t,3,z>=115*(1+growth)^t,2,True,1]],w]];flow = Function[{a,b,x,y},Which[a==b,0.01*(y-x),a>b,-flow[b,a,y,x],b==2,-Min[0.025*x,2.5],a==1,-Min[0.045*x,4],True,-Min[0.035*x,3.5]]];step = Function[state,Module[{w = First[state],t = Part[state,2],r,d,raw,b,pool,weights,floor},r = role[w,t];d = Table[Total[Table[flow[Part[r,i],Part[r,j],Part[w,i],Part[w,j]],{j,Part[adj,i]}]],{i,n}];raw = w+d;b = Map[Function[z,Max[0,z]],raw];floor = Total[b]-Total[raw];pool = 0.012*Total[b]+growth*Total[w];b = 0.988*b;weights = If[equal,ConstantArray[1,n],Table[Switch[Part[r,i],1,0.6,2,1.5+0.01*Part[b,i],3,3+0.04*Part[b,i]],{i,n}]];{b+pool*weights/Total[weights],t+1,floor}]];h = NestList[step,{w0,0,0},100];{Histogram[{w0,First[Last[h]]},30],Counts[role[First[Last[h]],100]],Map[Function[s,Total[TakeLargest[First[s],10]]/Total[First[s]]],Take[h,{1,101,10}]],Total[Part[h,All,3]]}]]
+=Change equal to True and keep seed 42. Compare the two histories. The last output sums the floor corrections without compounding.

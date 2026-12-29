@@ -1,0 +1,24 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["When the feed talks back", "Title"],
+Cell["MATH 199  /  Lab 12  /  Student investigation", "Subtitle"],
+Cell["Vignon S. Oussa  |  Bridgewater State University  |  Syllabus assignment \:00b7 new comparison", "Text"],
+Cell["Save a working copy. Use Shift+Enter in an input cell. Run each complete example in a fresh kernel. Change one setting and record what you expect first.", "Text"],
+Cell["Could a change in exposure alter which item wins next time?", "Section"],
+Cell["Use six readers at \:22120.9, \:22120.6, \:22120.1, 0.1, 0.6 and 0.9. Keep the five items from Lab 11. The baseline shows each reader a nearest item. The comparison shows the center item to everyone every third round. At other rounds both rules rank by similarity, breaking ties in favor of the first item.", "Text"],
+Cell["x\:2032 = (1 \:2212 \:03b1)x + \:03b1c     \:00b7     0 \:2264 \:03b1 \:2264 1", "Subsection"],
+Cell["Contrast the two histories using the range of reader positions. Move \:03b1 to zero before adjusting the horizon. Then try 0.25 and 1. Watch the third exposure closely.", "Text"],
+Cell["My prediction and reason", "Section"],
+Cell["Write here.", "Text"],
+Cell["One reader", "Subsection"],
+Cell[BoxData[RowBox[{RowBox[{"(",RowBox[{"1","-","1","/","4"}],")"}],"*","0.6","+","1","/","4","*","0.4"}]], "Input"],
+Cell["Choose a different response weight. Compare the first three rounds.", "Text"],
+Cell["My extension", "Section"],
+Cell["Use a new input cell below. Keep the original example for comparison.", "Text"],
+Cell[BoxData[RowBox[{"{","}"}]], "Input"],
+Cell["Evidence", "Section"],
+Cell["Describe your settings, a small calculation by hand, and a labeled result. Explain one change in words.", "Text"],
+Cell["Modeling journal", "Section"],
+Cell["Mini Project 5 \:00b7 Compare the exposure rules using identical readers. Produce a trace and a table. Choose one quantitative measure in advance and describe one conclusion the measure cannot settle.", "Text"],
+Cell["What did you revise and what remains uncertain?", "Text"]
+},StyleDefinitions->"Default.nb"]

@@ -1,0 +1,24 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["Local decisions, global patterns", "Title"],
+Cell["MATH 199  /  Lab 7  /  Student investigation", "Subtitle"],
+Cell["Vignon S. Oussa  |  Bridgewater State University  |  Game of Life workshop", "Text"],
+Cell["Save a working copy. Use Shift+Enter in an input cell. Run each complete example in a fresh kernel. Change one setting and record what you expect first.", "Text"],
+Cell["Can a pattern travel when every position on the board stays fixed?", "Section"],
+Cell["On an 81 \:00d7 81 board each cell is alive or dead. Count its eight horizontal, vertical and diagonal neighbors. Treat cells beyond the boundary as dead. Read one complete generation before writing the next one. The five-cell R-pentomino was the class challenge.", "Text"],
+Cell["Birth at 3 neighbors     \:00b7     survival at 2 or 3     \:00b7     otherwise death", "Subsection"],
+Cell["First verify a block, a blinker and a glider. Then follow the R-pentomino to generation 80. Compare population with bounding area, the number of cells in the smallest enclosing rectangle. The view follows the occupied cells. Check the board edge indicator.", "Text"],
+Cell["My prediction and reason", "Section"],
+Cell["Write here.", "Text"],
+Cell["Read a seed", "Subsection"],
+Cell[BoxData[RowBox[{"MatrixForm","[",RowBox[{"{",RowBox[{RowBox[{"{",RowBox[{"0",",","1",",","1"}],"}"}],",",RowBox[{"{",RowBox[{"1",",","1",",","0"}],"}"}],",",RowBox[{"{",RowBox[{"0",",","1",",","0"}],"}"}]}],"}"}],"]"}]], "Input"],
+Cell["Count the neighbors of the center and of the top left corner.", "Text"],
+Cell["My extension", "Section"],
+Cell["Use a new input cell below. Keep the original example for comparison.", "Text"],
+Cell[BoxData[RowBox[{"{","}"}]], "Input"],
+Cell["Evidence", "Section"],
+Cell["Describe your settings, a small calculation by hand, and a labeled result. Explain one change in words.", "Text"],
+Cell["Modeling journal", "Section"],
+Cell["Mini Project 3 \:00b7 Start from the same R. Compare births at exactly 3 with births at 3 or 6, keeping survival fixed. Plot population and bounding area. In Journal Synthesis 1 explain how local decisions generated a larger pattern and where the social analogy breaks down.", "Text"],
+Cell["What did you revise and what remains uncertain?", "Text"]
+},StyleDefinitions->"Default.nb"]

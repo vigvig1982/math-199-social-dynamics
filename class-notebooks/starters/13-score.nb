@@ -1,0 +1,24 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["What does a score measure?", "Title"],
+Cell["MATH 199  /  Lab 11  /  Student investigation", "Subtitle"],
+Cell["Vignon S. Oussa  |  Bridgewater State University  |  Syllabus formula \:00b7 new example", "Text"],
+Cell["Save a working copy. Use Shift+Enter in an input cell. Run each complete example in a fresh kernel. Change one setting and record what you expect first.", "Text"],
+Cell["When two items receive the same score, what decides which one appears first?", "Section"],
+Cell["Place a reader at x and each item at c on a line from \:22121 to 1. The largest possible distance is 2. Divide the distance by 2 and subtract it from 1. Smaller distances now earn higher similarity scores. Positions in this lab are invented.", "Text"],
+Cell["s(x, c) = 1 \:2212 |x \:2212 c| / 2", "Subsection"],
+Cell["Move x from \:22121 to 1. Record where the top item changes. At x = 0.2 switch the tie rule and compare the ranked tables. The calculations use hundredths to avoid accidental ties from rounding.", "Text"],
+Cell["My prediction and reason", "Section"],
+Cell["Write here.", "Text"],
+Cell["A score", "Subsection"],
+Cell[BoxData[RowBox[{"1","-",RowBox[{"Abs","[",RowBox[{"1","/","5","-","0"}],"]"}],"/","2"}]], "Input"],
+Cell["Test the item at 2/5 and explain the tie.", "Text"],
+Cell["My extension", "Section"],
+Cell["Use a new input cell below. Keep the original example for comparison.", "Text"],
+Cell[BoxData[RowBox[{"{","}"}]], "Input"],
+Cell["Evidence", "Section"],
+Cell["Describe your settings, a small calculation by hand, and a labeled result. Explain one change in words.", "Text"],
+Cell["Modeling journal", "Section"],
+Cell["Calculate the scores for x = \:22120.5 against items at \:22121, 0 and 1 by hand. Explain one choice a designer made before the first score was calculated. Evaluate one background source that could help test a different notion of relevance.", "Text"],
+Cell["What did you revise and what remains uncertain?", "Text"]
+},StyleDefinitions->"Default.nb"]

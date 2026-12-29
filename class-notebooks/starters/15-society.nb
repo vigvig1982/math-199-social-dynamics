@@ -1,0 +1,24 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["An artificial society", "Title"],
+Cell["MATH 199  /  Final investigation  /  Student investigation", "Subtitle"],
+Cell["Vignon S. Oussa  |  Bridgewater State University  |  Wolfram Cloud \:00b7 artificial society", "Text"],
+Cell["Save a working copy. Use Shift+Enter in an input cell. Run each complete example in a fresh kernel. Change one setting and record what you expect first.", "Text"],
+Cell["If a model can make a hundred people, what else must it do to explain something?", "Section"],
+Cell["The class generator makes 100 fictional rows. Each independently draws one value in each of nine fields. The fields are financial group, ethnicity, politics, religion, age band, gender code, marital status, occupation and education. Their option counts are 3, 3, 2, 3, 9, 10, 2, 3 and 3. The original labels were classroom placeholders. Use codes for the exercise.", "Text"],
+Cell["Expected count in each financial group = 100 \:00d7 1/3", "Subsection"],
+Cell["Compare a fresh draw with the recorded financial counts. Find how often the youngest band coincides with the graduate code. Switch on one consistency check and inspect the same rows again. Financial counts should stay fixed.", "Text"],
+Cell["My prediction and reason", "Section"],
+Cell["Write here.", "Text"],
+Cell["Draw one person", "Subsection"],
+Cell[BoxData[RowBox[{"BlockRandom","[",RowBox[{RowBox[{"SeedRandom","[","199","]"}],";",RowBox[{"Map","[",RowBox[{RowBox[{"Function","[",RowBox[{"n",",",RowBox[{"RandomChoice","[",RowBox[{"Range","[","n","]"}],"]"}]}],"]"}],",",RowBox[{"{",RowBox[{"3",",","3",",","2",",","3",",","9",",","10",",","2",",","3",",","3"}],"}"}]}],"]"}]}],"]"}]], "Input"],
+Cell["Put the generator inside Table and count the first column.", "Text"],
+Cell["My extension", "Section"],
+Cell["Use a new input cell below. Keep the original example for comparison.", "Text"],
+Cell[BoxData[RowBox[{"{","}"}]], "Input"],
+Cell["Evidence", "Section"],
+Cell["Describe your settings, a small calculation by hand, and a labeled result. Explain one change in words.", "Text"],
+Cell["Modeling journal", "Section"],
+Cell["Final Artificial Society Report \:00b7 Combine two course ideas. Define agents and rules. Run a baseline and one meaningful modification. Test three parameter settings. For a random model run at least 20 independent trials per setting. Present two labeled pieces of evidence, a hand check, a limitation and a revision. Explain the comparison in a short showcase.", "Text"],
+Cell["What did you revise and what remains uncertain?", "Text"]
+},StyleDefinitions->"Default.nb"]

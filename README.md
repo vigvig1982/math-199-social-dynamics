@@ -1,2 +1,39 @@
-# math-199-social-dynamics
-Math for Social Dynamics • Interactive book, Mathematica notebooks and student labs from MATH 199 Q02, Bridgewater State University, Fall 2026.
+# Math for Social Dynamics
+
+**MATH 199 · First-year seminar · Bridgewater State University**  
+Vignon S. Oussa · Fall 2026 classroom edition
+
+[Open the interactive ebook](https://vignonoussa.com/math-for-social-dynamics-ebook/) · [Download the offline student collection](https://github.com/vigvig1982/math-199-social-dynamics/raw/refs/heads/main/MATH_199_Students.zip) · [Browse the 15 investigations](class-notebooks/README.md)
+
+How many people hear a message when two messengers reach the same person? Start with eight people, switch off one bridge and follow the change round by round. The same habit of predicting, checking and comparing carries through repeated rules, local patterns, opinions, cooperation, resources and recommendations.
+
+## Read or teach
+
+1. Extract the student ZIP and open **Start.html** in a modern browser. The book, plots and journal work offline. Download your journal before closing the tab.
+2. Open an editable starter in Wolfram Cloud or Mathematica. Evaluate each input with Shift+Enter. Compare your own work with the corresponding edited notebook or plain Wolfram Language source. The text lessons can also be read directly on GitHub.
+3. Use the [projects and writing guide](PROJECTS.md) to develop laboratory evidence into reports. The [course map](COURSE-MAP.md) identifies original examples, corrections and new illustrations.
+
+No previous programming or calculus is assumed. The browser runs fixed teaching models. It does not evaluate arbitrary Wolfram code. The reader uses its own random generator. Check patterns and exact invariants when comparing it with the notebooks.
+
+## Reuse and rebuild
+
+Download the repository or use a working copy of the teaching kit. The prebuilt offline book is in [book](book/Math_for_Social_Dynamics.html). To customize the schedule, edit **offering.json**. Keep the chapter references between 1 and 15. Dates may be left blank. Duplicate rows or reorder meetings as needed. Edit the term, instructor and section before distributing it. The book keeps its historical credit.
+
+With Python 3.10 or newer, run the following from this folder.
+
+~~~sh
+python build.py
+python check.py
+~~~
+
+The build uses the Python standard library. It generates the book, a WordPress HTML block, fifteen editable class notebooks, fifteen starters, paired .wl and Markdown files, and **delivery/MATH_199_Students.zip**. If the separate instructor guide is present it also creates a teaching kit. The optional Node.js checks exercise all 15 models. Review the generated reader, then test the notebooks in a licensed Wolfram environment before a new offering. The structural checks do not evaluate the Wolfram kernel.
+
+## Edit the lessons
+
+- **src/lessons.txt**, **src/second.txt** and **src/final.txt** contain the lesson records in order. Separate lessons with a line of three hyphens. The header contains key, title, activity and source separated by vertical bars. The next ten lines contain the question, introduction, formula, worked example, experiment, check, hint, explanation, journal task and source note.
+- Add examples in triples of lines, beginning the heading with > and the explanation with =. The middle line is a self-contained Wolfram expression. The simple box writer is for this collection's syntax. Verify new operators and bracket groups if extending it. Starter prompts are in **build.py**.
+- **src/models.js** contains the mathematics. **src/figures.js**, **src/reader.js**, **src/frame.html** and **src/book.css** handle rendering, controls, markup and styles. The same source produces both the offline and WordPress versions.
+- Use **checks.js** for exact cases, limiting settings, validation patterns and invariants. Run the checks again when a model changes. Generated files are overwritten by the next build.
+- To host your own version, change the publication and repository URLs in the build and course links in the frame, rebuild, and serve the standalone HTML. There is no server requirement or automatic publishing step.
+
+Course materials by Vignon S. Oussa. OpenAI Codex assisted in adapting the notebooks, creating the browser exercises and checking the models. Newsreader and Source Sans are bundled with their [font notices](assets/FONT-LICENSES.txt). No third-party notebook histories or student records are part of this edition.

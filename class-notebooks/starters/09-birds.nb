@@ -1,0 +1,24 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["What is emergence?", "Title"],
+Cell["MATH 199  /  Synthesis 1  /  Student investigation", "Subtitle"],
+Cell["Vignon S. Oussa  |  Bridgewater State University  |  Emergence notebook", "Text"],
+Cell["Save a working copy. Use Shift+Enter in an input cell. Run each complete example in a fresh kernel. Change one setting and record what you expect first.", "Text"],
+Cell["Why do the birds gather near the center before they have even moved?", "Section"],
+Cell["Place 50 points in a unit disk. For each, choose an angle uniformly from 0 to 2\:03c0 and a radius uniformly from 0 to 1. Give each point a direction vector with two independently drawn components between \:22121 and 1. These are initial conditions. No bird has yet responded to another.", "Text"],
+Cell["(x, y) = (r cos \:03b8, r sin \:03b8)     \:00b7     area inside radius r = \:03c0r\:00b2", "Subsection"],
+Cell["Keep the angles and the underlying draws fixed. Switch the radius rule. Count the dots inside the small circle and compare the share with your prediction. Inspect the first direction vector separately.", "Text"],
+Cell["My prediction and reason", "Section"],
+Cell["Write here.", "Text"],
+Cell["One position", "Subsection"],
+Cell[BoxData[RowBox[{"Module","[",RowBox[{RowBox[{"{",RowBox[{"r","=","0.25",",","a","=","Pi","/","3"}],"}"}],",",RowBox[{"{",RowBox[{"r","*",RowBox[{"Cos","[","a","]"}],",","r","*",RowBox[{"Sin","[","a","]"}]}],"}"}]}],"]"}]], "Input"],
+Cell["Change r to the square root of 0.25. Where does the point move?", "Text"],
+Cell["My extension", "Section"],
+Cell["Use a new input cell below. Keep the original example for comparison.", "Text"],
+Cell[BoxData[RowBox[{"{","}"}]], "Input"],
+Cell["Evidence", "Section"],
+Cell["Describe your settings, a small calculation by hand, and a labeled result. Explain one change in words.", "Text"],
+Cell["Modeling journal", "Section"],
+Cell["Report II \:00b7 Use the threshold experiment or the opinion lesson. Describe a pattern, name a local mechanism and test one competing explanation. For your final proposal specify a starting population, one rule, one comparison and a check.", "Text"],
+Cell["What did you revise and what remains uncertain?", "Text"]
+},StyleDefinitions->"Default.nb"]

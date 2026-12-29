@@ -1,0 +1,24 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["The return path", "Title"],
+Cell["MATH 199  /  Lab 3  /  Student investigation", "Subtitle"],
+Cell["Vignon S. Oussa  |  Bridgewater State University  |  Feedback notebook", "Text"],
+Cell["Save a working copy. Use Shift+Enter in an input cell. Run each complete example in a fresh kernel. Change one setting and record what you expect first.", "Text"],
+Cell["What changes when a system uses its own output as its next input?", "Section"],
+Cell["A state x records where the system is. An input u helps determine the next state. A measurement y reports something about it. The class starts x and u with two independent numbers between 0 and 1. Here the controls let you hold that pair fixed while changing the return path.", "Text"],
+Cell["x\:2032 = cos(x\:00b2 + u\:00b2)     \:00b7     y\:2032 = sin((x\:2032)\:00b2)     \:00b7     u\:2032 = cosh(y\:2032/(1 + y\:2032))", "Subsection"],
+Cell["Compare the class rule with a fixed input and a half-strength return. The slider blends the original input and the returned signal. With weight 1 you have the notebook rule. With weight 0 the input stays at its initial value.", "Text"],
+Cell["My prediction and reason", "Section"],
+Cell["Write here.", "Text"],
+Cell["Compute one new state", "Subsection"],
+Cell[BoxData[RowBox[{"Cos","[",RowBox[{"0.3","^","2","+","0.6","^","2"}],"]"}]], "Input"],
+Cell["Apply the reading and return functions to the result.", "Text"],
+Cell["My extension", "Section"],
+Cell["Use a new input cell below. Keep the original example for comparison.", "Text"],
+Cell[BoxData[RowBox[{"{","}"}]], "Input"],
+Cell["Evidence", "Section"],
+Cell["Describe your settings, a small calculation by hand, and a labeled result. Explain one change in words.", "Text"],
+Cell["Modeling journal", "Section"],
+Cell["Compare return weights 0, 0.5 and 1 through step 20. Explain why the first state is identical in all three runs and identify when two traces first differ.", "Text"],
+Cell["What did you revise and what remains uncertain?", "Text"]
+},StyleDefinitions->"Default.nb"]

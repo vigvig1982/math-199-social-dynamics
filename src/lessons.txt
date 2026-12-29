@@ -1,0 +1,125 @@
+puzzle|The social puzzle|Lab 0|First meeting & Project 0
+When does “everyone heard about it” become a question we can test?
+An announcement passes through a group. One person remembers hearing it twice. A friend never heard it. A count of messages and a count of people answer different questions. Decide which matters before choosing a model.
+Reach = distinct people informed ÷ people in the group
+Imagine eight people, numbered 1 through 8. Person 1 starts with the news. At the first bell, 2 and 3 hear it. At the second, both tell 4. Five records now appear in the log, including the initial source. Only four people have the news. In this example, hearing it again leaves a person informed.
+The log is a new illustration drawn from the class network. Move through it one round at a time. Predict the first round in which at least half of the group has heard the news.
+Can a fraction of people reached exceed 1?
+Match every informed person to one seat in the group. What would a ninth seat mean?
+No. The numerator is a subset of the denominator. Counting repeated notices instead would give nine records for eight people by the last round, a useful warning that the unit changed.
+Project 0 · Describe a social pattern in two to four sentences. Ask one focused question. Define two or three quantities and their units. Record a source, its author, date and location. Explain its relevance and one weakness. State an assumption, a limitation and a revision prompted by a peer.
+Open a notebook in Wolfram Cloud or Mathematica. Evaluate the cell with Shift+Enter. Save a copy, reopen it and change the last ID to 5. Check the result before practicing submission. This is an ungraded access check.
+>Counting once
+Module[{log = {1,2,3,4,4}}, {Length[log], DeleteDuplicates[log], Length[DeleteDuplicates[log]]/8}]
+=The five records contain four distinct IDs. Mathematica returns the exact fraction 1/2.
+---
+traits|From stories to variables|Lab 1|Week 2 & in-class activities
+How many people in a fictional population meet a condition?
+The classroom notebook represents a person by an ordered row of five numbers in [0, 1]. Read them as openness, conscientiousness, extraversion, agreeableness and neuroticism, abbreviated O, C, E, A and N. Order matters. The row (0.5, 0.1, 0.4, 0.8, 0.23) has openness 0.5 and agreeableness 0.8.
+Estimated share = qualifying rows ÷ n
+Generate 15 rows. Give each entry an independent uniform draw. The interval above 0.6 has length 0.4, so the expected openness count is 15 × 0.4 = 6. The count on your screen may differ. A larger sample often gives a steadier fraction, with occasional moves away from the target.
+Change the number of rows from 15 to 2,000. Compare the single conditions with the three-part condition. Keep one table throughout a trial. The plot reads its prefixes from left to right.
+What is the chance that the same person has C ≥ 0.7, A ≥ 0.8 and N ≤ 0.2?
+The three intervals have lengths 0.3, 0.2 and 0.2. Which assumption lets you multiply?
+Independence gives 0.3 × 0.2 × 0.2 = 0.012. At n = 15 the expected count is 0.18. A table with no matches is plausible. Drawing three new people would change the question, even when this artificial independence assumption masks the error.
+Keep a seed fixed. Report a count and a proportion for each of two sample sizes. Change the seed and explain what fluctuates. Include the five column labels on any table you share.
+These invented scores illustrate sampling. Their distribution and independence have no empirical standing as a description of people. The edited code keeps each row intact and uses the inclusive cutoffs in the written exercise.
+>Read one table
+BlockRandom[SeedRandom[199]; Module[{p = RandomReal[{0,1},{15,5}]}, {MatrixForm[p],MatrixPlot[p],Count[Map[Function[r,Part[r,1]>0.6],p],True],Count[Map[Function[r,Part[r,2]>=0.4],p],True]}]]
+=The third and fourth outputs count openness above 0.6 and conscientiousness at least 0.4.
+>One row, three tests
+BlockRandom[SeedRandom[199]; Module[{p = RandomReal[{0,1},{2000,5}],hits}, hits = Map[Function[r,Boole[Part[r,1]>0.6]],p]; {ListLinePlot[Accumulate[hits]/Range[2000],PlotRange->{0,1},AxesLabel->{"n","share"}],N[Count[Map[Function[r,Part[r,5]>=0.6],p],True]/2000],N[Count[Map[Function[r,Part[r,2]>=0.7 && Part[r,4]>=0.8 && Part[r,5]<=0.2],p],True]/2000]}]]
+=The running openness share fluctuates around 0.4. The two final proportions estimate 0.4 and 0.012.
+---
+rules|Rules make worlds|Lab 2|Simple rules notebook
+How much can change when we apply just one instruction over and over?
+A rule assigns exactly one output to every allowed input. To repeat the same rule, make sure its output can be fed back in. An initial value and all its successive images form an orbit. Keep the initial value at step zero.
+xₙ₊₁ = f(xₙ)     ·     f(x) = 2x + 1,  x/2  or  4x(1 − x)
+Starting at 1, doubling and adding 1 gives 1, 3, 7, 15, 31. The number 15 breaks the early suggestion of primes. Starting at 0.2, the quadratic rule gives 0.64 and then 0.9216. Starting at 0.3, halving gives 0.15 and 0.075. Compute two steps by hand before plotting.
+Switch between the three numerical rules and the triangle construction. For the triangles a step turns each vertex a quarter turn about the origin and divides both coordinates by 1.15. Look again after four turns.
+Does the triangle return to its original state after four turns?
+Separate the angle from the distance to the origin. Track the vertex (0, 2).
+The direction returns. Its new height is 2/1.15⁴, about 1.144. The six drawings from k = 0 through 5 form a finite pattern. They cannot establish infinite self-similarity.
+Mini Project 1 · Change one rule or compare three parameter settings in the next lab. Include a hand calculation, a labeled orbit and a sentence identifying what stayed fixed.
+For a second view of the quadratic, put x = sin²(πt). The double-angle identity gives 4x(1 − x) = sin²(2πt). In the Mandelbrot example the input is a complex parameter c. Starting at z = 0, iterate z² + c and ask whether the orbit stays bounded. A finite computation may leave the answer undecided.
+>Three orbits
+Module[{a,b,c},a = NestList[Function[x,2*x+1],1,20]; b = NestList[Function[x,4*x*(1-x)],0.2,20]; c = NestList[Function[x,x/2],0.3,50]; {a,Map[PrimeQ,a],ListLinePlot[b,DataRange->{0,20},AxesLabel->{"step","state"}],ListLinePlot[c,DataRange->{0,50},PlotRange->All]}]
+=PrimeQ gives False for 1 and 15. The halving orbit stays positive at every finite step.
+>Quarter turns
+Module[{v = {{-1,1},{0,2},{1,1}}},Graphics[Table[{Opacity[0.45],Triangle[Map[Function[p,1.15^(-k)*Dot[RotationMatrix[k*Pi/2],p]],v]]},{k,0,5}],Axes->True,PlotRange->3]]
+=Increasing k by four preserves direction and reduces every distance by the same factor.
+>Two extensions
+{FullSimplify[4*Sin[Pi*t]^2*(1-Sin[Pi*t]^2)==Sin[2*Pi*t]^2],MandelbrotSetPlot[]}
+=The exact identity explains the angle doubling. The parameter image is a separate experiment with complex iteration.
+---
+feedback|The return path|Lab 3|Feedback notebook
+What changes when a system uses its own output as its next input?
+A state x records where the system is. An input u helps determine the next state. A measurement y reports something about it. The class starts x and u with two independent numbers between 0 and 1. Here the controls let you hold that pair fixed while changing the return path.
+x′ = cos(x² + u²)     ·     y′ = sin((x′)²)     ·     u′ = cosh(y′/(1 + y′))
+Read left to right. Compute the new x first, measure that new state, then return a signal. With x = u = 0, the first new state is 1, the reading is sin(1) ≈ 0.8415 and the input is about 1.106. The next state uses that input. Angles are in radians.
+Compare the class rule with a fixed input and a half-strength return. The slider blends the original input and the returned signal. With weight 1 you have the notebook rule. With weight 0 the input stays at its initial value.
+Why can the denominator in the return path never vanish after a state update?
+Find the range of cosine first. Square that interval before taking sine.
+Every new state lies in [−1, 1], so its square lies in [0, 1]. Sine is nonnegative there, which makes 1 + y at least 1.
+Compare return weights 0, 0.5 and 1 through step 20. Explain why the first state is identical in all three runs and identify when two traces first differ.
+The controls add a comparison to the original return function. The functions are chosen to investigate feedback. Interpreting this signal as a social measurement would require a separate argument.
+>State, measurement and return
+Module[{x = 0.3,u = 0.6,y},Table[x = Cos[x^2+u^2]; y = Sin[x^2]; u = Cosh[y/(1+y)]; {x,y,u},{k,1,20}]]
+=Each row contains the newly computed state, measurement and next input. Change 20 to any integer from 2 to 50.
+>A reproducible random start
+BlockRandom[SeedRandom[199]; Module[{x0 = RandomReal[],u0 = RandomReal[],run},run = Function[w,Module[{x = x0,u = u0,y},Table[x = Cos[x^2+u^2]; y = Sin[x^2]; u = (1-w)*u0+w*Cosh[y/(1+y)]; x,{k,1,50}]]]; {x0,u0,ListLinePlot[Map[run,{0,0.5,1}],PlotLegends->{"fixed","half","full"},AxesLabel->{"step","state"}]}]]
+=The initial state and input are reused for all three runs. The first state is independent of the return weight.
+---
+graph|Who is connected to whom?|Lab 4|Network notebook & cloud variant
+Can a single link hold two communities together?
+Draw a triangle on a, b, c and a second on d, e, f. Connect c to d. Give g a place on the page but leave it alone. A vertex is an individual. An undirected edge represents mutual contact. A path is a chain of such contacts. A component is a maximal group linked by paths.
+degree(i) = sum of row i in the adjacency matrix
+The graph has seven vertices and seven edges. Its degrees in order are 2, 2, 3, 3, 2, 2, 0. Their sum is 14 because each edge is counted at both ends. The matrix is symmetric. An empty row for g preserves evidence of isolation.
+Read row c and follow the path a → c → d → f. Remove the bridge, then connect g to a. Compare degree, connectedness and the number of components after each change.
+How can a vertex with no links affect an average?
+Compare the same total degree divided by six and by seven.
+The average degree falls from 14/6 to 14/7 = 2 when the isolate is included. The original graph has two components. Deleting c–d creates three while leaving both triangles intact.
+Make a graph with one extra edge. Predict two rows that will change. Explain whether that link creates a shorter route, joins components or does both for some pair of vertices.
+The small Wolfram Cloud version uses 20 vertices. The local notebook scales to 700 and redraws 20 times. Each vertex picks another. We merge reciprocal choices into one undirected edge. A later comparison allows each possible pair to connect independently.
+>Read the classroom graph
+Module[{g = Graph[{"a","b","c","d","e","f","g"},Map[Function[e,Apply[UndirectedEdge,e]],{{"a","b"},{"a","c"},{"b","c"},{"c","d"},{"d","e"},{"d","f"},{"e","f"}}],VertexLabels->"Name"]},{g,VertexDegree[g],EdgeCount[g],ConnectedComponents[g],MatrixForm[Normal[AdjacencyMatrix[g]]]}]
+=The last row is zero and the two entries for c–d agree.
+>Twenty drawings
+BlockRandom[SeedRandom[199]; Module[{n = 20,v,graphs},v = Range[n];graphs = Table[SimpleGraph[Graph[v,Table[UndirectedEdge[i,RandomChoice[DeleteCases[v,i]]],{i,v}]]],{20}];{First[graphs],Map[EdgeCount,graphs],Map[Function[g,Length[ConnectedComponents[g]]],graphs]}]]
+=Repeat with n = 700. No one is isolated because everyone chooses another person. That fact alone cannot guarantee connectedness.
+---
+news|How does information spread?|Lab 5|Information spread notebook
+When is a second messenger redundant, and when is one messenger indispensable?
+Start with person 1. Each round, every informed person tells every neighbor. Everyone remembers. People who have just heard the message must wait until the next round to pass it on. Write K(t) for the set of people who know by round t.
+K(t + 1) = K(t) ∪ all neighbors of members of K(t)
+At t = 1 the set is {1, 2, 3}. Both 2 and 3 tell 4 in round 2. Combining the lists into a set gives {1, 2, 3, 4}. Person 5 first hears at round 3, people 6 and 7 at round 4 and person 8 at round 5. Each first arrival equals the length of a shortest path from 1.
+Move the clock to round 2. Predict the next addition. Compare runs with and without edge 4–5 and then change the source. Watch for a set that stops growing.
+If two people tell 4 at the same time, how many new people does that add?
+List the recipients, then remove repeated IDs and anyone already informed.
+Exactly one. With the bridge present and source 1, the counts are 1, 3, 4, 5, 7, 8. Without it the source can reach only four people, however long we wait.
+Mini Project 2 · Show two graphs with the same starting person. Include a labeled table of counts. Explain the first divergence using a specific edge. In Lab 6 add repeated trials for Report I.
+The edited update flattens the neighbor lists and takes a union at every step. The 300-person version allows a self-choice as in the exercise. A loop cannot inform someone new. A stable informed set may be smaller than the whole population.
+>Eight people
+Module[{g,step,sets},g = Graph[Range[8],Map[Function[e,Apply[UndirectedEdge,e]],{{1,2},{1,3},{2,4},{3,4},{4,5},{5,6},{5,7},{7,8}}],VertexLabels->"Name"];step = Function[s,Union[s,Flatten[Map[Function[i,AdjacencyList[g,i]],s]]]];sets = NestList[step,{1},5];{g,sets,Map[Length,sets]}]
+=Delete the pair {4,5} and repeat. Compare the final size with the source component.
+>A larger society
+BlockRandom[SeedRandom[199];Module[{v = Range[300],g,step,history},g = SimpleGraph[Graph[v,Table[UndirectedEdge[i,RandomChoice[v]],{i,v}]]];step = Function[s,Union[s,Flatten[Map[Function[i,AdjacencyList[g,i]],s]]]];history = FixedPointList[step,{1},300];{Map[Length,history],Length[First[Select[ConnectedComponents[g],Function[z,MemberQ[z,1]]]]],Last[history]==Sort[First[Select[ConnectedComponents[g],Function[z,MemberQ[z,1]]]]]}]]
+=The final informed set is the component containing 1. The last two counts can coincide because the stopping test compares successive sets.
+---
+repeat|Why repeat a simulation?|Lab 6|Repeated trials & random graph lab
+If two runs disagree, what does the model actually predict?
+Keep the eight people and the source from Lab 5. Give each informed-to-uninformed contact a fresh independent chance p to succeed every round. A missed message can be tried again. Stop every run at the same round and count those informed. This is an edited implementation of the repeated-trial assignment.
+Average reach = sum of final counts ÷ number of runs
+At p = 0.5, two independent attempts reach person 4 with probability 1 − (1 − 0.5)² = 0.75, provided 2 and 3 already know. This is conditional. If both must first receive the news, the probability that 4 knows by the end of round 2 is 1 − (1 − p²)².
+Use 20 trials, then 500. Compare the entire frequency table with the mean. At p = 1 the simulation should reproduce the exact Lab 5 result. At p = 0 it should leave the source alone.
+At p = 0.5, what is the probability that 4 has heard by round 2?
+The two paths use four different edges. Each path needs two successes. Calculate the chance both paths fail.
+Each path succeeds with probability 1/4. Both fail with probability (3/4)², so the answer is 7/16. A finite trial fraction will usually differ.
+Report I · Keep the horizon, success probability and source fixed. Compare two network structures. Supply a frequency table, a measure of center and an exception to any claim about a typical run. Record enough settings to reproduce the experiment.
+A second experiment redraws the network itself. With n vertices, there are n(n − 1)/2 possible undirected pairs. At independent link probability q the expected edge count is q times that number. Distinguish randomness in who can speak from randomness in whether a message arrives.
+>Retry on the same network
+BlockRandom[SeedRandom[199];Module[{edges = {{1,2},{1,3},{2,4},{3,4},{4,5},{5,6},{5,7},{7,8}},p = 0.5,step,counts},step = Function[s,Union[s,Flatten[Select[edges,Function[e,Length[Intersection[s,e]]==1 && RandomReal[]<p]]]]];counts = Table[Length[Nest[step,{1},5]],{200}];{Counts[counts],N[Mean[counts]],MinMax[counts]}]]
+=The input set is held fixed until all contacts have been tested. Change p to 0 and 1 as checks.
+>Random connections
+BlockRandom[SeedRandom[199];Module[{n = 20,q = 0.1,links},links = Subsets[Range[n],{2}];{q*Binomial[n,2],Table[Length[Select[links,Function[e,RandomReal[]<q]]],{20}]}]]
+=The expected number of edges is 19. An isolated vertex is possible under this rule.

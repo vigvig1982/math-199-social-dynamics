@@ -1,0 +1,24 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["Why cooperate?", "Title"],
+Cell["MATH 199  /  Lab 9  /  Student investigation", "Subtitle"],
+Cell["Vignon S. Oussa  |  Bridgewater State University  |  Two cooperation labs", "Text"],
+Cell["Save a working copy. Use Shift+Enter in an input cell. Run each complete example in a fresh kernel. Change one setting and record what you expect first.", "Text"],
+Cell["If someone earns more than either neighbor, must they keep their strategy?", "Section"],
+Cell["On each link a cooperator C gives the other person a benefit \:03b2 and pays a cost \:03b3. A defector D gives nothing and pays nothing. With \:03b2 = 8 and \:03b3 = 2, a cooperator earns 6 against C and \:22122 against D. A defector earns 8 against C and 0 against D.", "Text"],
+Cell["Score = \:03b2 \:00d7 cooperating neighbors \:2212 \:03b3 \:00d7 degree \:00d7 indicator of cooperation", "Subsection"],
+Cell["Compare the two setups. In the eight-person version, inspect 8 before and after the first update. Then change only the cost. Everyone chooses from the same previous round. The initial profile is round 1.", "Text"],
+Cell["My prediction and reason", "Section"],
+Cell["Write here.", "Text"],
+Cell["One income calculation", "Subsection"],
+Cell[BoxData[RowBox[{"Module","[",RowBox[{RowBox[{"{",RowBox[{"benefit","=","8",",","cost","=","2"}],"}"}],",","benefit","-","cost"}],"]"}]], "Input"],
+Cell["Change the expression to the payoff against a defector.", "Text"],
+Cell["My extension", "Section"],
+Cell["Use a new input cell below. Keep the original example for comparison.", "Text"],
+Cell[BoxData[RowBox[{"{","}"}]], "Input"],
+Cell["Evidence", "Section"],
+Cell["Describe your settings, a small calculation by hand, and a labeled result. Explain one change in words.", "Text"],
+Cell["Modeling journal", "Section"],
+Cell["Mini Project 4 \:00b7 Choose one opinion, cooperation or resource model. Change one assumption at a time. Show two histories and explain why they differ. Identify one real-world influence that your rule omits.", "Text"],
+Cell["What did you revise and what remains uncertain?", "Text"]
+},StyleDefinitions->"Default.nb"]

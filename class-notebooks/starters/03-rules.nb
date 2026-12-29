@@ -1,0 +1,24 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["Rules make worlds", "Title"],
+Cell["MATH 199  /  Lab 2  /  Student investigation", "Subtitle"],
+Cell["Vignon S. Oussa  |  Bridgewater State University  |  Simple rules notebook", "Text"],
+Cell["Save a working copy. Use Shift+Enter in an input cell. Run each complete example in a fresh kernel. Change one setting and record what you expect first.", "Text"],
+Cell["How much can change when we apply just one instruction over and over?", "Section"],
+Cell["A rule assigns exactly one output to every allowed input. To repeat the same rule, make sure its output can be fed back in. An initial value and all its successive images form an orbit. Keep the initial value at step zero.", "Text"],
+Cell["x\:2099\:208a\:2081 = f(x\:2099)     \:00b7     f(x) = 2x + 1,  x/2  or  4x(1 \:2212 x)", "Subsection"],
+Cell["Switch between the three numerical rules and the triangle construction. For the triangles a step turns each vertex a quarter turn about the origin and divides both coordinates by 1.15. Look again after four turns.", "Text"],
+Cell["My prediction and reason", "Section"],
+Cell["Write here.", "Text"],
+Cell["Start the orbit", "Subsection"],
+Cell[BoxData[RowBox[{"NestList","[",RowBox[{RowBox[{"Function","[",RowBox[{"x",",","2","*","x","+","1"}],"]"}],",","1",",","4"}],"]"}]], "Input"],
+Cell["Replace the function with halving. Start from 0.3.", "Text"],
+Cell["My extension", "Section"],
+Cell["Use a new input cell below. Keep the original example for comparison.", "Text"],
+Cell[BoxData[RowBox[{"{","}"}]], "Input"],
+Cell["Evidence", "Section"],
+Cell["Describe your settings, a small calculation by hand, and a labeled result. Explain one change in words.", "Text"],
+Cell["Modeling journal", "Section"],
+Cell["Mini Project 1 \:00b7 Change one rule or compare three parameter settings in the next lab. Include a hand calculation, a labeled orbit and a sentence identifying what stayed fixed.", "Text"],
+Cell["What did you revise and what remains uncertain?", "Text"]
+},StyleDefinitions->"Default.nb"]

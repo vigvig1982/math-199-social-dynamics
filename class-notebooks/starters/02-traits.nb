@@ -1,0 +1,24 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["From stories to variables", "Title"],
+Cell["MATH 199  /  Lab 1  /  Student investigation", "Subtitle"],
+Cell["Vignon S. Oussa  |  Bridgewater State University  |  Week 2 & in-class activities", "Text"],
+Cell["Save a working copy. Use Shift+Enter in an input cell. Run each complete example in a fresh kernel. Change one setting and record what you expect first.", "Text"],
+Cell["How many people in a fictional population meet a condition?", "Section"],
+Cell["The classroom notebook represents a person by an ordered row of five numbers in [0, 1]. Read them as openness, conscientiousness, extraversion, agreeableness and neuroticism, abbreviated O, C, E, A and N. Order matters. The row (0.5, 0.1, 0.4, 0.8, 0.23) has openness 0.5 and agreeableness 0.8.", "Text"],
+Cell["Estimated share = qualifying rows \:00f7 n", "Subsection"],
+Cell["Change the number of rows from 15 to 2,000. Compare the single conditions with the three-part condition. Keep one table throughout a trial. The plot reads its prefixes from left to right.", "Text"],
+Cell["My prediction and reason", "Section"],
+Cell["Write here.", "Text"],
+Cell["Generate a single table", "Subsection"],
+Cell[BoxData[RowBox[{"BlockRandom","[",RowBox[{RowBox[{"SeedRandom","[","199","]"}],";",RowBox[{"RandomReal","[",RowBox[{RowBox[{"{",RowBox[{"0",",","1"}],"}"}],",",RowBox[{"{",RowBox[{"15",",","5"}],"}"}]}],"]"}]}],"]"}]], "Input"],
+Cell["Select column 1 with Part. Count values above 0.6.", "Text"],
+Cell["My extension", "Section"],
+Cell["Use a new input cell below. Keep the original example for comparison.", "Text"],
+Cell[BoxData[RowBox[{"{","}"}]], "Input"],
+Cell["Evidence", "Section"],
+Cell["Describe your settings, a small calculation by hand, and a labeled result. Explain one change in words.", "Text"],
+Cell["Modeling journal", "Section"],
+Cell["Keep a seed fixed. Report a count and a proportion for each of two sample sizes. Change the seed and explain what fluctuates. Include the five column labels on any table you share.", "Text"],
+Cell["What did you revise and what remains uncertain?", "Text"]
+},StyleDefinitions->"Default.nb"]

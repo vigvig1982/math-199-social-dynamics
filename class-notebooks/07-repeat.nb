@@ -1,0 +1,26 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["Why repeat a simulation?", "Title"],
+Cell["MATH 199  /  Lab 6  /  Class notebook", "Subtitle"],
+Cell["Vignon S. Oussa  |  Bridgewater State University  |  Repeated trials & random graph lab", "Text"],
+Cell["Save a working copy. Use Shift+Enter in an input cell. Run each complete example in a fresh kernel. Change one setting and record what you expect first.", "Text"],
+Cell["If two runs disagree, what does the model actually predict?", "Section"],
+Cell["Keep the eight people and the source from Lab 5. Give each informed-to-uninformed contact a fresh independent chance p to succeed every round. A missed message can be tried again. Stop every run at the same round and count those informed. This is an edited implementation of the repeated-trial assignment.", "Text"],
+Cell["Average reach = sum of final counts \:00f7 number of runs", "Subsection"],
+Cell["Use 20 trials, then 500. Compare the entire frequency table with the mean. At p = 1 the simulation should reproduce the exact Lab 5 result. At p = 0 it should leave the source alone.", "Text"],
+Cell["At p = 0.5, two independent attempts reach person 4 with probability 1 \:2212 (1 \:2212 0.5)\:00b2 = 0.75, provided 2 and 3 already know. This is conditional. If both must first receive the news, the probability that 4 knows by the end of round 2 is 1 \:2212 (1 \:2212 p\:00b2)\:00b2.", "Text"],
+Cell["A second experiment redraws the network itself. With n vertices, there are n(n \:2212 1)/2 possible undirected pairs. At independent link probability q the expected edge count is q times that number. Distinguish randomness in who can speak from randomness in whether a message arrives.", "Text"],
+Cell["Retry on the same network", "Section"],
+Cell[BoxData[RowBox[{"BlockRandom","[",RowBox[{RowBox[{"SeedRandom","[","199","]"}],";",RowBox[{"Module","[",RowBox[{RowBox[{"{",RowBox[{"edges","=",RowBox[{"{",RowBox[{RowBox[{"{",RowBox[{"1",",","2"}],"}"}],",",RowBox[{"{",RowBox[{"1",",","3"}],"}"}],",",RowBox[{"{",RowBox[{"2",",","4"}],"}"}],",",RowBox[{"{",RowBox[{"3",",","4"}],"}"}],",",RowBox[{"{",RowBox[{"4",",","5"}],"}"}],",",RowBox[{"{",RowBox[{"5",",","6"}],"}"}],",",RowBox[{"{",RowBox[{"5",",","7"}],"}"}],",",RowBox[{"{",RowBox[{"7",",","8"}],"}"}]}],"}"}],",","p","=","0.5",",","step",",","counts"}],"}"}],",","step","=",RowBox[{"Function","[",RowBox[{"s",",",RowBox[{"Union","[",RowBox[{"s",",",RowBox[{"Flatten","[",RowBox[{"Select","[",RowBox[{"edges",",",RowBox[{"Function","[",RowBox[{"e",",",RowBox[{"Length","[",RowBox[{"Intersection","[",RowBox[{"s",",","e"}],"]"}],"]"}],"==","1","&&",RowBox[{"RandomReal","[","]"}],"<","p"}],"]"}]}],"]"}],"]"}]}],"]"}]}],"]"}],";","counts","=",RowBox[{"Table","[",RowBox[{RowBox[{"Length","[",RowBox[{"Nest","[",RowBox[{"step",",",RowBox[{"{","1","}"}],",","5"}],"]"}],"]"}],",",RowBox[{"{","200","}"}]}],"]"}],";",RowBox[{"{",RowBox[{RowBox[{"Counts","[","counts","]"}],",",RowBox[{"N","[",RowBox[{"Mean","[","counts","]"}],"]"}],",",RowBox[{"MinMax","[","counts","]"}]}],"}"}]}],"]"}]}],"]"}]], "Input"],
+Cell["The input set is held fixed until all contacts have been tested. Change p to 0 and 1 as checks.", "Text"],
+Cell["Random connections", "Section"],
+Cell[BoxData[RowBox[{"BlockRandom","[",RowBox[{RowBox[{"SeedRandom","[","199","]"}],";",RowBox[{"Module","[",RowBox[{RowBox[{"{",RowBox[{"n","=","20",",","q","=","0.1",",","links"}],"}"}],",","links","=",RowBox[{"Subsets","[",RowBox[{RowBox[{"Range","[","n","]"}],",",RowBox[{"{","2","}"}]}],"]"}],";",RowBox[{"{",RowBox[{"q","*",RowBox[{"Binomial","[",RowBox[{"n",",","2"}],"]"}],",",RowBox[{"Table","[",RowBox[{RowBox[{"Length","[",RowBox[{"Select","[",RowBox[{"links",",",RowBox[{"Function","[",RowBox[{"e",",",RowBox[{"RandomReal","[","]"}],"<","q"}],"]"}]}],"]"}],"]"}],",",RowBox[{"{","20","}"}]}],"]"}]}],"}"}]}],"]"}]}],"]"}]], "Input"],
+Cell["The expected number of edges is 19. An isolated vertex is possible under this rule.", "Text"],
+Cell["Check your reasoning", "Section"],
+Cell["At p = 0.5, what is the probability that 4 has heard by round 2?", "Text"],
+Cell["The two paths use four different edges. Each path needs two successes. Calculate the chance both paths fail.", "Text"],
+Cell["Each path succeeds with probability 1/4. Both fail with probability (3/4)\:00b2, so the answer is 7/16. A finite trial fraction will usually differ.", "Text"],
+Cell["Modeling journal", "Section"],
+Cell["Report I \:00b7 Keep the horizon, success probability and source fixed. Compare two network structures. Supply a frequency table, a measure of center and an exception to any claim about a typical run. Record enough settings to reproduce the experiment.", "Text"],
+Cell["What did you revise and what remains uncertain?", "Text"]
+},StyleDefinitions->"Default.nb"]

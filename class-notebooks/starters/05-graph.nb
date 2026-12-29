@@ -1,0 +1,24 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["Who is connected to whom?", "Title"],
+Cell["MATH 199  /  Lab 4  /  Student investigation", "Subtitle"],
+Cell["Vignon S. Oussa  |  Bridgewater State University  |  Network notebook & cloud variant", "Text"],
+Cell["Save a working copy. Use Shift+Enter in an input cell. Run each complete example in a fresh kernel. Change one setting and record what you expect first.", "Text"],
+Cell["Can a single link hold two communities together?", "Section"],
+Cell["Draw a triangle on a, b, c and a second on d, e, f. Connect c to d. Give g a place on the page but leave it alone. A vertex is an individual. An undirected edge represents mutual contact. A path is a chain of such contacts. A component is a maximal group linked by paths.", "Text"],
+Cell["degree(i) = sum of row i in the adjacency matrix", "Subsection"],
+Cell["Read row c and follow the path a \:2192 c \:2192 d \:2192 f. Remove the bridge, then connect g to a. Compare degree, connectedness and the number of components after each change.", "Text"],
+Cell["My prediction and reason", "Section"],
+Cell["Write here.", "Text"],
+Cell["A row of the matrix", "Subsection"],
+Cell[BoxData[RowBox[{"{",RowBox[{"0",",","0",",","1",",","0",",","1",",","1",",","0"}],"}"}]], "Input"],
+Cell["Which vertex is this? Confirm its degree with Total.", "Text"],
+Cell["My extension", "Section"],
+Cell["Use a new input cell below. Keep the original example for comparison.", "Text"],
+Cell[BoxData[RowBox[{"{","}"}]], "Input"],
+Cell["Evidence", "Section"],
+Cell["Describe your settings, a small calculation by hand, and a labeled result. Explain one change in words.", "Text"],
+Cell["Modeling journal", "Section"],
+Cell["Make a graph with one extra edge. Predict two rows that will change. Explain whether that link creates a shorter route, joins components or does both for some pair of vertices.", "Text"],
+Cell["What did you revise and what remains uncertain?", "Text"]
+},StyleDefinitions->"Default.nb"]

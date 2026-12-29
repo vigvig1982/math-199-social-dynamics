@@ -1,0 +1,47 @@
+score|What does a score measure?|Lab 11|Syllabus formula · new example
+When two items receive the same score, what decides which one appears first?
+Place a reader at x and each item at c on a line from −1 to 1. The largest possible distance is 2. Divide the distance by 2 and subtract it from 1. Smaller distances now earn higher similarity scores. Positions in this lab are invented.
+s(x, c) = 1 − |x − c| / 2
+At x = 0.2, item C at 0 scores 0.9. Item D at 0.4 also scores 0.9. The first rule chooses C because it appears earlier in our list. If a designer decides that later items win ties, the same scores deliver D.
+Move x from −1 to 1. Record where the top item changes. At x = 0.2 switch the tie rule and compare the ranked tables. The calculations use hundredths to avoid accidental ties from rounding.
+Can a score of 1 establish that an item is true?
+List every quantity the score actually reads.
+A score of 1 means only that x and c match. The formula has no input for evidence, provenance, truth or quality. A designer supplied the rule directly. No data were used to train it.
+Calculate the scores for x = −0.5 against items at −1, 0 and 1 by hand. Explain one choice a designer made before the first score was calculated. Evaluate one background source that could help test a different notion of relevance.
+The syllabus gives the formula. The five positions, their labels A through E and tie comparison were constructed for this edition. A ranked list becomes a feedback system only when later behavior changes a future input.
+>Rank five items
+Module[{x = 1/5,items = {-1,-2/5,0,2/5,1},scores},scores = 1-Abs[x-items]/2;{scores,MaximalBy[Range[5],Function[j,Part[scores,j]]],First[MaximalBy[Range[5],Function[j,Part[scores,j]]]]}]
+=Items 3 and 4 tie for first. Change First to Last in the last expression to switch the selected item.
+---
+exposure|When the feed talks back|Lab 12|Syllabus assignment · new comparison
+Could a change in exposure alter which item wins next time?
+Use six readers at −0.9, −0.6, −0.1, 0.1, 0.6 and 0.9. Keep the five items from Lab 11. The baseline shows each reader a nearest item. The comparison shows the center item to everyone every third round. At other rounds both rules rank by similarity, breaking ties in favor of the first item.
+x′ = (1 − α)x + αc     ·     0 ≤ α ≤ 1
+For x = 0.6, the closest item is at 0.4. With α = 0.25 the next position is 0.55. Recompute scores using that position. An exposure has now changed a later input. In this teaching model every reader moves toward the displayed item by the same fraction.
+Contrast the two histories using the range of reader positions. Move α to zero before adjusting the horizon. Then try 0.25 and 1. Watch the third exposure closely.
+Can either rule push a reader outside [−1, 1]?
+The two coefficients are nonnegative and add to one. Where can the weighted mean fall?
+The new position lies between the reader and the item. Both are in the interval. Repeating the argument gives the bound at every round. At α = 0 the reader never moves, regardless of the feed.
+Mini Project 5 · Compare the exposure rules using identical readers. Produce a trace and a table. Choose one quantitative measure in advance and describe one conclusion the measure cannot settle.
+The mechanism here is a new implementation of the syllabus comparison. A smaller range is a mathematical observation. Whether that change is desirable depends on the goal and on what the positions represent.
+>Two policies
+Module[{v = {-9,-6,-1,1,6,9}/10,items = {-5,-2,0,2,5}/5,a = 1/4,run},run = Function[alt,FoldList[Function[{x,t},Map[Function[z,(1-a)*z+a*If[alt && Mod[t,3]==0,0,First[MinimalBy[items,Function[c,Abs[z-c]]]]]],x]],v,Range[12]]];{N[run[False]],N[run[True]],ListLinePlot[Map[Function[history,Map[Function[x,Max[x]-Min[x]],history]],{run[False],run[True]}],DataRange->{0,12},PlotLegends->{"nearest","third"},AxesLabel->{"round","range"}]}]
+=The first two updates agree. The first opportunity for the rules to differ is update 3.
+---
+society|An artificial society|Final investigation|Wolfram Cloud · artificial society
+If a model can make a hundred people, what else must it do to explain something?
+The class generator makes 100 fictional rows. Each independently draws one value in each of nine fields. The fields are financial group, ethnicity, politics, religion, age band, gender code, marital status, occupation and education. Their option counts are 3, 3, 2, 3, 9, 10, 2, 3 and 3. The original labels were classroom placeholders. Use codes for the exercise.
+Expected count in each financial group = 100 × 1/3
+One saved run counted 33 working, 38 middle and 29 upper. Those counts total 100. They are one draw from a model giving each option equal probability. The categories are reductive and the equal chances are assumptions. The generator can even assign graduate education to someone in the 0–10 band.
+Compare a fresh draw with the recorded financial counts. Find how often the youngest band coincides with the graduate code. Switch on one consistency check and inspect the same rows again. Financial counts should stay fixed.
+Under independent sampling, how many rows out of 100 are expected to have both of these codes?
+One of nine age bands and one of three education codes trigger the flag. Independence is doing important work.
+The probability is 1/27, giving about 3.70 flags per 100 rows on average. The added check replaces those education entries with an unassigned code. That fixes one contradiction while leaving others possible.
+Final Artificial Society Report · Combine two course ideas. Define agents and rules. Run a baseline and one meaningful modification. Test three parameter settings. For a random model run at least 20 independent trials per setting. Present two labeled pieces of evidence, a hand check, a limitation and a revision. Explain the comparison in a short showcase.
+A table describes a population at one instant. Add a rule to model change. For instance, let each agent choose a contact, introduce a message and compare reach across network rules. Use synthetic IDs. Omit fields unrelated to the question and explain every field you retain.
+>Generate rows and count
+BlockRandom[SeedRandom[199];Module[{sizes = {3,3,2,3,9,10,2,3,3},p,flag,clean},p = Table[Map[Function[n,RandomChoice[Range[n]]],sizes],{100}];flag = Function[r,Part[r,5]==1 && Part[r,9]==3];clean = Map[Function[r,If[flag[r],ReplacePart[r,9->0],r]],p];{Take[p,5],Counts[Part[p,All,1]],Length[Select[p,flag]],Length[Select[clean,flag]],Part[p,All,1]==Part[clean,All,1]}]]
+=The financial column is unchanged. In the edited table 0 means unassigned. Keep a note of what each code means.
+>A final experiment with replication
+BlockRandom[SeedRandom[199];Module[{n = 100,v,run},v = Range[n];run = Function[p,Module[{g,edges},edges = Select[Subsets[v,{2}],Function[e,RandomReal[]<p]];g = Graph[v,Map[Function[e,Apply[UndirectedEdge,e]],edges]];Length[First[Select[ConnectedComponents[g],Function[z,MemberQ[z,1]]]]]]];Table[With[{runs = Table[run[p],{20}]},{p,Median[runs],MinMax[runs],runs}],{p,{0.01,0.02,0.04}}]]]
+=Everyone ultimately reached under certain transmission belongs to the source component. Each trial draws a new graph. The seed is set once, outside the loop. Compare the median with the full range.

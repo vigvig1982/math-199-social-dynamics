@@ -1,0 +1,24 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["The social puzzle", "Title"],
+Cell["MATH 199  /  Lab 0  /  Student investigation", "Subtitle"],
+Cell["Vignon S. Oussa  |  Bridgewater State University  |  First meeting & Project 0", "Text"],
+Cell["Save a working copy. Use Shift+Enter in an input cell. Run each complete example in a fresh kernel. Change one setting and record what you expect first.", "Text"],
+Cell["When does \:201ceveryone heard about it\:201d become a question we can test?", "Section"],
+Cell["An announcement passes through a group. One person remembers hearing it twice. A friend never heard it. A count of messages and a count of people answer different questions. Decide which matters before choosing a model.", "Text"],
+Cell["Reach = distinct people informed \:00f7 people in the group", "Subsection"],
+Cell["The log is a new illustration drawn from the class network. Move through it one round at a time. Predict the first round in which at least half of the group has heard the news.", "Text"],
+Cell["My prediction and reason", "Section"],
+Cell["Write here.", "Text"],
+Cell["IDs received in two rounds", "Subsection"],
+Cell[BoxData[RowBox[{"{",RowBox[{RowBox[{"Length","[",RowBox[{"{",RowBox[{"1",",","2",",","3",",","4",",","4"}],"}"}],"]"}],",",RowBox[{"DeleteDuplicates","[",RowBox[{"{",RowBox[{"1",",","2",",","3",",","4",",","4"}],"}"}],"]"}]}],"}"}]], "Input"],
+Cell["Add a record, then calculate reach as a fraction.", "Text"],
+Cell["My extension", "Section"],
+Cell["Use a new input cell below. Keep the original example for comparison.", "Text"],
+Cell[BoxData[RowBox[{"{","}"}]], "Input"],
+Cell["Evidence", "Section"],
+Cell["Describe your settings, a small calculation by hand, and a labeled result. Explain one change in words.", "Text"],
+Cell["Modeling journal", "Section"],
+Cell["Project 0 \:00b7 Describe a social pattern in two to four sentences. Ask one focused question. Define two or three quantities and their units. Record a source, its author, date and location. Explain its relevance and one weakness. State an assumption, a limitation and a revision prompted by a peer.", "Text"],
+Cell["What did you revise and what remains uncertain?", "Text"]
+},StyleDefinitions->"Default.nb"]

@@ -1,0 +1,26 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["Who listens to whom?", "Title"],
+Cell["MATH 199  /  Lab 8  /  Class notebook", "Subtitle"],
+Cell["Vignon S. Oussa  |  Bridgewater State University  |  Opinion dynamics lessons", "Text"],
+Cell["Save a working copy. Use Shift+Enter in an input cell. Run each complete example in a fresh kernel. Change one setting and record what you expect first.", "Text"],
+Cell["Can six people keep talking and still end up in separate groups?", "Section"],
+Cell["A campus group is dividing a budget between indoor and outdoor activities. Record each preferred outdoor share between 0 and 1. Begin with 0.10, 0.20, 0.30, 0.70, 0.80 and 0.90. A person listens to every opinion at distance at most \:03b5 from their own, including themselves.", "Text"],
+Cell["New opinion = sum of accepted opinions \:00f7 number accepted", "Subsection"],
+Cell["Move \:03b5 to 1, then to 0.05, and return to 0.15. Change the round. The spread is the highest opinion minus the lowest. Which setting freezes the original disagreement?", "Text"],
+Cell["At \:03b5 = 0.15 the first listener accepts 0.10 and 0.20. Their mean is 0.15. The second listener hears three people and stays at 0.20. Everyone uses the old list. The complete next row is 0.15, 0.20, 0.25, 0.75, 0.80, 0.85.", "Text"],
+Cell["The weighted lab lets a listener reserve a share s for their own view. The rest goes to a weighted mean of neighbors. With no incoming weight, keep the current view. The second cell explores this separate rule for two people.", "Text"],
+Cell["Bounded confidence", "Section"],
+Cell[BoxData[RowBox[{"Module","[",RowBox[{RowBox[{"{",RowBox[{"v","=",RowBox[{"{",RowBox[{"1",",","2",",","3",",","7",",","8",",","9"}],"}"}],"/","10",",","e","=","15","/","100",",","step"}],"}"}],",","step","=",RowBox[{"Function","[",RowBox[{"x",",",RowBox[{"Map","[",RowBox[{RowBox[{"Function","[",RowBox[{"a",",",RowBox[{"Mean","[",RowBox[{"Select","[",RowBox[{"x",",",RowBox[{"Function","[",RowBox[{"b",",",RowBox[{"Abs","[",RowBox[{"a","-","b"}],"]"}],"<=","e"}],"]"}]}],"]"}],"]"}]}],"]"}],",","x"}],"]"}]}],"]"}],";",RowBox[{"N","[",RowBox[{"NestList","[",RowBox[{"step",",","v",",","5"}],"]"}],"]"}]}],"]"}]], "Input"],
+Cell["Exact fractions settle comparisons at the threshold. Numerical display is applied only after the iterations.", "Text"],
+Cell["Self-weight in a conversation", "Section"],
+Cell[BoxData[RowBox[{"Module","[",RowBox[{RowBox[{"{",RowBox[{"s","=","3","/","4",",","pair","=",RowBox[{"{",RowBox[{"1","/","10",",","9","/","10"}],"}"}]}],"}"}],",",RowBox[{"NestList","[",RowBox[{RowBox[{"Function","[",RowBox[{"x",",","s","*","x","+",RowBox[{"(",RowBox[{"1","-","s"}],")"}],"*",RowBox[{"Reverse","[","x","]"}]}],"]"}],",","pair",",","5"}],"]"}]}],"]"}]], "Input"],
+Cell["With s = 0 the two opinions swap at each step. At s = 1/2 both take the mean in a single round.", "Text"],
+Cell["Check your reasoning", "Section"],
+Cell["What happens in one round when everyone accepts every opinion?", "Text"],
+Cell["All six listeners use the same sum, 3. Divide it by the size of the group.", "Text"],
+Cell["All six move to 0.5 and stay there. With \:03b5 = 0.05, each listens only to themselves. With \:03b5 = 0.15, two groups settle at 0.2 and 0.8 after the second update.", "Text"],
+Cell["Modeling journal", "Section"],
+Cell["Draw the listening sets for two different tolerances. Compare final spreads. Explain what \:03b5 leaves out about why a person might trust a speaker.", "Text"],
+Cell["What did you revise and what remains uncertain?", "Text"]
+},StyleDefinitions->"Default.nb"]

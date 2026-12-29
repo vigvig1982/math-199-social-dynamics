@@ -1,0 +1,24 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["How does information spread?", "Title"],
+Cell["MATH 199  /  Lab 5  /  Student investigation", "Subtitle"],
+Cell["Vignon S. Oussa  |  Bridgewater State University  |  Information spread notebook", "Text"],
+Cell["Save a working copy. Use Shift+Enter in an input cell. Run each complete example in a fresh kernel. Change one setting and record what you expect first.", "Text"],
+Cell["When is a second messenger redundant, and when is one messenger indispensable?", "Section"],
+Cell["Start with person 1. Each round, every informed person tells every neighbor. Everyone remembers. People who have just heard the message must wait until the next round to pass it on. Write K(t) for the set of people who know by round t.", "Text"],
+Cell["K(t + 1) = K(t) \:222a all neighbors of members of K(t)", "Subsection"],
+Cell["Move the clock to round 2. Predict the next addition. Compare runs with and without edge 4\:20135 and then change the source. Watch for a set that stops growing.", "Text"],
+Cell["My prediction and reason", "Section"],
+Cell["Write here.", "Text"],
+Cell["The first wave", "Subsection"],
+Cell[BoxData[RowBox[{"Union","[",RowBox[{RowBox[{"{","1","}"}],",",RowBox[{"{",RowBox[{"2",",","3"}],"}"}]}],"]"}]], "Input"],
+Cell["Add the next neighborhoods with Union.", "Text"],
+Cell["My extension", "Section"],
+Cell["Use a new input cell below. Keep the original example for comparison.", "Text"],
+Cell[BoxData[RowBox[{"{","}"}]], "Input"],
+Cell["Evidence", "Section"],
+Cell["Describe your settings, a small calculation by hand, and a labeled result. Explain one change in words.", "Text"],
+Cell["Modeling journal", "Section"],
+Cell["Mini Project 2 \:00b7 Show two graphs with the same starting person. Include a labeled table of counts. Explain the first divergence using a specific edge. In Lab 6 add repeated trials for Report I.", "Text"],
+Cell["What did you revise and what remains uncertain?", "Text"]
+},StyleDefinitions->"Default.nb"]

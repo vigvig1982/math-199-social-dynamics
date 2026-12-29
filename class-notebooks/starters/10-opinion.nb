@@ -1,0 +1,24 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["Who listens to whom?", "Title"],
+Cell["MATH 199  /  Lab 8  /  Student investigation", "Subtitle"],
+Cell["Vignon S. Oussa  |  Bridgewater State University  |  Opinion dynamics lessons", "Text"],
+Cell["Save a working copy. Use Shift+Enter in an input cell. Run each complete example in a fresh kernel. Change one setting and record what you expect first.", "Text"],
+Cell["Can six people keep talking and still end up in separate groups?", "Section"],
+Cell["A campus group is dividing a budget between indoor and outdoor activities. Record each preferred outdoor share between 0 and 1. Begin with 0.10, 0.20, 0.30, 0.70, 0.80 and 0.90. A person listens to every opinion at distance at most \:03b5 from their own, including themselves.", "Text"],
+Cell["New opinion = sum of accepted opinions \:00f7 number accepted", "Subsection"],
+Cell["Move \:03b5 to 1, then to 0.05, and return to 0.15. Change the round. The spread is the highest opinion minus the lowest. Which setting freezes the original disagreement?", "Text"],
+Cell["My prediction and reason", "Section"],
+Cell["Write here.", "Text"],
+Cell["One listener", "Subsection"],
+Cell[BoxData[RowBox[{"Mean","[",RowBox[{"{",RowBox[{"1","/","10",",","2","/","10"}],"}"}],"]"}]], "Input"],
+Cell["Build the list heard by the second listener.", "Text"],
+Cell["My extension", "Section"],
+Cell["Use a new input cell below. Keep the original example for comparison.", "Text"],
+Cell[BoxData[RowBox[{"{","}"}]], "Input"],
+Cell["Evidence", "Section"],
+Cell["Describe your settings, a small calculation by hand, and a labeled result. Explain one change in words.", "Text"],
+Cell["Modeling journal", "Section"],
+Cell["Draw the listening sets for two different tolerances. Compare final spreads. Explain what \:03b5 leaves out about why a person might trust a speaker.", "Text"],
+Cell["What did you revise and what remains uncertain?", "Text"]
+},StyleDefinitions->"Default.nb"]

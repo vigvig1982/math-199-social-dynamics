@@ -1,0 +1,26 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["Who is connected to whom?", "Title"],
+Cell["MATH 199  /  Lab 4  /  Class notebook", "Subtitle"],
+Cell["Vignon S. Oussa  |  Bridgewater State University  |  Network notebook & cloud variant", "Text"],
+Cell["Save a working copy. Use Shift+Enter in an input cell. Run each complete example in a fresh kernel. Change one setting and record what you expect first.", "Text"],
+Cell["Can a single link hold two communities together?", "Section"],
+Cell["Draw a triangle on a, b, c and a second on d, e, f. Connect c to d. Give g a place on the page but leave it alone. A vertex is an individual. An undirected edge represents mutual contact. A path is a chain of such contacts. A component is a maximal group linked by paths.", "Text"],
+Cell["degree(i) = sum of row i in the adjacency matrix", "Subsection"],
+Cell["Read row c and follow the path a \:2192 c \:2192 d \:2192 f. Remove the bridge, then connect g to a. Compare degree, connectedness and the number of components after each change.", "Text"],
+Cell["The graph has seven vertices and seven edges. Its degrees in order are 2, 2, 3, 3, 2, 2, 0. Their sum is 14 because each edge is counted at both ends. The matrix is symmetric. An empty row for g preserves evidence of isolation.", "Text"],
+Cell["The small Wolfram Cloud version uses 20 vertices. The local notebook scales to 700 and redraws 20 times. Each vertex picks another. We merge reciprocal choices into one undirected edge. A later comparison allows each possible pair to connect independently.", "Text"],
+Cell["Read the classroom graph", "Section"],
+Cell[BoxData[RowBox[{"Module","[",RowBox[{RowBox[{"{",RowBox[{"g","=",RowBox[{"Graph","[",RowBox[{RowBox[{"{",RowBox[{"\"a\"",",","\"b\"",",","\"c\"",",","\"d\"",",","\"e\"",",","\"f\"",",","\"g\""}],"}"}],",",RowBox[{"Map","[",RowBox[{RowBox[{"Function","[",RowBox[{"e",",",RowBox[{"Apply","[",RowBox[{"UndirectedEdge",",","e"}],"]"}]}],"]"}],",",RowBox[{"{",RowBox[{RowBox[{"{",RowBox[{"\"a\"",",","\"b\""}],"}"}],",",RowBox[{"{",RowBox[{"\"a\"",",","\"c\""}],"}"}],",",RowBox[{"{",RowBox[{"\"b\"",",","\"c\""}],"}"}],",",RowBox[{"{",RowBox[{"\"c\"",",","\"d\""}],"}"}],",",RowBox[{"{",RowBox[{"\"d\"",",","\"e\""}],"}"}],",",RowBox[{"{",RowBox[{"\"d\"",",","\"f\""}],"}"}],",",RowBox[{"{",RowBox[{"\"e\"",",","\"f\""}],"}"}]}],"}"}]}],"]"}],",","VertexLabels","->","\"Name\""}],"]"}]}],"}"}],",",RowBox[{"{",RowBox[{"g",",",RowBox[{"VertexDegree","[","g","]"}],",",RowBox[{"EdgeCount","[","g","]"}],",",RowBox[{"ConnectedComponents","[","g","]"}],",",RowBox[{"MatrixForm","[",RowBox[{"Normal","[",RowBox[{"AdjacencyMatrix","[","g","]"}],"]"}],"]"}]}],"}"}]}],"]"}]], "Input"],
+Cell["The last row is zero and the two entries for c\:2013d agree.", "Text"],
+Cell["Twenty drawings", "Section"],
+Cell[BoxData[RowBox[{"BlockRandom","[",RowBox[{RowBox[{"SeedRandom","[","199","]"}],";",RowBox[{"Module","[",RowBox[{RowBox[{"{",RowBox[{"n","=","20",",","v",",","graphs"}],"}"}],",","v","=",RowBox[{"Range","[","n","]"}],";","graphs","=",RowBox[{"Table","[",RowBox[{RowBox[{"SimpleGraph","[",RowBox[{"Graph","[",RowBox[{"v",",",RowBox[{"Table","[",RowBox[{RowBox[{"UndirectedEdge","[",RowBox[{"i",",",RowBox[{"RandomChoice","[",RowBox[{"DeleteCases","[",RowBox[{"v",",","i"}],"]"}],"]"}]}],"]"}],",",RowBox[{"{",RowBox[{"i",",","v"}],"}"}]}],"]"}]}],"]"}],"]"}],",",RowBox[{"{","20","}"}]}],"]"}],";",RowBox[{"{",RowBox[{RowBox[{"First","[","graphs","]"}],",",RowBox[{"Map","[",RowBox[{"EdgeCount",",","graphs"}],"]"}],",",RowBox[{"Map","[",RowBox[{RowBox[{"Function","[",RowBox[{"g",",",RowBox[{"Length","[",RowBox[{"ConnectedComponents","[","g","]"}],"]"}]}],"]"}],",","graphs"}],"]"}]}],"}"}]}],"]"}]}],"]"}]], "Input"],
+Cell["Repeat with n = 700. No one is isolated because everyone chooses another person. That fact alone cannot guarantee connectedness.", "Text"],
+Cell["Check your reasoning", "Section"],
+Cell["How can a vertex with no links affect an average?", "Text"],
+Cell["Compare the same total degree divided by six and by seven.", "Text"],
+Cell["The average degree falls from 14/6 to 14/7 = 2 when the isolate is included. The original graph has two components. Deleting c\:2013d creates three while leaving both triangles intact.", "Text"],
+Cell["Modeling journal", "Section"],
+Cell["Make a graph with one extra edge. Predict two rows that will change. Explain whether that link creates a shorter route, joins components or does both for some pair of vertices.", "Text"],
+Cell["What did you revise and what remains uncertain?", "Text"]
+},StyleDefinitions->"Default.nb"]

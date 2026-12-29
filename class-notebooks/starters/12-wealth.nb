@@ -1,0 +1,24 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["Where do the resources go?", "Title"],
+Cell["MATH 199  /  Lab 10  /  Student investigation", "Subtitle"],
+Cell["Vignon S. Oussa  |  Bridgewater State University  |  Wolfram Cloud \:00b7 dist.nb", "Text"],
+Cell["Save a working copy. Use Shift+Enter in an input cell. Run each complete example in a fresh kernel. Change one setting and record what you expect first.", "Text"],
+Cell["How can a growing total coexist with an increasingly uneven distribution?", "Section"],
+Cell["The class model puts 100 agents on a random graph with 230 edges. Initial resources are lognormal with log mean 4.5 and log standard deviation 0.45. Role cutoffs start at 115 and 230 and scale with 1.015\:1d57. Each step uses the old roles for every transaction.", "Text"],
+Cell["Next total = 1.015 \:00d7 old total + correction from the zero floor", "Subsection"],
+Cell["Compare the original pool weights with equal shares on the same graph and starting balances. Follow the top ten agents\:2019 share alongside the total. Then set growth to zero. What still moves?", "Text"],
+Cell["My prediction and reason", "Section"],
+Cell["Write here.", "Text"],
+Cell["One payment", "Subsection"],
+Cell[BoxData[RowBox[{"Min","[",RowBox[{"0.025","*","80",",","2.5"}],"]"}]], "Input"],
+Cell["Subtract the payment from one balance and add it to another.", "Text"],
+Cell["My extension", "Section"],
+Cell["Use a new input cell below. Keep the original example for comparison.", "Text"],
+Cell[BoxData[RowBox[{"{","}"}]], "Input"],
+Cell["Evidence", "Section"],
+Cell["Describe your settings, a small calculation by hand, and a labeled result. Explain one change in words.", "Text"],
+Cell["Modeling journal", "Section"],
+Cell["Make a histogram for two dates. Report both a share and a total. Explain which change comes from exchange and which comes from pool allocation. Compare roles using the moving cutoffs.", "Text"],
+Cell["What did you revise and what remains uncertain?", "Text"]
+},StyleDefinitions->"Default.nb"]

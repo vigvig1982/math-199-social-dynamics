@@ -1,0 +1,24 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["Why repeat a simulation?", "Title"],
+Cell["MATH 199  /  Lab 6  /  Student investigation", "Subtitle"],
+Cell["Vignon S. Oussa  |  Bridgewater State University  |  Repeated trials & random graph lab", "Text"],
+Cell["Save a working copy. Use Shift+Enter in an input cell. Run each complete example in a fresh kernel. Change one setting and record what you expect first.", "Text"],
+Cell["If two runs disagree, what does the model actually predict?", "Section"],
+Cell["Keep the eight people and the source from Lab 5. Give each informed-to-uninformed contact a fresh independent chance p to succeed every round. A missed message can be tried again. Stop every run at the same round and count those informed. This is an edited implementation of the repeated-trial assignment.", "Text"],
+Cell["Average reach = sum of final counts \:00f7 number of runs", "Subsection"],
+Cell["Use 20 trials, then 500. Compare the entire frequency table with the mean. At p = 1 the simulation should reproduce the exact Lab 5 result. At p = 0 it should leave the source alone.", "Text"],
+Cell["My prediction and reason", "Section"],
+Cell["Write here.", "Text"],
+Cell["Two contact attempts", "Subsection"],
+Cell[BoxData[RowBox[{"BlockRandom","[",RowBox[{RowBox[{"SeedRandom","[","199","]"}],";",RowBox[{"Table","[",RowBox[{RowBox[{"RandomReal","[","]"}],"<","0.5",",",RowBox[{"{","2","}"}]}],"]"}]}],"]"}]], "Input"],
+Cell["Change the seed and record the number of successes.", "Text"],
+Cell["My extension", "Section"],
+Cell["Use a new input cell below. Keep the original example for comparison.", "Text"],
+Cell[BoxData[RowBox[{"{","}"}]], "Input"],
+Cell["Evidence", "Section"],
+Cell["Describe your settings, a small calculation by hand, and a labeled result. Explain one change in words.", "Text"],
+Cell["Modeling journal", "Section"],
+Cell["Report I \:00b7 Keep the horizon, success probability and source fixed. Compare two network structures. Supply a frequency table, a measure of center and an exception to any claim about a typical run. Record enough settings to reproduce the experiment.", "Text"],
+Cell["What did you revise and what remains uncertain?", "Text"]
+},StyleDefinitions->"Default.nb"]
