@@ -27,6 +27,9 @@ def enrich(L):
   aim,pages,extra=data[x['k']]
   x.update(aim=aim,pages=pages,record=[a for a in records if a['ch']==x['i']])
   x['cells']+=extra
+  if x['k']=='traits':
+   printed=get('classdata.json').strip().replace('[','{').replace(']','}')
+   x['cells'].append(('Reproduce the printed Week 2 table','Module[{p = '+printed+',flags},flags = Map[Function[r,First[r]>0.6],p];{MatrixForm[p],MatrixPlot[p,Mesh->True],Part[p,5],Pick[Range[15],flags,True],Count[flags,True]/Length[p]}]','The printed precision gives rows 1, 2, 8 and 14. Compare their fraction with a fresh draw.'))
   if x['k']=='life':
    x['try']='Check the block, blinker and glider. Make a prediction for the R seed and the same seed without its center. Use the paired view to compare population and enclosing area at the five classroom times.'
    x['task']='Mini Project 3 · Compare the original R and its four-cell variant at 0, 4, 20, 40 and 80. Capture the paired table. Use snapshots and a labeled metric plot to explain a global pattern. For a separate threshold experiment keep the initial seed fixed and allow births at 6 as well as 3.'
@@ -34,6 +37,22 @@ def enrich(L):
   if x['k']=='traits':x['try']='Begin with the saved Week 2 sample. Compare a running sample with a new table for each size up to 2,000. Change the test while keeping the five columns together.'
   if x['k']=='society':x['note']='The original nine lists are shown with their exact classroom labels in the experiment and in the source record. They are artificial categories. A marked education entry becomes unassigned in the optional consistency check. Neither the flag nor its repair was in the classroom generator.'
   if x['k']=='rules':x['try']='Try the six triangles, then the printout’s 201 triangles. Compare the trajectories starting just below and above 0.5. The initial value is included at step zero.'
+def appendices(x):
+ groups=[]
+ def fold(rows):
+  groups.append('Cell[CellGroupData[{\n'+',\n'.join(rows)+'\n},Closed]]')
+ for a in x['record']:
+  copies=[text('Classroom record / '+a['file'],'Section'),text('Original input boxes in reading order. These display cells preserve the exploratory work. Use the edited inputs above for evaluation.')]
+  for t in a['entries']:
+   copies.append(text(t[1]) if t[0]=='text' else 'Cell['+t[2]+', "DisplayFormula", Evaluatable->False]')
+  fold(copies)
+ if x['k'] in panels:
+  k=x['k']
+  copies=[text('Complete workshop / '+str(len(panels[k]))+' blocks','Section'),text('This reading copy preserves the original sequence. Copy each block into a new input cell and evaluate the blocks in order in a fresh notebook. You can also open records/'+k+'.wl. The last block is optional and writes files. Review filenames and choose a new folder before saving.')]
+  for i,(label,code) in enumerate(zip(panels[k],workshops[k],strict=True)):
+   copies.extend([text(str(i+1)+' / '+label,'Subsection'),text(code,'Program')])
+  fold(copies)
+ return groups
 def record_files(L,N,out):
  files=[];guide=['# Seminar source record','','The nine classroom notebooks are preserved here in reading order as display copies. Each includes all substantive input boxes and instructional text, including exploratory calculations. Session identifiers, blank cells, window settings, cached output and evaluation history are omitted. Use the paired class notebook for the edited runnable examples. The ebook includes a readable transcription of each record.','','| Original | Chapter | Input cells | Text cells | Reader |','| --- | --- | ---: | ---: | --- |']
  for a in records:
@@ -73,7 +92,7 @@ def original(x,raw):
    if ent[0]=='code':
     n+=1;cells+=codebox('Input '+str(n),ent[1],copy=False)
    else:cells+='<p class="record-prose">'+e(ent[1])+'</p>'
-  s+=f'''<details class="record"><summary>{e(a['file'])} · {n} inputs</summary><p class="small">Reading copy of the class work, including intermediate attempts. Matrices and powers are written in linear form. Use the edited examples above for calculations.</p><a href="{raw}class-notebooks/records/{a['key']}.nb">Original input boxes · .nb ↓</a>{cells}</details>'''
+  s+=f'''<details class="record"><summary>{e(a['file'])} · {n} input{"s" if n!=1 else ""}</summary><p class="small">Reading copy of the class work, including intermediate attempts. Matrices and powers are written in linear form. Use the edited examples above for calculations.</p><a href="{raw}class-notebooks/records/{a['key']}.nb">Original input boxes · .nb ↓</a>{cells}</details>'''
  if x['k'] in panels:
   key=x['k']
   rows=''.join(codebox(str(i+1)+' · '+title,code,'Only run this block after choosing a safe destination. Existing files with the same names may be replaced.' if i==len(panels[key])-1 else '') for i,(title,code) in enumerate(zip(panels[key],workshops[key])))
@@ -114,7 +133,7 @@ def lesson(x,L,raw,repo,format_wl):
 <details><summary>Read the explanation</summary><p>{e(x['answer'])}</p></details></section>
 <section class="workbook" tabindex="-1"><span class="kicker">{e(x['source'])}</span><h2>Back to the notebook</h2><p>Open a copy in Mathematica or Wolfram Cloud. Press Shift+Enter to run one input. Compare the rules and the distributions across tools. Random draws can differ.</p>
 <div class="actions"><a href="{raw}class-notebooks/starters/{st}.nb">Starter .nb ↓</a><a href="{raw}class-notebooks/{st}.nb">Class notebook .nb ↓</a><a href="{repo}/blob/main/class-notebooks/{st}.wl">Source .wl</a></div>
-<details class="worked-code"><summary>Edited Wolfram examples · {len(x['cells'])} calculations</summary>{cells}</details>{original(x,raw)}</section>
+<details class="worked-code"><summary>Edited Wolfram examples · {len(x['cells'])} calculation{"s" if len(x['cells'])!=1 else ""}</summary>{cells}</details>{original(x,raw)}</section>
 <section class="notes" tabindex="-1"><span class="kicker">Write it down</span><h2>Modeling journal</h2><p class="assignment">{e(x['task'])}</p><label>Prediction, evidence and revision<textarea autocomplete="off" placeholder="I expected …  I checked …  I would change …"></textarea></label>
 <p class="small">Notes stay in this open tab. Download them before closing or reloading. Nothing is submitted.</p><div class="actions"><button class="save">Download all notes</button><span class="notice" role="status"></span></div></section></div>
 <nav class="ends" aria-label="Chapter navigation"><a href="{back[0]}">← {e(back[1])}</a><a href="#sd-index">Contents</a><a href="{nxt[0]}">{e(nxt[1])} →</a></nav></article>'''

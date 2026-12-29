@@ -33,10 +33,463 @@ Cell["Change equal to True and keep seed 42. Compare the two histories. The last
 Cell["Follow a payment through the pool", "Section"],
 Cell[BoxData[RowBox[{"Module","[",RowBox[{RowBox[{"{",RowBox[{"w","=",RowBox[{"{",RowBox[{"80",",","150"}],"}"}],",","b",",","pool",",","weights"}],"}"}],",","b","=","w","+",RowBox[{"{",RowBox[{"-","2",",","2"}],"}"}],";","pool","=","0.012","*",RowBox[{"Total","[","b","]"}],"+","0.015","*",RowBox[{"Total","[","w","]"}],";","b","=","0.988","*","b",";","weights","=",RowBox[{"{",RowBox[{"0.6",",","1.5","+","0.01","*",RowBox[{"Last","[","b","]"}]}],"}"}],";",RowBox[{"{",RowBox[{"b",",","pool",",","weights",",","b","+","pool","*","weights","/",RowBox[{"Total","[","weights","]"}],",","b","+","pool","/","2"}],"}"}]}],"]"}]], "Input"],
 Cell["Compare individual balances before rounding. Both allocations have the same total.", "Text"],
+Cell["Replay the network with the original visual encoding", "Section"],
+Cell[BoxData[RowBox[{"BlockRandom","[",RowBox[{RowBox[{"SeedRandom","[","42","]"}],";",RowBox[{"Module","[",RowBox[{RowBox[{"{",RowBox[{"n","=","100",",","g",",","w0",",","adj",",","role",",","flow",",","step",",","h",",","growth","=","0.015",",","equal","=","False",",","pos",",","edges",",","maxW"}],"}"}],",","g","=",RowBox[{"RandomGraph","[",RowBox[{"{",RowBox[{"n",",","230"}],"}"}],"]"}],";","adj","=",RowBox[{"Table","[",RowBox[{RowBox[{"AdjacencyList","[",RowBox[{"g",",","i"}],"]"}],",",RowBox[{"{",RowBox[{"i",",","n"}],"}"}]}],"]"}],";","w0","=",RowBox[{"RandomVariate","[",RowBox[{RowBox[{"LogNormalDistribution","[",RowBox[{"4.5",",","0.45"}],"]"}],",","n"}],"]"}],";","role","=",RowBox[{"Function","[",RowBox[{RowBox[{"{",RowBox[{"w",",","t"}],"}"}],",",RowBox[{"Map","[",RowBox[{RowBox[{"Function","[",RowBox[{"z",",",RowBox[{"Which","[",RowBox[{"z",">=","230","*",RowBox[{"(",RowBox[{"1","+","growth"}],")"}],"^","t",",","3",",","z",">=","115","*",RowBox[{"(",RowBox[{"1","+","growth"}],")"}],"^","t",",","2",",","True",",","1"}],"]"}]}],"]"}],",","w"}],"]"}]}],"]"}],";","flow","=",RowBox[{"Function","[",RowBox[{RowBox[{"{",RowBox[{"a",",","b",",","x",",","y"}],"}"}],",",RowBox[{"Which","[",RowBox[{"a","==","b",",","0.01","*",RowBox[{"(",RowBox[{"y","-","x"}],")"}],",","a",">","b",",","-",RowBox[{"flow","[",RowBox[{"b",",","a",",","y",",","x"}],"]"}],",","b","==","2",",","-",RowBox[{"Min","[",RowBox[{"0.025","*","x",",","2.5"}],"]"}],",","a","==","1",",","-",RowBox[{"Min","[",RowBox[{"0.045","*","x",",","4"}],"]"}],",","True",",","-",RowBox[{"Min","[",RowBox[{"0.035","*","x",",","3.5"}],"]"}]}],"]"}]}],"]"}],";","step","=",RowBox[{"Function","[",RowBox[{"state",",",RowBox[{"Module","[",RowBox[{RowBox[{"{",RowBox[{"w","=",RowBox[{"First","[","state","]"}],",","t","=",RowBox[{"Part","[",RowBox[{"state",",","2"}],"]"}],",","r",",","d",",","raw",",","b",",","pool",",","weights",",","floor"}],"}"}],",","r","=",RowBox[{"role","[",RowBox[{"w",",","t"}],"]"}],";","d","=",RowBox[{"Table","[",RowBox[{RowBox[{"Total","[",RowBox[{"Table","[",RowBox[{RowBox[{"flow","[",RowBox[{RowBox[{"Part","[",RowBox[{"r",",","i"}],"]"}],",",RowBox[{"Part","[",RowBox[{"r",",","j"}],"]"}],",",RowBox[{"Part","[",RowBox[{"w",",","i"}],"]"}],",",RowBox[{"Part","[",RowBox[{"w",",","j"}],"]"}]}],"]"}],",",RowBox[{"{",RowBox[{"j",",",RowBox[{"Part","[",RowBox[{"adj",",","i"}],"]"}]}],"}"}]}],"]"}],"]"}],",",RowBox[{"{",RowBox[{"i",",","n"}],"}"}]}],"]"}],";","raw","=","w","+","d",";","b","=",RowBox[{"Map","[",RowBox[{RowBox[{"Function","[",RowBox[{"z",",",RowBox[{"Max","[",RowBox[{"0",",","z"}],"]"}]}],"]"}],",","raw"}],"]"}],";","floor","=",RowBox[{"Total","[","b","]"}],"-",RowBox[{"Total","[","raw","]"}],";","pool","=","0.012","*",RowBox[{"Total","[","b","]"}],"+","growth","*",RowBox[{"Total","[","w","]"}],";","b","=","0.988","*","b",";","weights","=",RowBox[{"If","[",RowBox[{"equal",",",RowBox[{"ConstantArray","[",RowBox[{"1",",","n"}],"]"}],",",RowBox[{"Table","[",RowBox[{RowBox[{"Switch","[",RowBox[{RowBox[{"Part","[",RowBox[{"r",",","i"}],"]"}],",","1",",","0.6",",","2",",","1.5","+","0.01","*",RowBox[{"Part","[",RowBox[{"b",",","i"}],"]"}],",","3",",","3","+","0.04","*",RowBox[{"Part","[",RowBox[{"b",",","i"}],"]"}]}],"]"}],",",RowBox[{"{",RowBox[{"i",",","n"}],"}"}]}],"]"}]}],"]"}],";",RowBox[{"{",RowBox[{"b","+","pool","*","weights","/",RowBox[{"Total","[","weights","]"}],",","t","+","1",",","floor"}],"}"}]}],"]"}]}],"]"}],";","h","=",RowBox[{"NestList","[",RowBox[{"step",",",RowBox[{"{",RowBox[{"w0",",","0",",","0"}],"}"}],",","100"}],"]"}],";","pos","=","20","*",RowBox[{"Map","[",RowBox[{"Rescale",",",RowBox[{"Transpose","[",RowBox[{"GraphEmbedding","[",RowBox[{"g",",","\"SpringElectricalEmbedding\""}],"]"}],"]"}]}],"]"}],";","pos","=",RowBox[{"Transpose","[","pos","]"}],";","edges","=",RowBox[{"Map","[",RowBox[{RowBox[{"Function","[",RowBox[{"e",",",RowBox[{"Line","[",RowBox[{"Part","[",RowBox[{"pos",",",RowBox[{"Apply","[",RowBox[{"List",",","e"}],"]"}]}],"]"}],"]"}]}],"]"}],",",RowBox[{"EdgeList","[","g","]"}]}],"]"}],";","maxW","=",RowBox[{"Max","[",RowBox[{"Flatten","[",RowBox[{"Part","[",RowBox[{"h",",","All",",","1"}],"]"}],"]"}],"]"}],";",RowBox[{"Manipulate","[",RowBox[{RowBox[{"Module","[",RowBox[{RowBox[{"{",RowBox[{"w","=",RowBox[{"Part","[",RowBox[{"h",",","k","+","1",",","1"}],"]"}],",","r",",","radii",",","colors"}],"}"}],",","r","=",RowBox[{"role","[",RowBox[{"w",",","k"}],"]"}],";","radii","=",RowBox[{"Map","[",RowBox[{RowBox[{"Function","[",RowBox[{"x",",",RowBox[{"Rescale","[",RowBox[{RowBox[{"Sqrt","[",RowBox[{"x","+","10"}],"]"}],",",RowBox[{"{",RowBox[{RowBox[{"Sqrt","[","10","]"}],",",RowBox[{"Sqrt","[",RowBox[{"maxW","+","10"}],"]"}]}],"}"}],",",RowBox[{"{",RowBox[{"0.035",",","0.45"}],"}"}]}],"]"}]}],"]"}],",","w"}],"]"}],";","colors","=",RowBox[{"{",RowBox[{RowBox[{"RGBColor","[",RowBox[{"0.9",",","0.25",",","0.2"}],"]"}],",",RowBox[{"RGBColor","[",RowBox[{"0.2",",","0.55",",","0.9"}],"]"}],",",RowBox[{"RGBColor","[",RowBox[{"0.1",",","0.85",",","0.3"}],"]"}]}],"}"}],";",RowBox[{"Graphics","[",RowBox[{RowBox[{"{",RowBox[{RowBox[{"{",RowBox[{"LightGray",",","Thin",",","edges"}],"}"}],",",RowBox[{"Table","[",RowBox[{RowBox[{"{",RowBox[{RowBox[{"Part","[",RowBox[{"colors",",",RowBox[{"Part","[",RowBox[{"r",",","i"}],"]"}]}],"]"}],",",RowBox[{"EdgeForm","[","Black","]"}],",",RowBox[{"Disk","[",RowBox[{RowBox[{"Part","[",RowBox[{"pos",",","i"}],"]"}],",",RowBox[{"Part","[",RowBox[{"radii",",","i"}],"]"}]}],"]"}],",",RowBox[{"Which","[",RowBox[{RowBox[{"Part","[",RowBox[{"r",",","i"}],"]"}],"==","3","&&",RowBox[{"Part","[",RowBox[{"radii",",","i"}],"]"}],">","0.055",",",RowBox[{"{",RowBox[{"Yellow",",",RowBox[{"Disk","[",RowBox[{RowBox[{"Part","[",RowBox[{"pos",",","i"}],"]"}],",","0.28","*",RowBox[{"Part","[",RowBox[{"radii",",","i"}],"]"}]}],"]"}]}],"}"}],",",RowBox[{"Part","[",RowBox[{"r",",","i"}],"]"}],"==","2","&&",RowBox[{"Part","[",RowBox[{"radii",",","i"}],"]"}],">","0.055",",",RowBox[{"{",RowBox[{"White",",",RowBox[{"Disk","[",RowBox[{RowBox[{"Part","[",RowBox[{"pos",",","i"}],"]"}],",","0.22","*",RowBox[{"Part","[",RowBox[{"radii",",","i"}],"]"}]}],"]"}]}],"}"}],",","True",",","Nothing"}],"]"}]}],"}"}],",",RowBox[{"{",RowBox[{"i",",","n"}],"}"}]}],"]"}]}],"}"}],",","PlotRange","->","All",",","PlotRangePadding","->","0.5",",","ImageSize","->","560",",","PlotLabel","->",RowBox[{"Column","[",RowBox[{"{",RowBox[{RowBox[{"Row","[",RowBox[{"{",RowBox[{"\"t = \"",",","k",",","\"   Workers \"",",",RowBox[{"Count","[",RowBox[{"r",",","1"}],"]"}],",","\"   Middle \"",",",RowBox[{"Count","[",RowBox[{"r",",","2"}],"]"}],",","\"   Owners \"",",",RowBox[{"Count","[",RowBox[{"r",",","3"}],"]"}]}],"}"}],"]"}],",",RowBox[{"Row","[",RowBox[{"{",RowBox[{"\"Total \"",",",RowBox[{"Round","[",RowBox[{RowBox[{"Total","[","w","]"}],",","0.1"}],"]"}],",","\"   Owner cutoff \"",",",RowBox[{"Round","[",RowBox[{"230","*",RowBox[{"(",RowBox[{"1","+","growth"}],")"}],"^","k",",","0.1"}],"]"}]}],"}"}],"]"}]}],"}"}],"]"}]}],"]"}]}],"]"}],",",RowBox[{"{",RowBox[{"k",",","0",",","100",",","1"}],"}"}],",","SaveDefinitions","->","True"}],"]"}]}],"]"}]}],"]"}]], "Input"],
+Cell["The graph keeps one layout across 101 frames. The largest balance in the entire history fixes the scale of all disks. A white or yellow center marks a middle agent or an owner when the disk is large enough.", "Text"],
 Cell["Check your reasoning", "Section"],
 Cell["If two workers start with 80 and 100 and have only each other as neighbors, what are their balances just after exchange?", "Text"],
 Cell["Take one percent of the gap and move it from the larger to the smaller balance. Stop before the drain.", "Text"],
 Cell["The transfer is 0.2, leaving 80.2 and 99.8. The sum stays 180. With 1.5% growth and no floor correction the full step ends at 182.7 in total, independent of pool weights.", "Text"],
+Cell["Open the following cell groups for the original classroom work.", "Text"],
+Cell[CellGroupData[{
+Cell["Classroom record / dist.nb", "Section"],
+Cell["Original input boxes in reading order. These display cells preserve the exploratory work. Use the edited inputs above for evaluation.", "Text"],
+Cell["this is an an incredibly simplified simulation on wealth growth and ineqaulity", "Text"],
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", "Setup", "*)"}], 
+  RowBox[{
+   RowBox[{
+    RowBox[{"SeedRandom", "[", "42", "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"n", "=", "100"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"steps", "=", "100"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"g", "=", 
+     RowBox[{"RandomGraph", "[", 
+      RowBox[{"{", 
+       RowBox[{"n", ",", "230"}], "}"}], "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"adj", "=", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"AdjacencyList", "[", 
+        RowBox[{"g", ",", "#"}], "]"}], "&"}], "/@", 
+      RowBox[{"Range", "[", "n", "]"}]}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"edges", "=", 
+     RowBox[{
+      RowBox[{"EdgeList", "[", "g", "]"}], "/.", " ", 
+      RowBox[{
+       RowBox[{"UndirectedEdge", "[", 
+        RowBox[{"a_", ",", "b_"}], "]"}], ":>", 
+       RowBox[{"{", 
+        RowBox[{"a", ",", "b"}], "}"}]}]}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"pos", "=", 
+     RowBox[{"GraphEmbedding", "[", 
+      RowBox[{"g", ",", "\"\<SpringElectricalEmbedding\>\""}], "]"}]}], ";"}],
+    "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"wealth0", "=", 
+     RowBox[{"RandomVariate", "[", 
+      RowBox[{
+       RowBox[{"LogNormalDistribution", "[", 
+        RowBox[{"4.5", ",", "0.45"}], "]"}], ",", "n"}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"baseMiddle0", "=", "115.0"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"baseOwner0", "=", "230.0"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"moneyGrowth", "=", "0.015"}], ";"}], "      ", 
+   RowBox[{"(*", 
+    RowBox[{"1.5", "%", " ", "slow", " ", "economy", " ", "growth"}], "*)"}], 
+   "\n", 
+   RowBox[{
+    RowBox[{"livingDrain", "=", "0.012"}], ";"}], "      ", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"1.2", "%", " ", "cost"}], "-", "of", "-", 
+     RowBox[{"living", " ", "drain"}]}], "*)"}], "\n", "\[IndentingNewLine]", 
+   
+   RowBox[{
+    RowBox[{
+     RowBox[{"getRole", "[", 
+      RowBox[{"w_", ",", "t_"}], "]"}], ":=", 
+     RowBox[{"With", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"scale", "=", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"1", "+", "moneyGrowth"}], ")"}], "^", "t"}]}], "}"}], ",", 
+       RowBox[{"Which", "[", 
+        RowBox[{
+         RowBox[{"w", ">=", 
+          RowBox[{"baseOwner0", "*", "scale"}]}], ",", "3", ",", 
+         RowBox[{"w", ">=", 
+          RowBox[{"baseMiddle0", "*", "scale"}]}], ",", "2", ",", "True", ",",
+          "1"}], "]"}]}], "]"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"roles0", "=", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"getRole", "[", 
+        RowBox[{"#", ",", "0"}], "]"}], "&"}], "/@", "wealth0"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{"Simulation", " ", "step"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"step", "[", 
+      RowBox[{"{", 
+       RowBox[{"w_", ",", "r_", ",", "t_"}], "}"}], "]"}], ":=", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+        "newW", ",", "newR", ",", "transfers", ",", "drain", ",", "weights", ",",
+          "growthPool"}], "}"}], ",", 
+       RowBox[{
+        RowBox[{"transfers", "=", 
+         RowBox[{"Table", "[", 
+          RowBox[{
+           RowBox[{"Total", "[", 
+            RowBox[{
+             RowBox[{"Function", "[", 
+              RowBox[{"nbr", ",", 
+               RowBox[{"Which", "[", 
+                RowBox[{
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{"r", "[", 
+                    RowBox[{"[", "i", "]"}], "]"}], "==", "1"}], "&&", 
+                  RowBox[{
+                   RowBox[{"r", "[", 
+                    RowBox[{"[", "nbr", "]"}], "]"}], "==", "2"}]}], ",", 
+                 RowBox[{"-", 
+                  RowBox[{"Min", "[", 
+                   RowBox[{
+                    RowBox[{
+                    RowBox[{"w", "[", 
+                    RowBox[{"[", "i", "]"}], "]"}], "*", "0.025"}], ",", 
+                    "2.5"}], "]"}]}], ",", 
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{"r", "[", 
+                    RowBox[{"[", "i", "]"}], "]"}], "==", "2"}], "&&", 
+                  RowBox[{
+                   RowBox[{"r", "[", 
+                    RowBox[{"[", "nbr", "]"}], "]"}], "==", "1"}]}], ",", 
+                 RowBox[{"Min", "[", 
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{"w", "[", 
+                    RowBox[{"[", "nbr", "]"}], "]"}], "*", "0.025"}], ",", 
+                   "2.5"}], "]"}], ",", 
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{"r", "[", 
+                    RowBox[{"[", "i", "]"}], "]"}], "==", "1"}], "&&", 
+                  RowBox[{
+                   RowBox[{"r", "[", 
+                    RowBox[{"[", "nbr", "]"}], "]"}], "==", "3"}]}], ",", 
+                 RowBox[{"-", 
+                  RowBox[{"Min", "[", 
+                   RowBox[{
+                    RowBox[{
+                    RowBox[{"w", "[", 
+                    RowBox[{"[", "i", "]"}], "]"}], "*", "0.045"}], ",", 
+                    "4.0"}], "]"}]}], ",", 
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{"r", "[", 
+                    RowBox[{"[", "i", "]"}], "]"}], "==", "3"}], "&&", 
+                  RowBox[{
+                   RowBox[{"r", "[", 
+                    RowBox[{"[", "nbr", "]"}], "]"}], "==", "1"}]}], ",", 
+                 RowBox[{"Min", "[", 
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{"w", "[", 
+                    RowBox[{"[", "nbr", "]"}], "]"}], "*", "0.045"}], ",", 
+                   "4.0"}], "]"}], ",", 
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{"r", "[", 
+                    RowBox[{"[", "i", "]"}], "]"}], "==", "2"}], "&&", 
+                  RowBox[{
+                   RowBox[{"r", "[", 
+                    RowBox[{"[", "nbr", "]"}], "]"}], "==", "3"}]}], ",", 
+                 RowBox[{"-", 
+                  RowBox[{"Min", "[", 
+                   RowBox[{
+                    RowBox[{
+                    RowBox[{"w", "[", 
+                    RowBox[{"[", "i", "]"}], "]"}], "*", "0.035"}], ",", 
+                    "3.5"}], "]"}]}], ",", 
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{"r", "[", 
+                    RowBox[{"[", "i", "]"}], "]"}], "==", "3"}], "&&", 
+                  RowBox[{
+                   RowBox[{"r", "[", 
+                    RowBox[{"[", "nbr", "]"}], "]"}], "==", "2"}]}], ",", 
+                 RowBox[{"Min", "[", 
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{"w", "[", 
+                    RowBox[{"[", "nbr", "]"}], "]"}], "*", "0.035"}], ",", 
+                   "3.5"}], "]"}], ",", 
+                 RowBox[{
+                  RowBox[{"r", "[", 
+                   RowBox[{"[", "i", "]"}], "]"}], "==", 
+                  RowBox[{"r", "[", 
+                   RowBox[{"[", "nbr", "]"}], "]"}]}], ",", 
+                 RowBox[{
+                  RowBox[{"(", 
+                   RowBox[{
+                    RowBox[{"w", "[", 
+                    RowBox[{"[", "nbr", "]"}], "]"}], "-", 
+                    RowBox[{"w", "[", 
+                    RowBox[{"[", "i", "]"}], "]"}]}], ")"}], "*", "0.01"}], ",",
+                  "True", ",", "0.0"}], "]"}]}], "]"}], "/@", 
+             RowBox[{"adj", "[", 
+              RowBox[{"[", "i", "]"}], "]"}]}], "]"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"i", ",", "n"}], "}"}]}], "]"}]}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"newW", "=", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"Max", "[", 
+            RowBox[{"#", ",", "0.0"}], "]"}], "&"}], "/@", 
+          RowBox[{"(", 
+           RowBox[{"w", "+", "transfers"}], ")"}]}]}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"drain", "=", 
+         RowBox[{"newW", "*", "livingDrain"}]}], ";", "\[IndentingNewLine]", 
+        RowBox[{"newW", "=", 
+         RowBox[{"newW", "-", "drain"}]}], ";", "\[IndentingNewLine]", 
+        RowBox[{"weights", "=", 
+         RowBox[{"Table", "[", 
+          RowBox[{
+           RowBox[{"Switch", "[", 
+            RowBox[{
+             RowBox[{"r", "[", 
+              RowBox[{"[", "i", "]"}], "]"}], ",", "3", ",", 
+             RowBox[{"3.0", "+", 
+              RowBox[{"0.04", "*", 
+               RowBox[{"newW", "[", 
+                RowBox[{"[", "i", "]"}], "]"}]}]}], ",", "2", ",", 
+             RowBox[{"1.5", "+", 
+              RowBox[{"0.01", "*", 
+               RowBox[{"newW", "[", 
+                RowBox[{"[", "i", "]"}], "]"}]}]}], ",", "1", ",", "0.6"}], 
+            "]"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"i", ",", "n"}], "}"}]}], "]"}]}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"growthPool", "=", 
+         RowBox[{
+          RowBox[{"Total", "[", "drain", "]"}], "+", 
+          RowBox[{
+           RowBox[{"Total", "[", "w", "]"}], "*", "moneyGrowth"}]}]}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"newW", "=", 
+         RowBox[{"newW", "+", 
+          RowBox[{"growthPool", "*", 
+           RowBox[{"Normalize", "[", 
+            RowBox[{"weights", ",", "Total"}], "]"}]}]}]}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"newR", "=", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"getRole", "[", 
+            RowBox[{"#", ",", 
+             RowBox[{"t", "+", "1"}]}], "]"}], "&"}], "/@", "newW"}]}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"{", 
+         RowBox[{"newW", ",", "newR", ",", 
+          RowBox[{"t", "+", "1"}]}], "}"}]}]}], "]"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"history", "=", 
+     RowBox[{"NestList", "[", 
+      RowBox[{"step", ",", 
+       RowBox[{"{", 
+        RowBox[{"wealth0", ",", "roles0", ",", "0"}], "}"}], ",", "steps"}], 
+      "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"maxW", "=", 
+     RowBox[{"Max", "[", 
+      RowBox[{"history", "[", 
+       RowBox[{"[", 
+        RowBox[{"All", ",", "1"}], "]"}], "]"}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", "Visualization", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"Manipulate", "[", 
+    RowBox[{
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+        "w", ",", "r", ",", "stepIdx", ",", "radii", ",", "colors", ",", 
+         "curMid", ",", "curOwn", ",", "totW"}], "}"}], ",", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"w", ",", "r", ",", "stepIdx"}], "}"}], "=", 
+         RowBox[{"history", "[", 
+          RowBox[{"[", 
+           RowBox[{"t", "+", "1"}], "]"}], "]"}]}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"curMid", "=", 
+         RowBox[{"Round", "[", 
+          RowBox[{
+           RowBox[{"baseMiddle0", "*", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{"1", "+", "moneyGrowth"}], ")"}], "^", "t"}]}], ",", 
+           "0.1"}], "]"}]}], ";", "\[IndentingNewLine]", 
+        RowBox[{"curOwn", "=", 
+         RowBox[{"Round", "[", 
+          RowBox[{
+           RowBox[{"baseOwner0", "*", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{"1", "+", "moneyGrowth"}], ")"}], "^", "t"}]}], ",", 
+           "0.1"}], "]"}]}], ";", "\[IndentingNewLine]", 
+        RowBox[{"totW", "=", 
+         RowBox[{"Round", "[", 
+          RowBox[{
+           RowBox[{"Total", "[", "w", "]"}], ",", "0.1"}], "]"}]}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"radii", "=", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"Rescale", "[", 
+            RowBox[{
+             RowBox[{"Sqrt", "[", 
+              RowBox[{
+               RowBox[{"Max", "[", 
+                RowBox[{"#", ",", "0"}], "]"}], "+", "10.0"}], "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"Sqrt", "[", "10.0", "]"}], ",", 
+               RowBox[{"Sqrt", "[", 
+                RowBox[{"maxW", "+", "10.0"}], "]"}]}], "}"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"0.035", ",", "0.45"}], "}"}]}], "]"}], "&"}], "/@", 
+          "w"}]}], ";", "\[IndentingNewLine]", 
+        RowBox[{"colors", "=", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"Switch", "[", 
+            RowBox[{"#", ",", "1", ",", 
+             RowBox[{"RGBColor", "[", 
+              RowBox[{"0.9", ",", "0.25", ",", "0.2"}], "]"}], ",", "2", ",", 
+             
+             RowBox[{"RGBColor", "[", 
+              RowBox[{"0.2", ",", "0.55", ",", "0.9"}], "]"}], ",", "3", ",", 
+             
+             RowBox[{"RGBColor", "[", 
+              RowBox[{"0.1", ",", "0.85", ",", "0.3"}], "]"}]}], "]"}], "&"}],
+           "/@", "r"}]}], ";", "\[IndentingNewLine]", 
+        RowBox[{"Graphics", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"GrayLevel", "[", "0.85", "]"}], ",", "Thin", ",", 
+              RowBox[{
+               RowBox[{
+                RowBox[{"Line", "[", 
+                 RowBox[{"pos", "[", 
+                  RowBox[{"[", "#", "]"}], "]"}], "]"}], "&"}], "/@", 
+               "edges"}]}], "}"}], ",", 
+            RowBox[{"Table", "[", 
+             RowBox[{
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{"colors", "[", 
+                 RowBox[{"[", "i", "]"}], "]"}], ",", 
+                RowBox[{"EdgeForm", "[", "Black", "]"}], ",", 
+                RowBox[{"Disk", "[", 
+                 RowBox[{
+                  RowBox[{"pos", "[", 
+                   RowBox[{"[", "i", "]"}], "]"}], ",", 
+                  RowBox[{"radii", "[", 
+                   RowBox[{"[", "i", "]"}], "]"}]}], "]"}], ",", 
+                RowBox[{"Which", "[", 
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{"r", "[", 
+                    RowBox[{"[", "i", "]"}], "]"}], "==", "3"}], "&&", 
+                   RowBox[{
+                    RowBox[{"radii", "[", 
+                    RowBox[{"[", "i", "]"}], "]"}], ">", "0.055"}]}], ",", 
+                  RowBox[{"{", 
+                   RowBox[{"Yellow", ",", 
+                    RowBox[{"Disk", "[", 
+                    RowBox[{
+                    RowBox[{"pos", "[", 
+                    RowBox[{"[", "i", "]"}], "]"}], ",", 
+                    RowBox[{
+                    RowBox[{"radii", "[", 
+                    RowBox[{"[", "i", "]"}], "]"}], "*", "0.28"}]}], "]"}]}], 
+                   "}"}], ",", 
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{"r", "[", 
+                    RowBox[{"[", "i", "]"}], "]"}], "==", "2"}], "&&", 
+                   RowBox[{
+                    RowBox[{"radii", "[", 
+                    RowBox[{"[", "i", "]"}], "]"}], ">", "0.055"}]}], ",", 
+                  RowBox[{"{", 
+                   RowBox[{"White", ",", 
+                    RowBox[{"Disk", "[", 
+                    RowBox[{
+                    RowBox[{"pos", "[", 
+                    RowBox[{"[", "i", "]"}], "]"}], ",", 
+                    RowBox[{
+                    RowBox[{"radii", "[", 
+                    RowBox[{"[", "i", "]"}], "]"}], "*", "0.22"}]}], "]"}]}], 
+                   "}"}], ",", "True", ",", "Nothing"}], "]"}]}], "}"}], ",", 
+              
+              RowBox[{"{", 
+               RowBox[{"i", ",", "n"}], "}"}]}], "]"}]}], "}"}], ",", 
+          RowBox[{"PlotRange", "->", "All"}], ",", 
+          RowBox[{"PlotRangePadding", "->", "0.5"}], ",", 
+          RowBox[{"ImageSize", "->", "560"}], ",", 
+          RowBox[{"PlotLabel", "->", 
+           RowBox[{"Style", "[", 
+            RowBox[{
+             RowBox[{"Column", "[", 
+              RowBox[{
+               RowBox[{"{", 
+                RowBox[{
+                 RowBox[{"Row", "[", 
+                  RowBox[{"{", 
+                   
+                   RowBox[{"\"\<t = \>\"", ",", "t", 
+                    ",", "\"\<   |   Workers: \>\"", ",", 
+                    RowBox[{"Count", "[", 
+                    RowBox[{"r", ",", "1"}], "]"}], 
+                    ",", "\"\<   |   Middle: \>\"", ",", 
+                    RowBox[{"Count", "[", 
+                    RowBox[{"r", ",", "2"}], "]"}], 
+                    ",", "\"\<   |   Owners: \>\"", ",", 
+                    RowBox[{"Count", "[", 
+                    RowBox[{"r", ",", "3"}], "]"}]}], "}"}], "]"}], ",", 
+                 RowBox[{"Row", "[", 
+                  RowBox[{"{", 
+                   
+                   RowBox[{"\"\<Total Wealth: $\>\"", ",", "totW", 
+                    ",", "\"\<   |   Owner Bar: $\>\"", ",", "curOwn"}], 
+                   "}"}], "]"}]}], "}"}], ",", "Center"}], "]"}], ",", "12"}],
+             "]"}]}]}], "]"}]}]}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"t", ",", "0", ",", "\"\<t\>\""}], "}"}], ",", "0", ",", 
+       "steps", ",", "1", ",", 
+       RowBox[{"Appearance", "->", "\"\<Open\>\""}]}], "}"}]}], "]"}], "\n", 
+   "\n", "\n"}]}]], "DisplayFormula", Evaluatable->False]
+},Closed]],
 Cell["Modeling journal", "Section"],
 Cell["Make a histogram for two dates. Report both a share and a total. Explain which change comes from exchange and which comes from pool allocation. Compare roles using the moving cutoffs.", "Text"],
 Cell["What did you revise and what remains uncertain?", "Text"]

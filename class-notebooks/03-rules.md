@@ -111,6 +111,15 @@ Table[MatrixForm[N[Dot[RotationMatrix[k],{1,1}]]],{k,1,100}]
 
 The angle is measured in radians. Check the Euclidean length of any two rows.
 
+## Build the extended parameter table
+
+~~~wolfram
+Module[{v = {{-1,1},{0,2},{1,1}},vf,full = False},vf = Function[{a,n},Graphics[Table[Triangle[Map[Function[p,a^(-k)*Dot[RotationMatrix[k*Pi/n],p]],v]],{k,-100,100}]]];
+  If[full,Table[vf[a,n],{a,1,2,0.01},{n,1,10}],vf[1.2,2]]]
+~~~
+
+Set full to True to produce all 101 rows of 10 pictures. Test one pair first because the complete table draws 203,010 triangles.
+
 ## Check
 
 Does the triangle return to its original state after four turns?

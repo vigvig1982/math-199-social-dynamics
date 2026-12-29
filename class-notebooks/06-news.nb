@@ -35,6 +35,145 @@ Cell["Check your reasoning", "Section"],
 Cell["If two people tell 4 at the same time, how many new people does that add?", "Text"],
 Cell["List the recipients, then remove repeated IDs and anyone already informed.", "Text"],
 Cell["Exactly one. With the bridge present and source 1, the counts are 1, 3, 4, 5, 7, 8. Without it the source can reach only four people, however long we wait.", "Text"],
+Cell["Open the following cell groups for the original classroom work.", "Text"],
+Cell[CellGroupData[{
+Cell["Classroom record / How does information spread.nb", "Section"],
+Cell["Original input boxes in reading order. These display cells preserve the exploratory work. Use the edited inputs above for evaluation.", "Text"],
+Cell["How does information spread?", "Text"],
+Cell[BoxData[
+ RowBox[{"G", "=", 
+  RowBox[{"Graph", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+     "1", ",", "2", ",", "3", ",", "4", ",", "5", ",", "6", ",", "7", ",", 
+      "8"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"1", "\[UndirectedEdge]", "2"}], ",", 
+      RowBox[{"1", "\[UndirectedEdge]", "3"}], ",", 
+      RowBox[{"2", "\[UndirectedEdge]", "4"}], ",", 
+      RowBox[{"3", "\[UndirectedEdge]", "4"}], ",", 
+      RowBox[{"4", "\[UndirectedEdge]", "5"}], ",", 
+      RowBox[{"5", "\[UndirectedEdge]", "6"}], ",", 
+      RowBox[{"5", "\[UndirectedEdge]", "7"}], ",", 
+      RowBox[{"7", "\[UndirectedEdge]", "8"}]}], "}"}], ",", 
+    RowBox[{"VertexLabels", "\[Rule]", "\"\<Name\>\""}]}], "]"}]}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"K", "[", "0", "]"}], "=", 
+  RowBox[{"{", "1", "}"}]}]], "DisplayFormula", Evaluatable->False],
+Cell["This means the first element of the set K[0]", "Text"],
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"K", "[", "0", "]"}], "[", 
+  RowBox[{"[", "1", "]"}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"VertexList", "[", 
+  RowBox[{"NeighborhoodGraph", "[", 
+   RowBox[{"G", ",", 
+    RowBox[{
+     RowBox[{"K", "[", "0", "]"}], "[", 
+     RowBox[{"[", "1", "]"}], "]"}]}], "]"}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"K", "[", "1", "]"}], "=", 
+  RowBox[{"VertexList", "[", 
+   RowBox[{"NeighborhoodGraph", "[", 
+    RowBox[{"G", ",", 
+     RowBox[{
+      RowBox[{"K", "[", "0", "]"}], "[", 
+      RowBox[{"[", "1", "]"}], "]"}]}], "]"}], "]"}]}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"VertexList", "[", 
+    RowBox[{"NeighborhoodGraph", "[", 
+     RowBox[{"G", ",", 
+      RowBox[{
+       RowBox[{"K", "[", "1", "]"}], "[", 
+       RowBox[{"[", "k", "]"}], "]"}]}], "]"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"k", ",", "1", ",", 
+     RowBox[{"Length", "[", 
+      RowBox[{"K", "[", "1", "]"}], "]"}]}], "}"}]}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"K", "[", "j", "]"}], "=", 
+    RowBox[{"Table", "[", 
+     RowBox[{
+      RowBox[{"VertexList", "[", 
+       RowBox[{"NeighborhoodGraph", "[", 
+        RowBox[{"G", ",", 
+         RowBox[{
+          RowBox[{"K", "[", 
+           RowBox[{"j", "-", "1"}], "]"}], "[", 
+          RowBox[{"[", "k", "]"}], "]"}]}], "]"}], "]"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"k", ",", "1", ",", 
+        RowBox[{"Length", "[", 
+         RowBox[{"K", "[", 
+          RowBox[{"j", "-", "1"}], "]"}], "]"}]}], "}"}]}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", "1", ",", 
+     RowBox[{"VertexCount", "[", "G", "]"}]}], "}"}]}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[{
+ RowBox[{"H", "=", 
+  RowBox[{"Graph", "[", 
+   RowBox[{
+    RowBox[{"Table", "[", 
+     RowBox[{"k", ",", 
+      RowBox[{"{", 
+       RowBox[{"k", ",", "1", ",", "300"}], "}"}]}], "]"}], ",", 
+    RowBox[{"Table", "[", 
+     RowBox[{
+      RowBox[{"k", "\[UndirectedEdge]", 
+       RowBox[{"RandomChoice", "[", 
+        RowBox[{"Table", "[", 
+         RowBox[{"k", ",", 
+          RowBox[{"{", 
+           RowBox[{"k", ",", "1", ",", "300"}], "}"}]}], "]"}], "]"}]}], ",", 
+      RowBox[{"{", 
+       RowBox[{"k", ",", "1", ",", "300"}], "}"}]}], "]"}]}], 
+   "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"S", "[", "0", "]"}], "=", 
+   RowBox[{"{", "1", "}"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"S", "[", "1", "]"}], "=", 
+   RowBox[{"VertexList", "[", 
+    RowBox[{"NeighborhoodGraph", "[", 
+     RowBox[{"H", ",", 
+      RowBox[{
+       RowBox[{"S", "[", "0", "]"}], "[", 
+       RowBox[{"[", "1", "]"}], "]"}]}], "]"}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"S", "[", "j", "]"}], "=", 
+    RowBox[{"Table", "[", 
+     RowBox[{
+      RowBox[{"VertexList", "[", 
+       RowBox[{"NeighborhoodGraph", "[", 
+        RowBox[{"H", ",", 
+         RowBox[{
+          RowBox[{"S", "[", 
+           RowBox[{"j", "-", "1"}], "]"}], "[", 
+          RowBox[{"[", "k", "]"}], "]"}]}], "]"}], "]"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"k", ",", "1", ",", 
+        RowBox[{"Length", "[", 
+         RowBox[{"S", "[", 
+          RowBox[{"j", "-", "1"}], "]"}], "]"}]}], "}"}]}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", "1", ",", 
+     RowBox[{"VertexCount", "[", "H", "]"}]}], "}"}]}], "]"}]}], "DisplayFormula", Evaluatable->False]
+},Closed]],
 Cell["Modeling journal", "Section"],
 Cell["Mini Project 2 \:00b7 Show two graphs with the same starting person. Include a labeled table of counts. Explain the first divergence using a specific edge. In Lab 6 add repeated trials for Report I.", "Text"],
 Cell["What did you revise and what remains uncertain?", "Text"]

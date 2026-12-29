@@ -33,6 +33,99 @@ Cell["Check your reasoning", "Section"],
 Cell["Why can the denominator in the return path never vanish after a state update?", "Text"],
 Cell["Find the range of cosine first. Square that interval before taking sine.", "Text"],
 Cell["Every new state lies in [\:22121, 1], so its square lies in [0, 1]. Sine is nonnegative there, which makes 1 + y at least 1.", "Text"],
+Cell["Open the following cell groups for the original classroom work.", "Text"],
+Cell[CellGroupData[{
+Cell["Classroom record / Feedback.nb", "Section"],
+Cell["Original input boxes in reading order. These display cells preserve the exploratory work. Use the edited inputs above for evaluation.", "Text"],
+Cell["What is feedback?\nIn a mathematical model, feedback means that some quantity produced by a system at one stage is used an input that influences the evolution of the system. In a sense a feedback can be viewed as a mechanism that influences the manner in which a system updates itself. \nIn discrete-time formulation, let x_n be the state of a system at time n. Define x_(n+1) = F (x_n, u_n)  and y_n=H(x_n) \nwhere x_n is the state of a system, u_n an input and y_n is the observed output. The system has feedback when the input is determined at least partly by the current or previous output/state. For example suppose that u_n = K(y_n). Substituting this into the evolution equation gives the closed-loop system x_n+1 = F (x_n, K(H(x_n)))", "Text"],
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"x", "[", "0", "]"}], "=", 
+   RowBox[{"RandomReal", "[", 
+    RowBox[{"{", 
+     RowBox[{"0", ",", "1"}], "}"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"u", "[", "0", "]"}], "=", 
+   RowBox[{"RandomReal", "[", 
+    RowBox[{"{", 
+     RowBox[{"0", ",", "1"}], "}"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"StateUpdater", "[", 
+   RowBox[{"a_", ",", "b_"}], "]"}], ":=", 
+  RowBox[{"Cos", "[", 
+   RowBox[{
+    RowBox[{"a", "^", "2"}], "+", 
+    RowBox[{"b", "^", "2"}]}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"x", "[", "1", "]"}], "=", 
+  RowBox[{"StateUpdater", "[", 
+   RowBox[{
+    RowBox[{"x", "[", "0", "]"}], ",", 
+    RowBox[{"u", "[", "0", "]"}]}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Outputer", "[", "t_", "]"}], ":=", 
+  RowBox[{"Sin", "[", 
+   RowBox[{"t", "^", "2"}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"y", "[", "1", "]"}], "=", 
+  RowBox[{"Outputer", "[", 
+   RowBox[{"x", "[", "1", "]"}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Feedback", "[", "s_", "]"}], ":=", 
+  RowBox[{"Cosh", "[", 
+   RowBox[{"s", "/", 
+    RowBox[{"(", 
+     RowBox[{"s", "+", "1"}], ")"}]}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"u", "[", "1", "]"}], "=", 
+  RowBox[{"Feedback", "[", 
+   RowBox[{"y", "[", "1", "]"}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{"Manipulate", "[", 
+  RowBox[{
+   RowBox[{"MatrixForm", "[", 
+    RowBox[{"Table", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"x", "[", "k", "]"}], "=", 
+         RowBox[{"StateUpdater", "[", 
+          RowBox[{
+           RowBox[{"x", "[", 
+            RowBox[{"k", "-", "1"}], "]"}], ",", 
+           RowBox[{"u", "[", 
+            RowBox[{"k", "-", "1"}], "]"}]}], "]"}]}], ",", 
+        RowBox[{
+         RowBox[{"y", "[", "k", "]"}], "=", 
+         RowBox[{"Outputer", "[", 
+          RowBox[{"x", "[", "k", "]"}], "]"}]}], ",", 
+        RowBox[{
+         RowBox[{"u", "[", "k", "]"}], "=", 
+         RowBox[{"Feedback", "[", 
+          RowBox[{"y", "[", "k", "]"}], "]"}]}]}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"k", ",", "2", ",", "n"}], "}"}]}], "]"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"n", ",", "2", ",", "50"}], "}"}]}], 
+  "]"}], "\[IndentingNewLine]"}], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"x", "[", "2", "]"}], "=", 
+  RowBox[{"StateUpdater", "[", 
+   RowBox[{
+    RowBox[{"x", "[", "1", "]"}], ",", 
+    RowBox[{"u", "[", "1", "]"}]}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"y", "[", "2", "]"}], "=", 
+  RowBox[{"Outputer", "[", 
+   RowBox[{"x", "[", "2", "]"}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"u", "[", "2", "]"}], "=", 
+  RowBox[{"Feedback", "[", 
+   RowBox[{"y", "[", "2", "]"}], "]"}]}]}], "DisplayFormula", Evaluatable->False]
+},Closed]],
 Cell["Modeling journal", "Section"],
 Cell["Compare return weights 0, 0.5 and 1 through step 20. Explain why the first state is identical in all three runs and identify when two traces first differ.", "Text"],
 Cell["What did you revise and what remains uncertain?", "Text"]

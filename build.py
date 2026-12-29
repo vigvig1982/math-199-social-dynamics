@@ -54,7 +54,7 @@ def format_wl(s):
  # Break statements where the previous expression has already ended.
  parts=s.split(';')
  return ';\n  '.join(x.strip() for x in parts)
-from src.edition import enrich,record_files,menu,lesson
+from src.edition import enrich,record_files,menu,lesson,appendices
 enrich(L)
 def notebook(x,starter):
  mode='Student investigation' if starter else 'Class notebook'
@@ -73,6 +73,8 @@ def notebook(x,starter):
   for title,code,desc in x['cells']:
    cells.extend([text(title,'Section'),wl_cell(code),text(desc)])
   cells.extend([text('Check your reasoning','Section'),text(x['check']),text(x['hint']),text(x['answer'])])
+  copies=appendices(x)
+  if copies:cells.extend([text('Open the following cell groups for the original classroom work.'),*copies])
  cells.extend([text('Modeling journal','Section'),text(x['task']),text('What did you revise and what remains uncertain?')])
  return '(* Content-type: application/vnd.wolfram.mathematica *)\nNotebook[{\n'+',\n'.join(cells)+'\n},StyleDefinitions->"Default.nb"]\n'
 def reference(x):

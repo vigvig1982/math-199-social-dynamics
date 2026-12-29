@@ -17,7 +17,7 @@ No previous programming or calculus is assumed. The browser runs fixed teaching 
 
 ## Classroom sources
 
-Use the source buttons under each chapter title to open the corresponding inputs or workshop. The [source index](class-notebooks/records/README.md) pairs nine display notebooks with their chapters. These records preserve 83 substantive input cells and 22 instructional text cells. The Life and opinion workshops include 16 code blocks. The [course map](COURSE-MAP.md) also identifies the two lessons developed from syllabus assignments.
+Use the source buttons under each chapter title to open the corresponding inputs or workshop. The [source index](class-notebooks/records/README.md) pairs nine display notebooks with their chapters. These records preserve 83 substantive input cells and 22 instructional text cells. The Life and opinion workshops include 16 code blocks. Each corresponding class notebook also contains a folded reading copy of the source material before the journal. Double-click the cell group bracket to expand it. The [course map](COURSE-MAP.md) also identifies the two lessons developed from syllabus assignments.
 
 Choose a preset to start an investigation. Pin a run, change one choice, then compare the two diagrams. Use **Inspect the numbers** to check a value or download a CSV. **Add to journal** copies the settings and a short account of the current result. Search includes the notebook transcriptions. Print produces a reading copy with the current diagrams. Use the offline collection for the full code, original records and controls.
 

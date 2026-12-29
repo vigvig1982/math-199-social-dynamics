@@ -35,6 +35,113 @@ Cell["Check your reasoning", "Section"],
 Cell["How can a vertex with no links affect an average?", "Text"],
 Cell["Compare the same total degree divided by six and by seven.", "Text"],
 Cell["The average degree falls from 14/6 to 14/7 = 2 when the isolate is included. The original graph has two components. Deleting c\:2013d creates three while leaving both triangles intact.", "Text"],
+Cell["Open the following cell groups for the original classroom work.", "Text"],
+Cell[CellGroupData[{
+Cell["Classroom record / Who is connected to whom.nb", "Section"],
+Cell["Original input boxes in reading order. These display cells preserve the exploratory work. Use the edited inputs above for evaluation.", "Text"],
+Cell[BoxData[
+ RowBox[{"G", "=", 
+  RowBox[{"Graph", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+     "a", ",", "b", ",", "c", ",", "d", ",", "e", ",", "f", ",", "g"}], "}"}],
+     ",", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"a", "\[UndirectedEdge]", "b"}], ",", 
+      RowBox[{"a", "\[UndirectedEdge]", "c"}], ",", 
+      RowBox[{"b", "\[UndirectedEdge]", "c"}], ",", 
+      RowBox[{"c", "\[UndirectedEdge]", "d"}], ",", 
+      RowBox[{"d", "\[UndirectedEdge]", "e"}], ",", 
+      RowBox[{"d", "\[UndirectedEdge]", "f"}], ",", 
+      RowBox[{"e", "\[UndirectedEdge]", "f"}]}], "}"}], ",", 
+    RowBox[{"VertexLabels", "->", "\"\<Name\>\""}], ",", 
+    RowBox[{"VertexShapeFunction", "->", "\"\<ConcaveDiamond\>\""}], ",", 
+    RowBox[{"VertexSize", "->", "Medium"}], ",", 
+    RowBox[{"VertexStyle", "->", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"a", "->", "Blue"}], ",", 
+       RowBox[{"b", "->", "Red"}], ",", 
+       RowBox[{"c", "->", "Green"}], ",", 
+       RowBox[{"d", "->", "Yellow"}], ",", 
+       RowBox[{"e", "->", "Black"}], ",", 
+       RowBox[{"f", "->", "Pink"}]}], "}"}]}]}], "]"}]}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"VertexDegree", "[", 
+  RowBox[{"G", ",", "g"}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"VertexDegree", "[", 
+  RowBox[{"G", ",", "e"}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"VertexDegree", "[", "G", "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"EdgeCount", "[", "G", "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"VertexCount", "[", "G", "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"EdgeList", "[", "G", "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"MatrixForm", "[", 
+  RowBox[{"AdjacencyMatrix", "[", "G", "]"}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"n", "=", "700"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"V", "=", 
+   RowBox[{"Table", "[", 
+    RowBox[{"k", ",", 
+     RowBox[{"{", 
+      RowBox[{"k", ",", "1", ",", "n"}], "}"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"R", "=", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"k", "\[UndirectedEdge]", 
+      RowBox[{"RandomChoice", "[", 
+       RowBox[{"Complement", "[", 
+        RowBox[{"V", ",", 
+         RowBox[{"{", "k", "}"}]}], "]"}], "]"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"k", ",", "1", ",", "n"}], "}"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"Print", "[", 
+    RowBox[{"Graph", "[", 
+     RowBox[{"V", ",", 
+      RowBox[{"Table", "[", 
+       RowBox[{
+        RowBox[{"k", "\[UndirectedEdge]", 
+         RowBox[{"RandomChoice", "[", 
+          RowBox[{"Complement", "[", 
+           RowBox[{"V", ",", 
+            RowBox[{"{", "k", "}"}]}], "]"}], "]"}]}], ",", 
+        RowBox[{"{", 
+         RowBox[{"k", ",", "1", ",", "n"}], "}"}]}], "]"}]}], "]"}], "]"}], 
+   ",", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", "1", ",", "20"}], "}"}]}], "]"}]}], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"MatrixForm", "[", 
+  RowBox[{"AdjacencyMatrix", "[", "G", "]"}], "]"}]], "DisplayFormula", Evaluatable->False],
+Cell[BoxData["G"], "DisplayFormula", Evaluatable->False],
+Cell[BoxData[
+ RowBox[{"G", "=", 
+  RowBox[{"Graph", "[", 
+   RowBox[{"V", ",", 
+    RowBox[{"Table", "[", 
+     RowBox[{
+      RowBox[{"k", "\[UndirectedEdge]", 
+       RowBox[{"RandomChoice", "[", 
+        RowBox[{"Complement", "[", 
+         RowBox[{"V", ",", 
+          RowBox[{"{", "k", "}"}]}], "]"}], "]"}]}], ",", 
+      RowBox[{"{", 
+       RowBox[{"k", ",", "1", ",", "n"}], "}"}]}], "]"}]}], "]"}]}]], "DisplayFormula", Evaluatable->False]
+},Closed]],
 Cell["Modeling journal", "Section"],
 Cell["Make a graph with one extra edge. Predict two rows that will change. Explain whether that link creates a shorter route, joins components or does both for some pair of vertices.", "Text"],
 Cell["What did you revise and what remains uncertain?", "Text"]

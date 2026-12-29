@@ -58,6 +58,10 @@ with zipfile.ZipFile(student) as z:
   expected=[v[2] for v in a['entries'] if v[0]=='code']
   assert raw.count('Evaluatable->False')==len(expected) and all(box in raw for box in expected)
   assert 'InitializationCell' not in raw
+  main=z.read(next(n for n in z.namelist() if n.startswith('class-notebooks/%02d-' % a['ch']) and n.endswith('.nb'))).decode().replace(chr(13),'')
+  assert all(box in main for box in expected) and 'CellGroupData' in main
+ for k,n in [('08-life',7),('10-opinion',9)]:
+  assert z.read('class-notebooks/'+k+'.nb').decode().count('"Program"')==n
  assert 'VignonFractal' in html and '0.49' in html and '0.51' in html
  assert html.count('class="seminar"')==15
  from html import escape

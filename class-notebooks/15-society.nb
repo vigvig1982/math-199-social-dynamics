@@ -37,6 +37,49 @@ Cell["Check your reasoning", "Section"],
 Cell["Under independent sampling, how many rows out of 100 are expected to have both of these codes?", "Text"],
 Cell["One of nine age bands and one of three education codes trigger the flag. Independence is doing important work.", "Text"],
 Cell["The probability is 1/27, giving about 3.70 flags per 100 rows on average. The added check replaces those education entries with an unassigned code. That fixes one contradiction while leaving others possible.", "Text"],
+Cell["Open the following cell groups for the original classroom work.", "Text"],
+Cell[CellGroupData[{
+Cell["Classroom record / Artifical society.nb", "Section"],
+Cell["Original input boxes in reading order. These display cells preserve the exploratory work. Use the edited inputs above for evaluation.", "Text"],
+Cell["Artificial Society", "Text"],
+Cell["What is a society? A society is a group of connected individuals. It is worth noting that individuals are often organized in groups living in allocated spaces. Societies are often organized in classes (financial, ethnic, political, religious, age, gender, marital status, occupation, education level.)\n\nYour task for today is to build a society of 100 individuals organized around the classes listed above.", "Text"],
+Cell[BoxData[
+{RowBox[{RowBox[{"Financial","=",RowBox[{"{",RowBox[{"\"Working class\"",","," ","\"Middle class\"",","," ","\"Upperclass\""}],"}"}]}],";"}],"\n",RowBox[
+{RowBox[{RowBox[{"Ethnic","=",RowBox[{"{",RowBox[{"\"Minority\"",","," ","\"Mixed\"",",","\"Majority\""}],"}"}]}],";"}]," "}],"\n",RowBox[
+{RowBox[{"Political","=",RowBox[{"{",RowBox[{"\"Left\"",",","\"Right\""}],"}"}]}],";"}],"\n",RowBox[
+{RowBox[{"Religious","=",RowBox[{"{",RowBox[{"\"Muslim\"",",","\"Christian\"",",","\"Atheist\""}],"}"}]}],";"}],"\n",RowBox[
+{RowBox[{"Age","=",RowBox[{"{",RowBox[{"\"0-10\"",",","\"11-20\"",",","\"21-30\"",",","\"31-40\"",",","\"41-50\"",",","\"51-60\"",",","\"61-70\"",",","\"71-80\"",",","\">80\""}],"}"}]}],";"}],"\n",RowBox[
+{RowBox[{"Gender","=",RowBox[{"{",RowBox[{"\"1\"",",","\"2\"",",","\"3\"",",","\"4\"",",","\"5\"",",","\"6\"",",","\"7\"",",","\"8\"",",","\"9\"",",","\"10\""}],"}"}]}],";"}],"\n",RowBox[
+{RowBox[{"MaritalStatus","=",RowBox[{"{",RowBox[{"\"Married\"",",","\"Not Married\""}],"}"}]}],";"}],"\n",RowBox[
+{RowBox[{"Occupation","=",RowBox[{"{",RowBox[{"\"Part time\"",","," ","\"Full time\"",","," ","\"Unemployed\""}],"}"}]}],";"}],"\n",RowBox[
+{RowBox[{"EducationLevel","=",RowBox[{"{",RowBox[{"\"HS\"",","," ","\"College\"",",","\"Graduate\""}],"}"}]}],";"}]}], "DisplayFormula", Evaluatable->False],
+Cell["Any individual in a society will be characterized by an element of each class type listed above", "Text"],
+Cell[BoxData[RowBox[{"{",RowBox[{RowBox[{"Financial","[",RowBox[{"[",RowBox[{"RandomChoice","[",RowBox[
+{"{",RowBox[{"1",",","2",",","3"}],"}"}],"]"}],"]"}],"]"}],",",RowBox[{"Ethnic","[",RowBox[
+{"[",RowBox[{"RandomChoice","[",RowBox[{"{",RowBox[{"1",",","2",",","3"}],"}"}],"]"}],"]"}],"]"}],",",RowBox[
+{"Political","[",RowBox[{"[",RowBox[{"RandomChoice","[",RowBox[{"{",RowBox[{"1",",","2"}],"}"}],"]"}],"]"}],"]"}],",",RowBox[
+{"Religious","[",RowBox[{"[",RowBox[{"RandomChoice","[",RowBox[{"{",RowBox[{"1",",","2",",","3"}],"}"}],"]"}],"]"}],"]"}],",",RowBox[
+{"Age","[",RowBox[{"[",RowBox[{"RandomChoice","[",RowBox[{"{",RowBox[{"1",",","2",",","3",",","4",",","5",",","6",",","7",",","8",",","9"}],"}"}],"]"}],"]"}],"]"}],",",RowBox[
+{"Gender","[",RowBox[{"[",RowBox[{"RandomChoice","[",RowBox[{"{",RowBox[{"1",",","2",",","3",",","4",",","5",",","6",",","7",",","8",",","9",",","10"}],"}"}],"]"}],"]"}],"]"}],",",RowBox[
+{"MaritalStatus","[",RowBox[{"[",RowBox[{"RandomChoice","[",RowBox[{"{",RowBox[{"1",",","2"}],"}"}],"]"}],"]"}],"]"}],",",RowBox[
+{"Occupation","[",RowBox[{"[",RowBox[{"RandomChoice","[",RowBox[{"{",RowBox[{"1",",","2",",","3"}],"}"}],"]"}],"]"}],"]"}],",",RowBox[
+{"EducationLevel","[",RowBox[{"[",RowBox[{"RandomChoice","[",RowBox[{"{",RowBox[{"1",",","2",",","3"}],"}"}],"]"}],"]"}],"]"}]}],"}"}]], "DisplayFormula", Evaluatable->False],
+Cell["In order to create a society of 100 individuals, we will need to iterate the process above 100 times", "Text"],
+Cell[BoxData[RowBox[
+{RowBox[{"Society","=",RowBox[{"Table","[",RowBox[{RowBox[{"{",RowBox[{RowBox[{"Financial","[",RowBox[
+{"[",RowBox[{"RandomChoice","[",RowBox[{"{",RowBox[{"1",",","2",",","3"}],"}"}],"]"}],"]"}],"]"}],",",RowBox[
+{"Ethnic","[",RowBox[{"[",RowBox[{"RandomChoice","[",RowBox[{"{",RowBox[{"1",",","2",",","3"}],"}"}],"]"}],"]"}],"]"}],",",RowBox[
+{"Political","[",RowBox[{"[",RowBox[{"RandomChoice","[",RowBox[{"{",RowBox[{"1",",","2"}],"}"}],"]"}],"]"}],"]"}],",",RowBox[
+{"Religious","[",RowBox[{"[",RowBox[{"RandomChoice","[",RowBox[{"{",RowBox[{"1",",","2",",","3"}],"}"}],"]"}],"]"}],"]"}],",",RowBox[
+{"Age","[",RowBox[{"[",RowBox[{"RandomChoice","[",RowBox[{"{",RowBox[{"1",",","2",",","3",",","4",",","5",",","6",",","7",",","8",",","9"}],"}"}],"]"}],"]"}],"]"}],",",RowBox[
+{"Gender","[",RowBox[{"[",RowBox[{"RandomChoice","[",RowBox[{"{",RowBox[{"1",",","2",",","3",",","4",",","5",",","6",",","7",",","8",",","9",",","10"}],"}"}],"]"}],"]"}],"]"}],",",RowBox[
+{"MaritalStatus","[",RowBox[{"[",RowBox[{"RandomChoice","[",RowBox[{"{",RowBox[{"1",",","2"}],"}"}],"]"}],"]"}],"]"}],",",RowBox[
+{"Occupation","[",RowBox[{"[",RowBox[{"RandomChoice","[",RowBox[{"{",RowBox[{"1",",","2",",","3"}],"}"}],"]"}],"]"}],"]"}],",",RowBox[
+{"EducationLevel","[",RowBox[{"[",RowBox[{"RandomChoice","[",RowBox[{"{",RowBox[{"1",",","2",",","3"}],"}"}],"]"}],"]"}],"]"}]}],"}"}],",",RowBox[
+{"{",RowBox[{"k",",","1",",","100"}],"}"}]}],"]"}]}],";"}]], "DisplayFormula", Evaluatable->False],
+Cell["Give me the distribution of financial status in this fictive society. Since there are 3 types in this class, what we want is the number of each type for the given population of 100.", "Text"],
+Cell[BoxData[RowBox[{"Counts","[",RowBox[{"Society","[",RowBox[{"[",RowBox[{"All",",","1"}],"]"}],"]"}],"]"}]], "DisplayFormula", Evaluatable->False]
+},Closed]],
 Cell["Modeling journal", "Section"],
 Cell["Final Artificial Society Report \:00b7 Combine two course ideas. Define agents and rules. Run a baseline and one meaningful modification. Test three parameter settings. For a random model run at least 20 independent trials per setting. Present two labeled pieces of evidence, a hand check, a limitation and a revision. Explain the comparison in a short showcase.", "Text"],
 Cell["What did you revise and what remains uncertain?", "Text"]
