@@ -103,18 +103,19 @@ Fifteen edited investigations from **{name}** by {author}. [Open the interactive
 [The nine notebook records and workshop scripts](records/README.md) · [Where the material came from](../COURSE-MAP.md) · [Rebuild and reuse](../README.md)
 ''')
 files.append(N/'README.md')
-css=read(S/'book.css')
+css=read(S/'book.css')+read(S/'autumn.css').replace('AUTUMN_STILL','data:image/webp;base64,'+b64(Path('assets/evening.webp').read_bytes()))
+film="document.getElementById('sd-film').src='data:video/mp4;base64,"+b64(Path('assets/autumn.mp4').read_bytes())+"';"
 for code,stem in [('SANS','source-sans'),('SERIF','newsreader')]:
  css=css.replace('DATA_'+code,'data:font/woff2;base64,'+b64(Path('assets/'+stem+'.woff2').read_bytes()))
 js="(()=>{'use strict';\n"+'\n'.join(read(S/(f+'.js')) for f in ['models','figures','studio','plates','reader'])+'\n})();'
-js=js.replace('WEEK_TWO_TABLE',read(S/'classdata.json').strip())
+js=js.replace('/* AUTUMN_CONTROLS */',read(S/'autumn.js')).replace('WEEK_TWO_TABLE',read(S/'classdata.json').strip())
 frame=read(S/'frame.html').replace('PARTS_MENU',''.join(menu(L,i) for i in range(3))).replace('SIDE_MENU',''.join(menu(L,i,True) for i in range(3))).replace('CHAPTERS_HERE',''.join(lesson(x,L,raw,repo,format_wl) for x in L)).replace('REPO_URL',repo)
 def document(head,body):
  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(head)+'</title><style>'+css+'</style></head><body>'+body+'</body></html>'
-out(B/book,document(name+' · MATH 199',frame+'<script>'+js+'</script>'))
+out(B/book,document(name+' · MATH 199',frame+'<script>'+film+js+'</script>'))
 # Encode the fixed, locally built script to protect its syntax from typographic filtering in WordPress.
 loader='(function(){var el=document.createElement("script");el.textContent=new TextDecoder().decode(Uint8Array.from(atob("'+b64(js.encode())+'"),function(c){return c.charCodeAt(0)}));document.body.appendChild(el)})();'
-out(B/'wordpress.html','<!-- wp:html -->\n<style>'+css+'</style>\n'+frame+'<script>'+loader+'</script>\n<!-- /wp:html -->')
+out(B/'wordpress.html','<!-- wp:html -->\n<style>'+css+'</style>\n'+frame+'<script>'+film+loader+'</script>\n<!-- /wp:html -->')
 
 from src.packages import package
 package(L,files,document,out,book)

@@ -5,12 +5,18 @@
 <div class="meter" aria-hidden="true"></div></header>
 <dialog id="sd-finder" aria-label="Find a chapter"><div class="row"><h2>Search the book</h2><button class="ghost" id="sd-close">Close</button></div><label>Chapter, topic or Wolfram command<input id="sd-query" type="search" placeholder="Try “tipping point” or “NestList”"></label><p id="sd-hits" role="status"></p><div id="sd-results"></div></dialog>
 <div id="sd-home" tabindex="-1">
-<div class="sky"><div class="wrap titlepage"><div class="covertext"><div class="kicker">First-year seminar &nbsp; / &nbsp; Fall 2026</div><h1>Math for <br>Social <em>Dynamics</em></h1>
+<div class="sky"><div class="cover-stage"><div class="film-bg" aria-hidden="true"><video id="sd-film" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"></video></div>
+<div class="wrap titlepage"><div class="covertext"><div class="kicker"><svg class="maple-mark" viewBox="-15 -16 30 29" aria-hidden="true"><path fill="#ffac4b" d="M0 5L-7 7 -6 5 -13 1 -11 0 -12 -4 -8 -3 -6 -6 -4 -2 -6 -11 -3 -9 0 -15 3 -9 6 -11 4 -2 6 -6 8 -3 12 -4 11 0 13 1 6 5 7 7Z"/><path fill="#ee6832" d="M0 5V-15L3 -9 6 -11 4 -2 6 -6 8 -3 12 -4 11 0 13 1 6 5 7 7Z"/><path d="M0 11V-9M-8 -1L0 4 8 -1" stroke="#ffd48b" fill="none" stroke-width="1.3"/></svg>First-year seminar &nbsp; / &nbsp; Fall 2026</div><h1>Math for <br>Social <em>Dynamics</em></h1>
 <p class="subtitle">Modeling people, networks, <br>and artificial societies</p>
 <div class="byline"><strong>Vignon S. Oussa</strong><span>Bridgewater State University</span></div>
 <div class="actions"><a class="btn" href="#sd-puzzle">Begin reading <span>→</span></a><a href="#sd-index">15 chapters ↓</a></div></div>
-<figure class="land"><div id="sd-skyline" aria-hidden="true"></div><div id="sd-map"></div></figure></div>
-<div class="demo wrap"><div class="front-question"><div class="kicker">Try the class network</div><h2>How far can one message travel?</h2><p id="sd-mapnote" aria-live="polite">Move the slider to advance one round at a time.</p></div>
+<figure class="land"><div id="sd-map"></div></figure>
+<div class="film-tools" role="group" aria-label="Cover display">
+<button id="sd-showgraph" aria-expanded="true" aria-controls="sd-map"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="4" cy="12" r="2.6"/><circle cx="12" cy="4.5" r="2.6"/><circle cx="18" cy="16" r="2.6"/><path d="m6 10 4-4m3.5 1 3.3 6.3m-10.3-.8 9 3"/></svg><span>Hide network</span></button>
+<i class="pipe" aria-hidden="true"></i>
+<button id="sd-scene" aria-controls="sd-film"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path class="pause-scene" d="M3 2h4v14H3zM11 2h4v14h-4z"/><path class="start-scene" d="M4 2l12 7-12 7z"/></svg><span>Play scene</span></button></div>
+</div></div>
+<div class="demo wrap"><div class="front-question"><div class="kicker">Try the class network</div><h2>How far can one message travel?</h2><p id="sd-mapnote" aria-live="polite">Move the slider to advance one round at a time.</p><p class="map-hint">Select a person above to see when the news reaches them.</p></div>
 <div class="demo-controls"><div class="row"><label for="sd-clock">Round <output id="sd-tick">3</output> of 5</label><span id="sd-total" role="status"></span></div>
 <div class="player"><button id="sd-play" aria-label="Play the network experiment">▶</button><input id="sd-clock" type="range" min="0" max="5" value="3" aria-label="Network round"><button class="light" id="sd-startover" aria-label="Reset network to round zero" title="Start at round 0">↺</button></div>
 <div class="row"><label class="switch"><input type="checkbox" checked id="sd-bridge">Bridge 4–5</label><a href="#sd-news">Explore Chapter 6 →</a></div></div>

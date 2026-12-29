@@ -55,9 +55,7 @@ body:has(#sd199) .wp-block-post-content>:is(.sharedaddy,.jp-relatedposts,.post-l
 #sd199 .sky .btn span{margin-left:15px}
 #sd199 .sky .btn:hover{background:#ffe5ac}
 #sd199 .land{position:absolute;right:-6%;top:0;bottom:0;width:75%;pointer-events:none}
-#sd199 #sd-skyline,#sd199 #sd-map{position:absolute;inset:0}
-#sd199 #sd-skyline{mask-image:linear-gradient(90deg,transparent,#000 27%);width:105%}
-#sd199 #sd-skyline svg{display:block}
+#sd199 #sd-map{position:absolute;inset:0}
 #sd199 #sd-map{left:14%;top:5%;width:82%;height:85%}
 #sd199 #sd-map svg{display:block;width:100%;height:100%;font-weight:650}
 #sd199 .arrival{animation:sd-arrive .85s ease-out both}
@@ -255,7 +253,6 @@ body:has(#sd199) .wp-block-post-content>:is(.sharedaddy,.jp-relatedposts,.post-l
 #sd199 .sky .btn{padding:9px 16px}
 #sd199 .covertext .actions{gap:22px}
 #sd199 .land{position:relative;inset:auto;width:112%;margin:-2px -6% -1px;aspect-ratio:1.83}
-#sd199 #sd-skyline{mask-image:none;left:-16%;width:117%}
 #sd199 #sd-map{left:0;width:100%;top:4%;height:98%}
 #sd199 .demo{display:flex;flex-direction:column;gap:12px;align-items:stretch;padding:20px 0}
 #sd199 .front-question .kicker{display:none}

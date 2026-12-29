@@ -149,17 +149,18 @@ function init(a){
  for(let b of all('[data-jump]',a))b.onclick=()=>{let el=one(b.dataset.jump,a);el.focus({preventScroll:true});el.scrollIntoView({block:'start'})};
  loadRun({});a.dataset.loaded='true';
 }
-one('#sd-skyline').innerHTML=scenery();
+/* AUTUMN_CONTROLS */
 all('.plate').forEach(el=>el.innerHTML=partArt(+el.dataset.plate));
 function front(){
+ showGraph(true);
  const t=+one('#sd-clock').value,b=one('#sd-bridge').checked,h=spread(t,b),z=h[t],f=z.filter(i=>!h[t-1]?.includes(i));
  one('#sd-map').innerHTML=starGraph(t,b);one('#sd-tick').textContent=t;one('#sd-total').textContent=z.length+' / 8 informed';
- one('#sd-mapnote').textContent=!b&&t>2?'Without the bridge, the message stops at person 4.':t===0?'Person 1 has the news. Who hears it next?':t===2?'Two messengers reach 4. The count rises by one.':t===3?'The message crosses the bridge from 4 to 5.':t===5?'Everyone has heard it. Remove the bridge and compare.':'First arrivals this round include '+f.join(' and ')+'.';
+ one('#sd-mapnote').textContent=!b&&t>2?'Without the bridge, the message stops at person 4.':t===0?'Person 1 has the news. Who hears it next?':t===2?'Two messengers reach 4. The count rises by one.':t===3?'The news crosses from 4 to 5.':t===5?'Everyone has heard it. Remove the bridge and compare.':'First arrivals this round include '+f.join(' and ')+'.';
  one('#sd-clock').style.setProperty('--filled',t*20+'%')
 }
 one('#sd-clock').oninput=one('#sd-bridge').oninput=()=>{stop();front()};
 one('#sd-startover').onclick=()=>{stop();one('#sd-clock').value=0;one('#sd-bridge').checked=true;front()};
-one('#sd-play').onclick=()=>play(one('#sd-play'),one('#sd-clock'),front,1400);front();
+one('#sd-play').onclick=()=>{showGraph(true);play(one('#sd-play'),one('#sd-clock'),front,1400)};front();
 const finder=one('#sd-finder'),query=one('#sd-query');
 const searchDocs=stack.map(a=>[a.id,one('h1',a).textContent,a.textContent.replace(/\s+/g,' ')]);
 function search(){
@@ -179,7 +180,7 @@ one('#sd-type').onclick=()=>{const state=book.classList.toggle('bigger');one('#s
 let currentLesson=null;
 function route(focus=false){
  stop();const key=location.hash.slice(1),current=stack.find(a=>a.id===key);
- currentLesson=current;home.hidden=!!current;reader.hidden=!current;book.classList.toggle('inside',!!current);
+ currentLesson=current;home.hidden=!!current;reader.hidden=!current;syncFilm();book.classList.toggle('inside',!!current);
  for(const a of stack)a.hidden=a!==current;
  for(const a of all('.side a')){if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
  if(current){init(current);const nav=one('.side'),here=one('[aria-current]',nav);if(here)nav.scrollTop=Math.max(0,here.offsetTop-nav.clientHeight*.4)}
@@ -204,5 +205,5 @@ for(const b of all('.save'))b.onclick=()=>{
  if(!entries){one('.notice',b.parentNode).textContent='Write a note or capture a run first.';return}
  saveText('MATH-199-journal.txt','Math for Social Dynamics · Modeling journal\n\n'+entries);one('.notice',b.parentNode).textContent='Journal prepared for download.';
 };
-addEventListener('beforeprint',()=>{stop();stack.forEach(init)});
+addEventListener('beforeprint',()=>{stop();river.pause();stack.forEach(init)});addEventListener('afterprint',syncFilm);
 one('#sd-print').onclick=()=>window.print();book.dataset.ready='true';

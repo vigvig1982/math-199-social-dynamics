@@ -35,6 +35,12 @@ with zipfile.ZipFile(student) as z:
  assert not any('INSTRUCTOR' in x for x in z.namelist())
  for ext,count in [('.nb',39),('.wl',17)]:assert len([n for n in z.namelist() if n.endswith(ext)])==count
  html=z.read('Math_for_Social_Dynamics.html').decode()
+ import base64
+ clip=Path('assets/autumn.mp4').read_bytes()
+ assert clip[4:8]==b'ftyp' and b'avc1' in clip and b'soun' not in clip[:1800]
+ assert html.count('data:video/mp4;base64,'+base64.b64encode(clip).decode('ascii'))==1
+ assert 'data:image/webp;base64,'+base64.b64encode(Path('assets/evening.webp').read_bytes()).decode('ascii') in html
+ assert all('id="'+v+'"' in html for v in ['sd-film','sd-showgraph','sd-scene'])
  b=scan(html)
  assert len(b.chapters)==15
  for h in scan(z.read('Start.html').decode()).links:

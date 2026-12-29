@@ -15,6 +15,12 @@ How many people hear a message when two messengers reach the same person? Start 
 
 No previous programming or calculus is assumed. The browser runs fixed teaching models. It does not evaluate arbitrary Wolfram code. The reader uses its own random generator. Check patterns and exact invariants when comparing it with the notebooks.
 
+## Autumn cover
+
+The silent [15-second film](assets/autumn.mp4) is an original illustration of a river at sunset. Choose **Pause scene** to stop the film and the moving lights on the graph. **Hide network** leaves the view clear. Select a person with a click, Enter or Space to find the first round they hear the message. Switch off the bridge and try the same person again. Readers who prefer reduced motion see a still frame until they choose to play the scene.
+
+The film and still are embedded in the book. No video service, network connection or sound is needed. The scene pauses when you leave the cover. The class activity has its own play and reset buttons.
+
 ## Classroom sources
 
 Use the source buttons under each chapter title to open the corresponding inputs or workshop. The [source index](class-notebooks/records/README.md) pairs nine display notebooks with their chapters. These records preserve 83 substantive input cells and 22 instructional text cells. The Life and opinion workshops include 16 code blocks. Each corresponding class notebook also contains a folded reading copy of the source material before the journal. Double-click the cell group bracket to expand it. The [course map](COURSE-MAP.md) also identifies the two lessons developed from syllabus assignments.
@@ -40,6 +46,7 @@ The build uses the Python standard library. It generates the book, a WordPress H
 - Add examples in triples of lines, beginning the heading with > and the explanation with =. The middle line is a self-contained Wolfram expression. The simple box writer is for this collection's syntax. Verify new operators and bracket groups if extending it. Starter prompts are in **build.py**.
 - **src/studies.txt** and **src/studies2.txt** hold goals, guided investigations and additional examples. **src/edition.py** combines these with the base lessons, builds the notebook records and generates the reader. Keep **src/records.json**, **src/classdata.json** and **src/handouts.json** as the transcription of the source material. Make teaching changes in the edited lessons.
 - **src/models.js** contains the core algorithms. **src/studio.js** adds the extended investigations. **src/plates.js**, **src/figures.js**, **src/reader.js**, **src/frame.html** and **src/book.css** handle rendering, controls, markup and styles. The same source produces both the offline and WordPress versions.
+- **src/autumn.css** and **src/autumn.js** control the cover and motion preferences. The two media assets are included in the standard build. Optional renderer sources live in **film/**. To render a new version into assets, use Node with Playwright installed, set CHROME_PATH to a Chrome executable that supports the WebCodecs AVC encoder, and run **node film/render.cjs encode 15 455000** from the project folder. This replaces the MP4 and WebP. Run the Python build again to embed them.
 - Use **checks.js** for exact cases, limiting settings, validation patterns and invariants. Run the checks again when a model changes. Generated files are overwritten by the next build.
 - To host your own version, change the publication and repository URLs in the build and course links in the frame, rebuild, and serve the standalone HTML. There is no server requirement or automatic publishing step.
 
